@@ -25,7 +25,7 @@ export function baseOptions(locale: Locale) {
             light="/brand/yeecord/wordmark-small.svg"
             dark="/brand/yeecord/wordmark-small-white.svg"
             alt="Yeecord"
-            width={95}
+            width={90}
             height={18}
           />
         </>
