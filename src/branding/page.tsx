@@ -2,7 +2,7 @@ import { HomeLayout } from "fumadocs-ui/layouts/home";
 import { DownloadIcon, XIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import Footer from "~/components/Footer";
-import { ThemedImage } from "~/components/ThemedImage";
+import { Lockup } from "~/components/Lockup";
 import { footer } from "~/config";
 import { DinoMascot } from "~/home/DinoMascot";
 import type { Locale } from "~/i18n";
@@ -14,7 +14,7 @@ import silhouette from "../../public/brand/yeecord/silhouette.svg?raw";
 const base = "/brand/yeecord/";
 const scene = "/home/scene/";
 
-const formats = ["SVG", "PNG", "ICO"] as const;
+const formats = ["SVG", "PNG", "GIF", "ICO"] as const;
 
 type Format = (typeof formats)[number];
 type Download = { label: Phrase | Format; file: string };
@@ -48,6 +48,7 @@ const marks: {
     downloads: [
       { label: "SVG", file: "avatar.svg" },
       { label: "PNG", file: "avatar-1024.png" },
+      { label: "GIF", file: "avatar-animated.gif" },
     ],
     className: "lg:col-span-7",
   },
@@ -192,20 +193,6 @@ const misuses: { label: Phrase; art: ReactNode }[] = [
 
 function Avatar({ className, src = "avatar.svg" }: { className?: string; src?: string }) {
   return <img src={`${base}${src}`} alt="" width={72} height={72} className={cn("size-18 rounded-full", className)} />;
-}
-
-/** The lockup in dark text, swapped for the white one in dark mode. */
-function Lockup({ className }: { className: string }) {
-  return (
-    <ThemedImage
-      light={`${base}lockup.svg`}
-      dark={`${base}lockup-white.svg`}
-      alt=""
-      width={240}
-      height={52}
-      className={cn("w-auto", className)}
-    />
-  );
 }
 
 /** A square download button pinned to a tile's corner, as on Discord's brand page. */

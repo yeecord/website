@@ -21,6 +21,7 @@ import {
 } from "react";
 import { type Locale, staticPath } from "~/i18n";
 import { type Translate, translator } from "~/i18n/translate";
+import { Lockup } from "~/components/Lockup";
 import { Alert, AlertDescription, AlertTitle } from "~/components/ui/alert";
 import {
   Breadcrumb,
@@ -427,8 +428,7 @@ function Shell({
       <Sidebar>
         <SidebarHeader>
           <a href={home} className="flex items-center gap-2.5 rounded-md px-2 py-1.5">
-            <img src="/img/logo.svg" alt="" width={18} height={24} />
-            <span className="font-semibold text-lg">Yeecord</span>
+            <Lockup />
           </a>
           {switcher ?? <SidebarMenuSkeleton showIcon />}
         </SidebarHeader>
