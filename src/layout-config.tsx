@@ -1,5 +1,6 @@
 import type { BaseLayoutProps } from "fumadocs-ui/layouts/shared";
 import { BookIcon, DownloadIcon, LayoutListIcon, PaletteIcon, SlidersHorizontalIcon } from "lucide-react";
+import { ThemedImage } from "~/components/ThemedImage";
 import { contentPath, staticPath, type Locale } from "~/i18n";
 import { translator } from "~/i18n/translate";
 
@@ -19,8 +20,14 @@ export function baseOptions(locale: Locale) {
       url: "/",
       title: (
         <>
-          <img src="/img/logo.svg" alt="Yeecord" width={24} height={24} />
-          <span className="font-semibold text-lg">Yeecord</span>
+          <img src="/img/logo.svg" alt="" width={24} height={24} />
+          <ThemedImage
+            light="/brand/yeecord/wordmark-small.svg"
+            dark="/brand/yeecord/wordmark-small-white.svg"
+            alt="Yeecord"
+            width={95}
+            height={18}
+          />
         </>
       ),
     },

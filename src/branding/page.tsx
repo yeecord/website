@@ -2,6 +2,7 @@ import { HomeLayout } from "fumadocs-ui/layouts/home";
 import { DownloadIcon, XIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import Footer from "~/components/Footer";
+import { ThemedImage } from "~/components/ThemedImage";
 import { footer } from "~/config";
 import { DinoMascot } from "~/home/DinoMascot";
 import type { Locale } from "~/i18n";
@@ -30,6 +31,7 @@ const lockups = [
   { surface: "bg-white", file: "lockup.svg", label: "深色字" },
   { surface: "bg-yee-navy", file: "lockup-white.svg", label: "白字" },
   { surface: "bg-discord-bg", file: "lockup-white.svg", label: "白字" },
+  { surface: "bg-yee-green", file: "lockup-sticker.svg", label: "貼紙版" },
 ] satisfies { surface: string; file: string; label: Phrase }[];
 
 const marks: {
@@ -195,16 +197,14 @@ function Avatar({ className, src = "avatar.svg" }: { className?: string; src?: s
 /** The lockup in dark text, swapped for the white one in dark mode. */
 function Lockup({ className }: { className: string }) {
   return (
-    <>
-      <img src={`${base}lockup.svg`} alt="" width={240} height={52} className={cn("w-auto dark:hidden", className)} />
-      <img
-        src={`${base}lockup-white.svg`}
-        alt=""
-        width={240}
-        height={52}
-        className={cn("hidden w-auto dark:block", className)}
-      />
-    </>
+    <ThemedImage
+      light={`${base}lockup.svg`}
+      dark={`${base}lockup-white.svg`}
+      alt=""
+      width={240}
+      height={52}
+      className={cn("w-auto", className)}
+    />
   );
 }
 
@@ -345,7 +345,7 @@ export function BrandingPage({ locale }: { locale: Locale }) {
         <Hero t={t} />
 
         <Section id="logos" title={t("標誌")}>
-          <div className="grid gap-4 md:grid-cols-3">
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
             {lockups.map(({ surface, file, label }) => (
               <div
                 key={surface}
@@ -529,7 +529,7 @@ export function BrandingPage({ locale }: { locale: Locale }) {
               </div>
               <h3 className="font-bold text-xl">{t("最小尺寸")}</h3>
               <p className="text-fd-muted-foreground text-sm">
-                {t("頭像最小 16 px，字標組合最矮 24 px。再小就改用網站圖示。")}
+                {t("頭像最小 16 px，字標組合最矮 24 px。再小就改用網站圖示。只放字標、高度不到 20 px 時，改用小字版。")}
               </p>
             </article>
           </div>
