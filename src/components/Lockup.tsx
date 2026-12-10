@@ -8,7 +8,7 @@ export function Lockup({ className }: { className?: string }) {
       light="/brand/yeecord/lockup.svg"
       dark="/brand/yeecord/lockup-white.svg"
       alt="Yeecord"
-      width={116}
+      width={118}
       height={28}
       className={cn("h-7 w-auto", className)}
     />
