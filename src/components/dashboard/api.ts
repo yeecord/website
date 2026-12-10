@@ -69,6 +69,8 @@ export type ErrorCode =
   | "origin_forbidden"
   | "resource_missing"
   | "missing_manage_guild"
+  | "route_missing"
+  | "method_not_allowed"
   | "internal_error";
 
 export type ApiError = {
@@ -80,7 +82,10 @@ export type ApiError = {
   };
 };
 
-export type Outcome<T> = { ok: true; body: T } | { ok: false; code: ErrorCode };
+/** A refusal, with the `Request-Id` the API named the request by, for a report to point at. */
+export type Refusal = { ok: false; code: ErrorCode; requestId: string | null };
+
+export type Outcome<T> = { ok: true; body: T } | Refusal;
 
 /** A GET against the API with the session cookie, or the error code it answered. */
 export async function get<T>(path: string): Promise<Outcome<T>> {
@@ -96,7 +101,11 @@ export async function get<T>(path: string): Promise<Outcome<T>> {
 
   const body: ApiError | null = await response.json().catch(() => null);
 
-  return { ok: false, code: body?.error.code ?? "internal_error" };
+  return {
+    ok: false,
+    code: body?.error.code ?? "internal_error",
+    requestId: response.headers.get("Request-Id"),
+  };
 }
 
 /** Trades the one-time token of a link from Discord for a session cookie, or names why not. */

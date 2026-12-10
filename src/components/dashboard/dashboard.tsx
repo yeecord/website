@@ -105,12 +105,12 @@ import { PreferencesMenu } from "./preferences";
 type Panel =
   | { state: "loading" }
   | { state: "ready"; features: GuildFeature[] }
-  | { state: "refused"; code: ErrorCode };
+  | { state: "refused"; code: ErrorCode; requestId?: string | null };
 
 type View =
   | { state: "loading" }
   | { state: "signed-out"; linkExpired?: boolean }
-  | { state: "unreachable" }
+  | { state: "unreachable"; requestId?: string | null }
   | { state: "empty" }
   | {
       state: "signed-in";
@@ -180,7 +180,7 @@ export function Dashboard({ locale }: { locale: Locale }) {
         setView(
           !listed.ok && listed.code === "session_missing"
             ? { state: "signed-out", linkExpired: refusal !== null }
-            : { state: "unreachable" },
+            : { state: "unreachable", requestId: listed.ok ? null : listed.requestId },
         );
         return;
       }
@@ -229,7 +229,9 @@ export function Dashboard({ locale }: { locale: Locale }) {
         panel:
           read.ok && Array.isArray(read.body.data)
             ? { state: "ready", features: read.body.data.filter(isFeature) }
-            : { state: "refused", code: read.ok ? "internal_error" : read.code },
+            : read.ok
+              ? { state: "refused", code: "internal_error" }
+              : { state: "refused", code: read.code, requestId: read.requestId },
       });
     } catch {
       if (current()) {
@@ -310,16 +312,7 @@ export function Dashboard({ locale }: { locale: Locale }) {
     case "unreachable":
       return (
         <Shell t={t} locale={locale} home={home} title={null}>
-          <Notice
-            icon={<ServerOff />}
-            title={t("暫時連不上機器龍")}
-            body={t("稍後再重新整理一次。")}
-          >
-            <Button variant="outline" onClick={load}>
-              <RotateCw />
-              {t("再試一次")}
-            </Button>
-          </Notice>
+          <Unreachable t={t} retry={load} requestId={view.requestId} />
         </Shell>
       );
     case "empty":
@@ -372,19 +365,10 @@ export function Dashboard({ locale }: { locale: Locale }) {
               </AlertDescription>
             </Alert>
           )}
-          {view.panel.state === "refused" && view.panel.code === "internal_error" && (
-            <Notice
-              icon={<ServerOff />}
-              title={t("暫時連不上機器龍")}
-              body={t("稍後再重新整理一次。")}
-            >
-              <Button variant="outline" onClick={load}>
-                <RotateCw />
-                {t("再試一次")}
-              </Button>
-            </Notice>
+          {view.panel.state === "refused" && !isGuildRefusal(view.panel.code) && (
+            <Unreachable t={t} retry={load} requestId={view.panel.requestId} />
           )}
-          {view.panel.state === "refused" && view.panel.code !== "internal_error" && (
+          {view.panel.state === "refused" && isGuildRefusal(view.panel.code) && (
             <Notice
               icon={<ShieldOff />}
               title={
@@ -892,6 +876,36 @@ function PanelSkeleton() {
         ))}
       </div>
     </div>
+  );
+}
+
+/** Whether the API refused this guild, rather than failing to answer. */
+function isGuildRefusal(code: ErrorCode) {
+  return code === "resource_missing" || code === "missing_manage_guild";
+}
+
+/** The bot did not answer: a retry, and the request's id for a report. */
+function Unreachable({
+  t,
+  retry,
+  requestId,
+}: {
+  t: Translate;
+  retry: () => void;
+  requestId?: string | null;
+}) {
+  return (
+    <Notice icon={<ServerOff />} title={t("暫時連不上機器龍")} body={t("稍後再重新整理一次。")}>
+      <Button variant="outline" onClick={retry}>
+        <RotateCw />
+        {t("再試一次")}
+      </Button>
+      {requestId && (
+        <p className="text-muted-foreground text-xs">
+          {t("回報問題時附上")} <code className="select-all font-mono">{requestId}</code>
+        </p>
+      )}
+    </Notice>
   );
 }
 

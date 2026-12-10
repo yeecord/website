@@ -194,6 +194,7 @@ export const en = {
   "{since}沒能封鎖 {user}，請確認機器龍有 {permissions} 權限，而且身分組比對方高": "It couldn't ban {user} {since}. Check that Yeecord has {permissions} and a higher role than theirs",
   "{since}沒能禁言 {user}，請確認機器龍有 {permissions} 權限，而且身分組比對方高": "It couldn't time out {user} {since}. Check that Yeecord has {permissions} and a higher role than theirs",
   "再試一次": "Try again",
+  "回報問題時附上": "When you report the problem, include",
   "只會讀你的 Discord 名稱和伺服器清單，不會拿到你的訊息。": "It only reads your Discord name and server list, never your messages.",
   "要處理": "To fix",
   "陷阱頻道": "Trap channel",
