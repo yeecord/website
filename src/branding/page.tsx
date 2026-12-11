@@ -7,7 +7,7 @@ import { footer } from "~/config";
 import { DinoMascot } from "~/home/DinoMascot";
 import type { Locale } from "~/i18n";
 import { type Phrase, type Translate, translator } from "~/i18n/translate";
-import { localizedLayout, LocalizedMeta } from "~/localized-page";
+import { baseOptions } from "~/layout-config";
 import { cn } from "~/utils/cn";
 import silhouette from "../../public/brand/yeecord/silhouette.svg?raw";
 
@@ -323,11 +323,7 @@ export function BrandingPage({ locale }: { locale: Locale }) {
   const t = translator(locale);
 
   return (
-    <HomeLayout {...localizedLayout(locale)}>
-      <LocalizedMeta
-        title={t("YEE 式機器龍品牌素材")}
-        description={t("下載 YEE 式機器龍的頭像、字標和角色圖，也看看配色、各環境的版本和使用規範。")}
-      />
+    <HomeLayout {...baseOptions(locale)}>
       <main className="mx-auto grid w-full max-w-6xl gap-28 px-4 pt-6 pb-24">
         <Hero t={t} />
 

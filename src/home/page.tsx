@@ -14,7 +14,7 @@ import { DayJourney, Station } from "~/home/DayJourney";
 import { Hero } from "~/home/Hero";
 import type { Locale } from "~/i18n";
 import { type Phrase, translator } from "~/i18n/translate";
-import { localizedLayout, LocalizedMeta } from "~/localized-page";
+import { baseOptions } from "~/layout-config";
 
 /* 每個時段一個功能，示範直接用說明文件裡的同一套，跟機器龍真正的回覆一致 */
 const hours: {
@@ -35,13 +35,7 @@ export function HomePage({ locale }: { locale: Locale }) {
   const t = translator(locale);
 
   return (
-    <HomeLayout {...localizedLayout(locale)}>
-      <LocalizedMeta
-        title={t("Yeecord - 萬中選一的 Discord 機器人")}
-        description={t(
-          "YEE 式機器龍用全中文介面提供抽獎、身分組和動態語音，已有 35 萬個伺服器安裝",
-        )}
-      />
+    <HomeLayout {...baseOptions(locale)}>
       <main className="overflow-x-clip">
         <Hero locale={locale} />
         <DayJourney label={t("機器龍的一天")}>
