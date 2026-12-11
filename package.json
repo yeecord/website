@@ -33,7 +33,7 @@
     "tailwind-merge": "^3.7.3",
     "tailwindcss": "^4.3.5",
     "takumi-js": "^2.22.1",
-    "waku": "1.0.0-rc.5",
+    "waku": "1.0.0-rc.6",
     "zbsearch": "^4.0.4",
     "zod": "^4.6.7"
   },
