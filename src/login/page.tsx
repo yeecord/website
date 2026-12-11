@@ -5,7 +5,6 @@ import { PreferencesMenu } from "~/components/dashboard/preferences";
 import { Button } from "~/components/ui/button";
 import { contentPath, type Locale, staticPath } from "~/i18n";
 import { translator } from "~/i18n/translate";
-import { LocalizedMeta } from "~/localized-page";
 
 export function LoginPage({ locale }: { locale: Locale }) {
   const t = translator(locale);
@@ -14,10 +13,6 @@ export function LoginPage({ locale }: { locale: Locale }) {
 
   return (
     <main className="grid min-h-svh lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
-      <LocalizedMeta
-        title={t("伺服器設定")}
-        description={t("登入後可以看每個伺服器開了哪些功能、哪些出了問題。")}
-      />
       <div className="flex flex-col px-6 py-8 sm:px-12">
         <div className="flex items-center justify-between gap-4">
           <a href={staticPath(locale)} className={`flex items-center gap-2.5 ${link}`}>

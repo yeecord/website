@@ -5,19 +5,13 @@ import { footer } from "~/config";
 import { Cloud, GroundBand, Plant } from "~/home/scene";
 import type { Locale } from "~/i18n";
 import { translator } from "~/i18n/translate";
-import { localizedLayout, LocalizedMeta } from "~/localized-page";
+import { baseOptions } from "~/layout-config";
 
 export function InstallPage({ locale }: { locale: Locale }) {
   const t = translator(locale);
 
   return (
-    <HomeLayout {...localizedLayout(locale)}>
-      <LocalizedMeta
-        title={t("安裝 YEE 式機器龍")}
-        description={t(
-          "權限自己勾，勾多少拿多少。也可以裝到自己的帳號上，私訊和任何伺服器都能用。",
-        )}
-      />
+    <HomeLayout {...baseOptions(locale)}>
       <main className="overflow-x-clip">
         <div className="relative mx-auto w-full max-w-4xl px-4 pt-12 pb-24">
           <Cloud kind="wide" width={150} className="top-6 left-[1%] max-sm:w-20" />

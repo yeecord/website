@@ -31,9 +31,9 @@ import {
 } from "./src/i18n";
 import { baseOptions } from "./src/layout-config";
 import { LegalPage } from "./src/legal-layout";
-import { staticPageLinks } from "./src/localized-page";
-import { localizedPagesPlugin } from "./src/localized-pages-plugin";
+import { localizedPagesPlugin, staticPageHead } from "./src/localized-pages-plugin";
 import { blogPostHead } from "./src/blog/head";
+import { componentEmbedPlugin } from "./src/component-embed";
 import { BlogOgImage, OgImage, ogFonts } from "./src/og-image";
 import { ogPlugin } from "./src/og-plugin";
 import { searchPlugin } from "./src/search-plugin";
@@ -113,6 +113,7 @@ export const app = createPress(
   searchPlugin(),
   localizedPagesPlugin(),
   ogPlugin(),
+  componentEmbedPlugin(),
   blogPlugin({ source: "blog" }),
 );
 
@@ -200,7 +201,7 @@ export default app.config({
     }
 
     if (path !== undefined) {
-      return staticPageLinks(path);
+      return staticPageHead(path);
     }
 
     return siteHead;
