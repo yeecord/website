@@ -4,12 +4,12 @@ import {
   ArrowLeft,
   ChevronsUpDown,
   CircleAlert,
-  LayoutGrid,
   LogOut,
   RotateCw,
   ServerOff,
   ShieldOff,
   SunMoon,
+  X,
 } from "lucide-react";
 import {
   type MouseEvent,
@@ -22,7 +22,7 @@ import {
 import { type Locale, staticPath } from "~/i18n";
 import { type Translate, translator } from "~/i18n/translate";
 import { Lockup } from "~/components/Lockup";
-import { Alert, AlertDescription, AlertTitle } from "~/components/ui/alert";
+import { Alert, AlertDescription } from "~/components/ui/alert";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -32,7 +32,6 @@ import {
   BreadcrumbSeparator,
 } from "~/components/ui/breadcrumb";
 import { Button, buttonVariants } from "~/components/ui/button";
-import { Card, CardContent } from "~/components/ui/card";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -50,16 +49,8 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from "~/components/ui/empty";
-import {
-  Item,
-  ItemActions,
-  ItemContent,
-  ItemDescription,
-  ItemGroup,
-  ItemMedia,
-  ItemTitle,
-} from "~/components/ui/item";
 import { Separator } from "~/components/ui/separator";
+import { Sheet, SheetContent, SheetHeader, SheetTitle } from "~/components/ui/sheet";
 import {
   Sidebar,
   SidebarContent,
@@ -78,6 +69,8 @@ import {
   useSidebar,
 } from "~/components/ui/sidebar";
 import { Skeleton } from "~/components/ui/skeleton";
+import { useIsMobile } from "~/hooks/use-mobile";
+import { cn } from "~/utils/cn";
 import {
   type ErrorCode,
   type Guild,
@@ -96,8 +89,8 @@ import {
   fill,
   groups,
   type PageState,
-  StatusBadge,
-  StatusIcon,
+  ProblemNote,
+  StatusText,
   stateOf,
 } from "./features";
 import { loginPage } from "./login";
@@ -279,15 +272,18 @@ export function Dashboard({ locale }: { locale: Locale }) {
     load();
   };
 
+  const visit = (target: string | null) => {
+    window.history.pushState(null, "", pageHref(target));
+    setSlug(target);
+  };
+
   const go = (target: string | null) => (event: MouseEvent<HTMLElement>) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.button === 1) {
       return;
     }
 
     event.preventDefault();
-    window.history.pushState(null, "", pageHref(target));
-    setSlug(target);
-    window.scrollTo({ top: 0 });
+    visit(target);
   };
 
   const logout = async () => {
@@ -353,9 +349,16 @@ export function Dashboard({ locale }: { locale: Locale }) {
           }
           loading={view.panel.state === "loading"}
           title={
-            view.panel.state === "ready" ? (
-              <PageTitle t={t} page={page} go={go} status={pageState?.status} />
-            ) : null
+            view.panel.state === "ready" ? <PageTitle t={t} page={page} go={go} /> : null
+          }
+          panel={
+            view.panel.state === "ready" && pageState
+              ? {
+                  title: t(pageState.page.label),
+                  body: <FeaturePanel key={`${view.guild?.id}/${pageState.page.slug}`} t={t} locale={locale} state={pageState} />,
+                  close: () => visit(null),
+                }
+              : undefined
           }
         >
           {view.linkConflict && (
@@ -380,17 +383,17 @@ export function Dashboard({ locale }: { locale: Locale }) {
               body={t("清單只列出你能管理、而且機器龍也在的伺服器。重新登入會更新清單。")}
             />
           )}
-          {view.panel.state === "ready" &&
-            (pageState ? (
-              <FeatureView
-                key={`${view.guild?.id}/${pageState.page.slug}`}
-                t={t}
-                locale={locale}
-                state={pageState}
-              />
-            ) : (
-              <Overview key={view.guild?.id} t={t} locale={locale} states={states} go={go} />
-            ))}
+          {view.panel.state === "ready" && view.guild && (
+            <Overview
+              key={view.guild.id}
+              t={t}
+              locale={locale}
+              guild={view.guild}
+              states={states}
+              current={page}
+              go={go}
+            />
+          )}
         </Shell>
       );
     }
@@ -399,7 +402,9 @@ export function Dashboard({ locale }: { locale: Locale }) {
 
 type Go = (target: string | null) => (event: MouseEvent<HTMLElement>) => void;
 
-/** The dashboard's frame: shadcn's sidebar beside the page, a drawer on narrow screens. */
+type Docked = { title: ReactNode; body: ReactNode; close: () => void };
+
+/** The dashboard's frame: shadcn's sidebar beside the page, a drawer on narrow screens, and a panel docked on the right. */
 function Shell({
   t,
   locale,
@@ -410,6 +415,7 @@ function Shell({
   loading,
   onLogout,
   logoutFailed,
+  panel,
   children,
 }: {
   t: Translate;
@@ -421,6 +427,7 @@ function Shell({
   loading?: boolean;
   onLogout?: () => void;
   logoutFailed?: boolean;
+  panel?: Docked;
   children?: ReactNode;
 }) {
   return (
@@ -482,33 +489,26 @@ function Shell({
           )}
         </SidebarFooter>
       </Sidebar>
-      <SidebarInset>
-        <header className="flex h-14 shrink-0 items-center gap-2 px-4 lg:px-8">
-          <SidebarTrigger className="-ml-1 md:hidden" aria-label={t("所有功能")} />
-          <Separator orientation="vertical" className="mr-1 h-4 md:hidden" />
-          {title}
-        </header>
-        <section aria-live="polite" className="flex flex-1 flex-col gap-8 px-4 pt-4 pb-16 lg:px-8">
-          <div className="motion-stagger mx-auto flex w-full max-w-5xl flex-col gap-8">
-            {loading ? <PanelSkeleton /> : children}
-          </div>
-        </section>
+      <SidebarInset className="flex-row">
+        <div className="flex min-w-0 flex-1 flex-col">
+          <header className="flex h-12 shrink-0 items-center gap-2 px-4 lg:px-6">
+            <SidebarTrigger className="-ml-1 md:hidden" aria-label={t("所有功能")} />
+            <Separator orientation="vertical" className="mr-1 h-4 md:hidden" />
+            {title}
+          </header>
+          <section aria-live="polite" className="flex flex-1 flex-col px-4 pt-2 pb-16 lg:px-6">
+            <div className="motion-stagger mx-auto flex w-full max-w-3xl flex-col gap-6">
+              {loading ? <PanelSkeleton /> : children}
+            </div>
+          </section>
+        </div>
+        {panel && <SidePanel t={t} panel={panel} />}
       </SidebarInset>
     </SidebarProvider>
   );
 }
 
-function PageTitle({
-  t,
-  page,
-  go,
-  status,
-}: {
-  t: Translate;
-  page: FeaturePage | undefined;
-  go: Go;
-  status: PageState["status"] | undefined;
-}) {
+function PageTitle({ t, page, go }: { t: Translate; page: FeaturePage | undefined; go: Go }) {
   return (
     <div className="flex min-w-0 flex-1 items-center gap-3">
       <h2 className="sr-only">{t(page?.label ?? "總覽")}</h2>
@@ -537,7 +537,6 @@ function PageTitle({
           )}
         </BreadcrumbList>
       </Breadcrumb>
-      {status && <StatusBadge t={t} status={status} />}
     </div>
   );
 }
@@ -655,7 +654,6 @@ function PageNav({
               isActive={!current}
               render={<a href={pageHref(null)} onClick={visit(null)} />}
             >
-              <LayoutGrid />
               <span>{t("總覽")}</span>
             </SidebarMenuButton>
             {failing > 0 && (
@@ -669,23 +667,19 @@ function PageNav({
           <SidebarGroupLabel>{t(group.label)}</SidebarGroupLabel>
           <SidebarMenu>
             {group.pages.map((page) => {
-              const Icon = page.icon;
-              const state = states.find((state) => state.page === page);
+              const failing =
+                states.find((state) => state.page === page)?.status === "failing";
 
               return (
                 <SidebarMenuItem key={page.slug}>
                   <SidebarMenuButton
                     isActive={page === current}
+                    className={cn(failing && "text-destructive hover:text-destructive")}
                     render={<a href={pageHref(page.slug)} onClick={visit(page.slug)} />}
                   >
-                    <Icon />
                     <span>{t(page.label)}</span>
+                    {failing && <span className="sr-only">{t("要處理")}</span>}
                   </SidebarMenuButton>
-                  {state?.status === "failing" && (
-                    <SidebarMenuBadge>
-                      <CircleAlert className="size-4 text-destructive" aria-label={t("要處理")} />
-                    </SidebarMenuBadge>
-                  )}
                 </SidebarMenuItem>
               );
             })}
@@ -699,182 +693,176 @@ function PageNav({
 function Overview({
   t,
   locale,
+  guild,
   states,
+  current,
   go,
 }: {
   t: Translate;
   locale: Locale;
+  guild: Guild;
   states: PageState[];
+  current: FeaturePage | undefined;
   go: Go;
 }) {
   const describe = describer(t, locale);
   const failing = states.filter((state) => state.status === "failing");
+  const enabled = states.filter((state) => state.status !== "not_configured").length;
 
   return (
     <>
-      {failing.length > 0 && (
-        <section aria-labelledby="overview-failing" className="flex flex-col gap-3">
-          <GroupHeading id="overview-failing" label={t("要處理")} count={failing.length} />
-          <ItemGroup className="gap-3">
-            {failing.map((state) => {
-              const told = state.feature?.last_failure
-                ? describe.failure(state.feature, state.feature.last_failure)
-                : { title: t(state.page.label) };
+      <div className="flex flex-col gap-0.5">
+        <h1 className="font-semibold text-2xl tracking-tight">{guild.name}</h1>
+        <p className="text-muted-foreground text-sm">
+          {enabled > 0 ? fill(t("已啟用 {count} 項功能"), { count: enabled }) : t("還沒啟用任何功能")}
+        </p>
+      </div>
+      {failing.map((state) => (
+        <a
+          key={state.page.slug}
+          href={pageHref(state.page.slug)}
+          onClick={go(state.page.slug)}
+          className="rounded-xl transition-opacity hover:opacity-90"
+        >
+          <Problem t={t} describe={describe} state={state} />
+        </a>
+      ))}
+      {groups.map((group) => (
+        <section key={group.label} aria-label={t(group.label)} className="flex flex-col gap-2">
+          <h2 className="font-semibold text-sm">{t(group.label)}</h2>
+          <div className="flex flex-col rounded-xl border bg-card p-1">
+            {group.pages.map((page) => {
+              const state = states.find((state) => state.page === page);
+              const status = state?.status ?? "not_configured";
+              const value = state?.feature && status !== "not_configured" ? describe.value(state.feature) : undefined;
 
               return (
-                <Item
-                  key={state.page.slug}
-                  variant="outline"
-                  className="bg-card hover:bg-accent"
-                  render={<a href={pageHref(state.page.slug)} onClick={go(state.page.slug)} />}
+                <a
+                  key={page.slug}
+                  href={pageHref(page.slug)}
+                  onClick={go(page.slug)}
+                  aria-current={page === current ? "page" : undefined}
+                  className="grid h-9 grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-lg px-2.5 text-sm transition-colors hover:bg-accent aria-[current=page]:bg-accent sm:grid-cols-[9rem_minmax(0,1fr)_5.5rem]"
                 >
-                  <ItemMedia>
-                    <StatusIcon status="failing" t={t} />
-                  </ItemMedia>
-                  <ItemContent>
-                    <ItemTitle>
-                      <span>{told.title}</span>
-                    </ItemTitle>
-                    {told.detail && (
-                      <ItemDescription className="line-clamp-none leading-relaxed">
-                        {told.detail}
-                      </ItemDescription>
+                  <span className="truncate font-medium">{t(page.label)}</span>
+                  <span
+                    className={cn(
+                      "truncate max-sm:hidden",
+                      value ? "text-muted-foreground" : "text-muted-foreground/70",
                     )}
-                  </ItemContent>
-                </Item>
+                  >
+                    {value ?? t(page.blurb)}
+                  </span>
+                  <StatusText t={t} status={status} className="justify-self-end" />
+                </a>
               );
             })}
-          </ItemGroup>
-        </section>
-      )}
-      <section aria-labelledby="overview-all" className="flex flex-col gap-6">
-        <GroupHeading id="overview-all" label={t("所有功能")} />
-        {groups.map((group) => (
-          <div key={group.label} className="flex flex-col gap-3">
-            <h4 className="text-muted-foreground text-sm">{t(group.label)}</h4>
-            <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-              {group.pages.map((page) => {
-                const status = states.find((state) => state.page === page)?.status ?? "not_configured";
-                const Icon = page.icon;
-
-                return (
-                  <Item
-                    key={page.slug}
-                    variant="outline"
-                    className="bg-card hover:bg-accent"
-                    render={<a href={pageHref(page.slug)} onClick={go(page.slug)} />}
-                  >
-                    <ItemMedia variant="icon">
-                      <Icon />
-                    </ItemMedia>
-                    <ItemContent>
-                      <ItemTitle>{t(page.label)}</ItemTitle>
-                    </ItemContent>
-                    <ItemActions>
-                      <StatusBadge t={t} status={status} />
-                    </ItemActions>
-                  </Item>
-                );
-              })}
-            </div>
           </div>
-        ))}
-      </section>
-      <p className="text-muted-foreground text-sm">
-        {t("這裡只能看。要改設定，在 Discord 裡用對應的斜線指令。")}
-      </p>
+        </section>
+      ))}
     </>
   );
 }
 
-function FeatureView({
+function Problem({
   t,
-  locale,
+  describe,
   state,
 }: {
   t: Translate;
-  locale: Locale;
+  describe: ReturnType<typeof describer>;
   state: PageState;
 }) {
+  const told = state.feature?.last_failure
+    ? describe.failure(state.feature, state.feature.last_failure)
+    : { title: t(state.page.label) };
+
+  return <ProblemNote title={told.title} detail={told.detail} />;
+}
+
+/** One feature's settings, or how to set it up, shown in the side panel. */
+function FeaturePanel({ t, locale, state }: { t: Translate; locale: Locale; state: PageState }) {
   const describe = describer(t, locale);
   const { feature, status, command, page } = state;
-  const Icon = page.icon;
-  const told = feature?.last_failure ? describe.failure(feature, feature.last_failure) : undefined;
   const settings = feature && status !== "not_configured" ? describe.settings(feature) : [];
 
   if (status === "not_configured") {
     return (
-      <Empty className="border border-dashed">
-        <EmptyHeader>
-          <EmptyMedia variant="icon">
-            <Icon />
-          </EmptyMedia>
-          <EmptyTitle>{t("這個功能還沒設定")}</EmptyTitle>
-          <EmptyDescription>
-            {fill(t("在 Discord 用 {command} 開始設定"), { command: <Command name={command} /> })}
-          </EmptyDescription>
-        </EmptyHeader>
-      </Empty>
+      <div className="flex flex-col gap-3 text-sm leading-relaxed">
+        <p>{t(page.blurb)}</p>
+        <p className="text-muted-foreground">
+          {fill(t("在 Discord 用 {command} 開始設定"), { command: <Command name={command} /> })}
+        </p>
+      </div>
     );
   }
 
   return (
-    <>
-      {status === "failing" && told && (
-        <Alert>
-          <CircleAlert className="text-destructive" />
-          <AlertTitle>{told.title}</AlertTitle>
-          {told.detail && (
-            <AlertDescription className="leading-relaxed">{told.detail}</AlertDescription>
-          )}
-        </Alert>
-      )}
+    <div className="flex flex-col gap-4 text-sm">
+      {status === "failing" && <Problem t={t} describe={describe} state={state} />}
       {feature && (
-        <Card>
-          <CardContent>
-            {settings.length > 0 ? (
-              <dl className="grid gap-4 sm:grid-cols-[8rem_minmax(0,1fr)]">
-                {settings.map(([label, value]) => (
-                  <div key={label} className="contents">
-                    <dt className="text-muted-foreground">{t(label)}</dt>
-                    <dd className="leading-relaxed">{value}</dd>
-                  </div>
-                ))}
-              </dl>
-            ) : (
-              <p className="leading-relaxed">{describe.summary(feature)}</p>
-            )}
-          </CardContent>
-        </Card>
+        <div className="rounded-xl border bg-card p-4">
+          {settings.length > 0 ? (
+            <dl className="grid grid-cols-[5rem_minmax(0,1fr)] gap-x-4 gap-y-3">
+              {settings.map(([label, value]) => (
+                <div key={label} className="contents">
+                  <dt className="text-muted-foreground">{t(label)}</dt>
+                  <dd className="leading-relaxed">{value}</dd>
+                </div>
+              ))}
+            </dl>
+          ) : (
+            <p className="leading-relaxed">{describe.summary(feature)}</p>
+          )}
+        </div>
       )}
       <p className="text-muted-foreground leading-relaxed">
         {fill(t("在 Discord 用 {command} 修改設定"), { command: <Command name={command} /> })}
       </p>
-    </>
+    </div>
   );
 }
 
-function GroupHeading({ id, label, count }: { id: string; label: string; count?: number }) {
+/** The panel docked beside the page on wide screens, and a sheet from the right on narrow ones. */
+function SidePanel({ t, panel }: { t: Translate; panel: Docked }) {
+  const isMobile = useIsMobile();
+
+  if (isMobile) {
+    return (
+      <Sheet open onOpenChange={(open) => !open && panel.close()}>
+        <SheetContent className="gap-0">
+          <SheetHeader>
+            <SheetTitle>{panel.title}</SheetTitle>
+          </SheetHeader>
+          <div className="overflow-y-auto px-4 pb-6">{panel.body}</div>
+        </SheetContent>
+      </Sheet>
+    );
+  }
+
   return (
-    <h3 id={id} className="flex items-baseline gap-2 font-semibold text-lg">
-      {label}
-      {count !== undefined && (
-        <span className="font-normal text-muted-foreground tabular-nums">{count}</span>
-      )}
-    </h3>
+    <aside
+      aria-label={typeof panel.title === "string" ? panel.title : undefined}
+      className="fade-in-0 slide-in-from-right-2 sticky top-0 flex h-svh w-[22rem] shrink-0 animate-in flex-col border-l bg-background duration-200 ease-(--ease-out) motion-reduce:animate-none"
+    >
+      <header className="flex h-12 shrink-0 items-center gap-2 pr-2 pl-5">
+        <h2 className="min-w-0 flex-1 truncate font-semibold">{panel.title}</h2>
+        <Button variant="ghost" size="icon-sm" aria-label={t("關閉")} onClick={panel.close}>
+          <X />
+        </Button>
+      </header>
+      <div className="min-h-0 flex-1 overflow-y-auto px-5 pt-1 pb-6">{panel.body}</div>
+    </aside>
   );
 }
 
 function PanelSkeleton() {
   return (
     <div className="flex flex-col gap-3" aria-busy>
-      <Skeleton className="mb-2 h-6 w-28" />
+      <Skeleton className="mb-2 h-8 w-40" />
       <Skeleton className="h-20 rounded-xl" />
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-        {[0, 1, 2].map((key) => (
-          <Skeleton key={key} className="h-16 rounded-xl" />
-        ))}
-      </div>
+      <Skeleton className="h-28 rounded-xl" />
+      <Skeleton className="h-20 rounded-xl" />
     </div>
   );
 }
