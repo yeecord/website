@@ -36,6 +36,8 @@ import { baseOptions } from "./src/layout-config";
 import { LegalPage } from "./src/legal-layout";
 import { localizedPagesPlugin, staticPageHead } from "./src/localized-pages-plugin";
 import { blogPostHead } from "./src/blog/head";
+import { blogListingsPlugin } from "./src/blog/listings-plugin";
+import { docsPageHead } from "./src/docs-head";
 import { componentEmbedPlugin } from "./src/component-embed";
 import { BlogOgImage, OgImage, ogFonts } from "./src/og-image";
 import { ogPlugin } from "./src/og-plugin";
@@ -44,7 +46,7 @@ import { sidebarCommandsPlugin } from "./src/sidebar-commands";
 
 const docs = defineDocs({
   dir: "content/docs",
-  docs: { schema: pageSchema },
+  docs: { schema: pageSchema.extend({ seoTitle: z.string().optional() }) },
   meta: { schema: metaSchema },
 });
 
@@ -143,6 +145,7 @@ export const app = createPress(
   ogPlugin(),
   componentEmbedPlugin(),
   blogPlugin({ source: "blog" }),
+  blogListingsPlugin(),
 );
 
 export default app.config({
@@ -211,7 +214,23 @@ export default app.config({
       branch: "master",
     },
   },
-  head({ page, path }) {
+  async head({ page, path }) {
+    if (page?.type === "docs") {
+      const loader = await this.getLoader();
+      const trail = page.slugs.flatMap((_, i) => {
+        const parent = loader.getPage(page.slugs.slice(0, i), page.locale);
+
+        return parent?.type === "docs" ? [parent] : [];
+      });
+
+      return docsPageHead(
+        toLocale(page.locale),
+        page,
+        [...trail, page],
+        page.slugs.at(-1) === "faq" ? await this.getPageStructuredData(page) : undefined,
+      );
+    }
+
     if (page) {
       const suffix = page.type && titleSuffixes[page.type];
 
