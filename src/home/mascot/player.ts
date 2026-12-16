@@ -66,128 +66,62 @@ function blend(skins: Mat[], w: number[], x: number, y: number): [number, number
 
 type Vec = [number, number];
 
-const NECK_SAMPLES = 24;
-/** The share of the neck, from its base, over which points fade from their bone weights onto the curve. */
-const NECK_FADE = 1;
+/** Each side of the neck has its own arc. An offset from a centreline folds when the bend radius falls below the neck radius. */
+class NeckEdge {
+  private readonly shares: number[];
 
-/**
- * A bendy neck after Blender's B-Bones and Spine's path constraint: points weighted to the neck chain lie on one cubic Bézier
- * from the base of `Neck1` to the jaw joint, at the share of the neck and the offset from its axis they had at rest. The
- * curve leaves along `Neck1` and arrives along the head, turned back by the head's rest angle, so the neck bends as one arc and
- * meets the head without a crease. Points are placed by arc length, so the neck keeps its length only as far as the curve
- * does. Only this player draws it; a Rive runtime skins the same points with their bone weights.
- */
-class NeckCurve {
-  private readonly origin: Vec;
-  private readonly axis: Vec;
-  private readonly length: number;
-  private readonly headAngle: number;
-  private readonly points: Vec[] = [];
-  private readonly arcs: number[] = [];
-  private readonly controls: Vec[] = [];
+  private constructor(private readonly start: number, end: number, points: number[]) {
+    const distances: number[] = [];
+    let length = 0;
 
-  private constructor(
-    private readonly chain: number[],
-    private readonly head: number,
-    binds: Mat[],
-  ) {
-    const [, , , , x0, y0] = binds[chain[0] ?? 0] ?? [1, 0, 0, 1, 0, 0];
-    const [ha, hb, , , x1, y1] = binds[head] ?? [1, 0, 0, 1, 0, 0];
-
-    this.length = Math.hypot(x1 - x0, y1 - y0);
-    this.origin = [x0, y0];
-    this.axis = [(x1 - x0) / this.length, (y1 - y0) / this.length];
-    this.headAngle = Math.atan2(hb, ha) - Math.atan2(this.axis[1], this.axis[0]);
-  }
-
-  /** The curve for a rig with bones named `Neck1`… and `Head`, or none. */
-  static of(bones: Bone[]): NeckCurve | undefined {
-    const chain = bones.flatMap(({ name }, i) => (/^Neck\d+$/.test(name) ? [i] : []));
-    const head = bones.findIndex(({ name }) => name === "Head");
-
-    return chain.length && head >= 0 ? new NeckCurve(chain, head, bones.map((b) => b.bind)) : undefined;
-  }
-
-  /** Lays the curve between the posed base and jaw joint. */
-  pose(worlds: Mat[], pose: Transform[]) {
-    const [ba, bb, , , x0, y0] = worlds[this.chain[0] ?? 0] ?? [1, 0, 0, 1, 0, 0];
-    const [ha, hb, , , x3, y3] = worlds[this.head] ?? [1, 0, 0, 1, 0, 0];
-    const reach = this.chain.reduce((sum, i) => sum + (pose[i]?.length ?? 0), 0) / 3;
-    const start = Math.atan2(bb, ba);
-    const end = Math.atan2(hb, ha) - this.headAngle;
-
-    this.controls.splice(
-      0,
-      4,
-      [x0, y0],
-      [x0 + Math.cos(start) * reach, y0 + Math.sin(start) * reach],
-      [x3 - Math.cos(end) * reach, y3 - Math.sin(end) * reach],
-      [x3, y3],
-    );
-    this.points.length = 0;
-    this.arcs.length = 0;
-
-    for (let i = 0; i <= NECK_SAMPLES; i++) {
-      const point = this.at(i / NECK_SAMPLES);
-      const last = this.points.at(-1);
-
-      this.arcs.push((this.arcs.at(-1) ?? 0) + (last ? Math.hypot(point[0] - last[0], point[1] - last[1]) : 0));
-      this.points.push(point);
-    }
-  }
-
-  /** Moves a skinned point onto the curve, or leaves it where its weights put it when it lies off the neck. */
-  place(w: number[], x: number, y: number, skinned: Vec): Vec {
-    if (!w.some((value, j) => j % 2 === 0 && this.chain.includes(value))) {
-      return skinned;
+    for (let i = start + 2; i <= end; i += 2) {
+      length += Math.hypot(points[i] - points[i - 2], points[i + 1] - points[i - 1]);
+      distances.push(length);
     }
 
-    const [dx, dy] = [x - this.origin[0], y - this.origin[1]];
-    const [ux, uy] = this.axis;
-    const share = (dx * ux + dy * uy) / this.length;
+    this.shares = distances.map((distance) => distance / length);
+  }
 
-    if (share <= 0 || share > 1) {
-      return skinned;
+  static of({ points, weights }: Shape["paths"][number], bones: Bone[]) {
+    const edges: NeckEdge[] = [];
+    let start = -1;
+
+    for (let i = 1; i < weights.length; i += 3) {
+      const onNeck = weights[i].some((value, j) => j % 2 === 0 && /^Neck\d+$/.test(bones[value].name));
+
+      if (onNeck && start < 0) {
+        start = (i - 3) * 2;
+      } else if (!onNeck && start >= 0) {
+        edges.push(new NeckEdge(start, i * 2, points));
+        start = -1;
+      }
     }
 
-    const offset = dx * -uy + dy * ux;
-    const t = this.param(share);
-    const [px, py] = this.at(t);
-    const [tx, ty] = this.tangent(t);
-    const fade = Math.min(1, share / NECK_FADE);
-    const mix = fade * fade * (3 - 2 * fade);
-    const [cx, cy] = [px - ty * offset, py + tx * offset];
-
-    return [skinned[0] + (cx - skinned[0]) * mix, skinned[1] + (cy - skinned[1]) * mix];
+    return edges;
   }
 
-  /** The Bézier parameter at a share of the curve's arc length. */
-  private param(share: number): number {
-    const target = share * (this.arcs.at(-1) ?? 0);
-    const i = Math.max(1, this.arcs.findIndex((arc) => arc >= target));
-    const a = this.arcs[i - 1] ?? 0;
-    const b = this.arcs[i] ?? 0;
+  /** Fit the edge to the tangents at the rigid jaw and torso, preserving the drawn contour at rest. */
+  bend(out: number[], mix: number) {
+    const start = this.start, end = start + this.shares.length * 2;
+    const x0 = out[start], y0 = out[start + 1], x3 = out[end], y3 = out[end + 1];
+    const reach = Math.hypot(x3 - x0, y3 - y0) / 2;
+    const handle = (i: number, adjacent: number): Vec => {
+      const dx = out[i] - out[adjacent], dy = out[i + 1] - out[adjacent + 1];
+      const scale = reach / (Math.hypot(dx, dy) || 1);
 
-    return (i - 1 + (b > a ? (target - a) / (b - a) : 0)) / NECK_SAMPLES;
-  }
+      return [out[i] + dx * scale, out[i + 1] + dy * scale];
+    };
+    const [x1, y1] = handle(start, start - 2);
+    const [x2, y2] = handle(end, end + 2);
 
-  private at(t: number): Vec {
-    const [p0 = [0, 0], p1 = [0, 0], p2 = [0, 0], p3 = [0, 0]] = this.controls;
-    const s = 1 - t;
-    const [k0, k1, k2, k3] = [s * s * s, 3 * s * s * t, 3 * s * t * t, t * t * t];
+    for (let j = 0; j < this.shares.length - 1; j++) {
+      const i = start + 2 * (j + 1);
+      const t = this.shares[j], s = 1 - t;
+      const a = s ** 3, b = 3 * s * s * t, c = 3 * s * t * t, d = t ** 3;
 
-    return [k0 * p0[0] + k1 * p1[0] + k2 * p2[0] + k3 * p3[0], k0 * p0[1] + k1 * p1[1] + k2 * p2[1] + k3 * p3[1]];
-  }
-
-  private tangent(t: number): Vec {
-    const [p0 = [0, 0], p1 = [0, 0], p2 = [0, 0], p3 = [0, 0]] = this.controls;
-    const s = 1 - t;
-    const [k0, k1, k2] = [3 * s * s, 6 * s * t, 3 * t * t];
-    const x = k0 * (p1[0] - p0[0]) + k1 * (p2[0] - p1[0]) + k2 * (p3[0] - p2[0]);
-    const y = k0 * (p1[1] - p0[1]) + k1 * (p2[1] - p1[1]) + k2 * (p3[1] - p2[1]);
-    const n = Math.hypot(x, y) || 1;
-
-    return [x / n, y / n];
+      out[i] += (a * x0 + b * x1 + c * x2 + d * x3 - out[i]) * mix;
+      out[i + 1] += (a * y0 + b * y1 + c * y2 + d * y3 - out[i + 1]) * mix;
+    }
   }
 }
 
@@ -227,8 +161,7 @@ class Timeline {
     }
   }
 
-  /** Writes this timeline's values at `frame` into the pose, mixed over what is there by `mix`. */
-  apply(frame: number, pose: Transform[], rig: Transform, mix: number) {
+  apply(frame: number, pose: Transform[], rig: Transform) {
     const time = this.anim.loop ? frame % this.anim.duration : Math.min(frame, this.anim.duration);
 
     for (const { object, property, keys } of this.anim.tracks) {
@@ -238,8 +171,7 @@ class Timeline {
         continue;
       }
 
-      const value = this.sample(keys, time);
-      target[property] += (value - target[property]) * mix;
+      target[property] = this.sample(keys, time);
     }
   }
 
@@ -273,41 +205,12 @@ class Timeline {
 
 type Playing = { timeline: Timeline; frame: number };
 
-/** One state machine layer: the playing state, and the one it is blending out of. */
-class Layer {
-  from: Playing | undefined;
-  mix = 1;
-  private mixSeconds = 0;
+type Pose = { pose: Transform[]; rig: Transform };
+const properties: Property[] = ["x", "y", "rotation", "scaleX", "scaleY", "length"];
 
-  constructor(public current: Playing) {}
-
-  go(next: Playing, ms: number) {
-    this.from = ms > 0 ? this.current : undefined;
-    this.current = next;
-    this.mix = ms > 0 ? 0 : 1;
-    this.mixSeconds = ms / 1000;
-  }
-
-  advance(seconds: number) {
-    this.current.frame += seconds * 60;
-
-    if (this.from) {
-      this.from.frame += seconds * 60;
-      this.mix = Math.min(1, this.mix + seconds / this.mixSeconds);
-
-      if (this.mix >= 1) {
-        this.from = undefined;
-      }
-    }
-  }
-
-  get blending() {
-    return this.from !== undefined;
-  }
-
-  apply(pose: Transform[], rig: Transform) {
-    this.from?.timeline.apply(this.from.frame, pose, rig, 1);
-    this.current.timeline.apply(this.current.frame, pose, rig, this.mix);
+function mixTransform(target: Transform, from: Transform, weight: number) {
+  for (const key of properties) {
+    target[key] += (from[key] - target[key]) * weight;
   }
 }
 
@@ -321,12 +224,14 @@ export class MascotPlayer {
   private readonly ctx: CanvasRenderingContext2D;
   private readonly timelines: Record<string, Timeline>;
   private readonly binds: Mat[];
-  private readonly neck: NeckCurve | undefined;
+  private readonly neckEdges = new Map<number[], NeckEdge[]>();
+  private readonly head: number;
   /** Per shape, the bone every point is rigid to, whose frame its gradients turn with, or -1. */
   private readonly rigidBones: number[];
   private readonly idle: Playing;
-  private readonly body: Layer;
-  private readonly blink: Layer;
+  private body: Playing;
+  private blink: Playing;
+  private fade?: { from: Pose; elapsed: number; duration: number };
   private readonly triggers = new Set<Trigger>();
   private face: Face = "normal";
   private running = false;
@@ -339,6 +244,11 @@ export class MascotPlayer {
   private last = 0;
   private scale = 1;
   private readonly onMove = (e: PointerEvent) => this.setHovering(this.hit(e));
+  private readonly onPress = (e: PointerEvent) => {
+    if (e.button === 0 && this.hit(e)) {
+      this.fire("stretch");
+    }
+  };
   private readonly onLeave = () => this.setHovering(false);
 
   constructor(
@@ -355,21 +265,33 @@ export class MascotPlayer {
     this.ctx = ctx;
     this.timelines = Object.fromEntries(Object.entries(data.animations).map(([name, anim]) => [name, new Timeline(anim)]));
     this.binds = data.bones.map((b) => invert(b.bind));
-    this.neck = NeckCurve.of(data.bones);
+    this.head = data.bones.findIndex((b) => b.name === "Head");
+
+    for (const shape of data.shapes) {
+      for (const path of shape.paths) {
+        const edges = NeckEdge.of(path, data.bones);
+
+        if (edges.length) {
+          this.neckEdges.set(path.points, edges);
+        }
+      }
+    }
     this.rigidBones = data.shapes.map(({ paths }) => {
       const bones = new Set(paths.flatMap(({ weights }) => weights.map((w) => (w.length === 2 ? (w[0] ?? -1) : -1))));
 
       return bones.size === 1 ? ([...bones][0] ?? -1) : -1;
     });
     this.idle = this.play("Idle");
-    this.body = new Layer(this.idle);
-    this.blink = new Layer(this.play("Wait 4s"));
+    this.body = this.idle;
+    this.blink = this.play("Wait 4s");
+    canvas.addEventListener("pointerdown", this.onPress);
     canvas.addEventListener("pointermove", this.onMove);
     canvas.addEventListener("pointerleave", this.onLeave);
   }
 
   destroy() {
     this.stop();
+    this.canvas.removeEventListener("pointerdown", this.onPress);
     this.canvas.removeEventListener("pointermove", this.onMove);
     this.canvas.removeEventListener("pointerleave", this.onLeave);
   }
@@ -443,60 +365,81 @@ export class MascotPlayer {
   }
 
   private step(seconds: number) {
-    this.body.advance(seconds);
-    this.blink.advance(seconds);
-    this.transitions();
-    this.triggers.clear();
+    this.body.frame += seconds * 60;
+    this.blink.frame += seconds * 60;
 
-    const { pose, rig } = this.rest();
+    const current = this.rest();
+    const { pose, rig } = current;
 
-    this.body.apply(pose, rig);
-    this.blink.apply(pose, rig);
-    this.render(pose, rig);
-  }
+    this.body.timeline.apply(this.body.frame, pose, rig);
+    if (this.fade) {
+      const fade = this.fade;
 
-  /** Mirrors the Dino state machine in scene.rml, plus the Dead slump that goes with the knocked-out face drawn here and a blink when ducking or stretching. */
-  private transitions() {
-    const { body, blink, timelines } = this;
-    const at = body.current.timeline;
+      fade.elapsed += seconds;
+      if (fade.elapsed >= fade.duration) {
+        this.fade = undefined;
+      } else {
+        const weight = (1 - fade.elapsed / fade.duration) ** 2;
 
-    if (!body.blending) {
-      const moving = at === timelines.Run || at === timelines.Jump || at === timelines.Duck || at === timelines.Dead;
-      const pose =
-        this.face === "dead" ? "Dead" : this.running ? (this.airborne ? "Jump" : this.ducking ? "Duck" : "Run") : undefined;
-
-      if (pose && at !== timelines[pose]) {
-        body.go(this.play(pose), pose === "Run" ? 100 : 80);
-
-        if (pose === "Duck") {
-          this.blinkNow();
-        }
-      } else if (!pose && moving) {
-        body.go(this.idle, 150);
-      } else if (!moving) {
-        if (at !== timelines.Stretch && this.triggers.has("stretch")) {
-          body.go(this.play("Stretch"), 120);
-          this.blinkNow();
-        } else if (at === timelines.Idle && this.triggers.has("happy")) {
-          body.go(this.play("Happy"), 120);
-        } else if (at !== timelines.Idle && at.done(body.current.frame)) {
-          body.go(this.idle, 200);
-        }
+        mixTransform(rig, fade.from.rig, weight);
+        pose.forEach((bone, i) => mixTransform(bone, fade.from.pose[i], weight));
       }
     }
 
-    if (blink.current.timeline.done(blink.current.frame)) {
-      const after = blink.current.timeline;
-      blink.go(this.play(after === timelines.Blink ? this.pick() : after === timelines["Blink twice"] ? "Wait 4s" : "Blink"), 0);
+    this.transitions(current);
+    this.triggers.clear();
+    this.blink.timeline.apply(this.blink.frame, pose, rig);
+    this.render(pose, rig);
+  }
+
+  /** Fades from the pose on screen, so an interruption also eases bones the next animation does not key back to rest. */
+  private go(next: Playing, ms: number, current: Pose) {
+    this.body = next;
+    this.fade = { from: structuredClone(current), elapsed: 0, duration: ms / 1000 };
+  }
+
+  /** Mirrors the Dino state machine in scene.rml, plus the Dead slump that goes with the knocked-out face drawn here and a blink when ducking or stretching. */
+  private transitions(current: Pose) {
+    const { body, blink, timelines } = this;
+    const at = body.timeline;
+    const moving = at === timelines.Run || at === timelines.Jump || at === timelines.Duck || at === timelines.Dead;
+    const game = this.face === "dead" ? "Dead" : this.running ? (this.airborne ? "Jump" : this.ducking ? "Duck" : "Run") : undefined;
+
+    if (blink.timeline.done(blink.frame)) {
+      this.blink = this.play(blink.timeline === timelines.Blink ? this.pick() : blink.timeline === timelines["Blink twice"] ? "Wait 4s" : "Blink");
+    }
+
+    if (game && at !== timelines[game]) {
+      const next = this.play(game);
+      const duration = { Run: 100, Duck: 110, Jump: 80, Dead: 180 };
+
+      if ((game === "Duck" && at === timelines.Run) || (game === "Run" && at === timelines.Duck)) {
+        next.frame = body.frame;
+      }
+
+      this.go(next, duration[game], current);
+      if (game === "Duck") {
+        this.blinkNow();
+      }
+    } else if (!game && moving) {
+      this.go(this.idle, 150, current);
+    } else if (!moving) {
+      if (at !== timelines.Stretch && this.triggers.has("stretch")) {
+        this.go(this.play("Stretch"), 100, current);
+        this.blinkNow();
+      } else if (at === timelines.Idle && this.triggers.has("happy")) {
+        this.go(this.play("Happy"), 80, current);
+      } else if (at !== timelines.Idle && at.done(body.frame)) {
+        this.go(this.idle, 150, current);
+      }
     }
   }
 
-  /** Blinks on a big head move, as animators do to mark it; a blink already under way is left to finish. */
   private blinkNow() {
     const { blink, timelines } = this;
 
-    if (blink.current.timeline !== timelines.Blink && blink.current.timeline !== timelines["Blink twice"]) {
-      blink.go(this.play("Blink"), 0);
+    if (blink.timeline !== timelines.Blink && blink.timeline !== timelines["Blink twice"]) {
+      this.blink = this.play("Blink");
     }
   }
 
@@ -518,7 +461,7 @@ export class MascotPlayer {
 
   private render(pose: Transform[], rig: Transform) {
     const { ctx, canvas, data, view } = this;
-    const dpr = window.devicePixelRatio || 1;
+    const dpr = globalThis.devicePixelRatio || 1;
     const width = Math.round(canvas.clientWidth * dpr);
     const height = Math.round(canvas.clientHeight * dpr);
 
@@ -543,8 +486,6 @@ export class MascotPlayer {
     });
 
     const skins = worlds.map((w, i) => multiply(w, this.binds[i] ?? w));
-
-    this.neck?.pose(worlds, pose);
 
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -585,7 +526,18 @@ export class MascotPlayer {
       const [a, b, c, d, e, f] = skins[w[0] ?? 0] ?? [1, 0, 0, 1, 0, 0];
       const skinned: Vec = w.length <= 2 ? [a * x + c * y + e, b * x + d * y + f] : blend(skins, w, x, y);
 
-      out.push(...(this.neck?.place(w, x, y, skinned) ?? skinned));
+      out.push(...skinned);
+    }
+
+    const edges = this.neckEdges.get(points);
+
+    if (edges) {
+      const [cos] = skins[this.head];
+      const mix = 1 - Math.max(0, cos) ** 2;
+
+      for (const edge of edges) {
+        edge.bend(out, mix);
+      }
     }
 
     const n = out.length / 6;
@@ -707,7 +659,7 @@ export class MascotPlayer {
   }
 
   private hit(e: PointerEvent) {
-    const dpr = window.devicePixelRatio || 1;
+    const dpr = globalThis.devicePixelRatio || 1;
 
     return this.bodyPath !== undefined && this.ctx.isPointInPath(this.bodyPath, e.offsetX * dpr, e.offsetY * dpr);
   }
