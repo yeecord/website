@@ -1,7 +1,7 @@
 "use client";
 
 import type { SharedProps } from "fumadocs-ui/components/dialog/search";
-import { lazy, useState } from "react";
+import { lazy, Suspense, useState } from "react";
 
 const SearchContent = lazy(() => import("./search-content"));
 
@@ -12,5 +12,9 @@ export default function SearchDialog(props: SharedProps) {
     setMounted(true);
   }
 
-  return mounted ? <SearchContent {...props} /> : null;
+  return mounted ? (
+    <Suspense fallback={null}>
+      <SearchContent {...props} />
+    </Suspense>
+  ) : null;
 }
