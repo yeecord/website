@@ -21,8 +21,8 @@ const pages = [
   {
     path: "/",
     component: HomePage,
-    title: "Yeecord - 萬中選一的 Discord 機器人",
-    description: "YEE 式機器龍用全中文介面提供抽獎、身分組和動態語音，已有 35 萬個伺服器安裝",
+    title: "YEE 式機器龍｜Discord 管理與小遊戲機器人",
+    description: "用 YEE 式機器龍管理 Discord 伺服器，讓成員自己領身分組、開語音房，也能在頻道輸入 /冒險，單挑鳶妖或和朋友一起破甲。",
   },
   {
     path: "/install",

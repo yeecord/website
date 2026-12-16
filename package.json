@@ -14,7 +14,6 @@
     "@fumadocs/language": "^0.2.21",
     "@fumapress/blog": "^0.1.2",
     "@fumapress/language": "^1.1.4",
-    "@number-flow/react": "^0.6.2",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "cn": "^0.5.2",

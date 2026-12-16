@@ -1,70 +1,143 @@
-import { HomeLayout } from "fumadocs-ui/layouts/home";
-import type { ComponentType } from "react";
-import Footer from "~/components/Footer";
 import {
-  AutoChannelsDemo,
-  GiveawayFlowDemo,
-  PollFlowDemo,
-  RoleMenuDemo,
-} from "~/components/mdx/feature-flows";
-import { FormFlowDemo } from "~/components/mdx/form-flow";
-import { footer } from "~/config";
-import { Community } from "~/home/Community";
-import { DayJourney, Station } from "~/home/DayJourney";
-import { Hero } from "~/home/Hero";
-import type { Locale } from "~/i18n";
+  contentPath,
+  type Locale,
+  localeCodes,
+  locales,
+  staticPath,
+} from "~/i18n";
 import { type Phrase, translator } from "~/i18n/translate";
-import { baseOptions } from "~/layout-config";
+import { Hero, Invite } from "./Hero";
+import { Management } from "./Management";
 
-/* 每個時段一個功能，示範直接用說明文件裡的同一套，跟機器龍真正的回覆一致 */
-const hours: {
-  time: string;
+const turns: {
+  image: string;
+  alt: Phrase;
   title: Phrase;
-  sentence: Phrase;
-  tone: "light" | "dark";
-  Demo: ComponentType<{ locale?: Locale }>;
+  description: Phrase;
 }[] = [
-  { time: "07:00", title: "身分組", sentence: "新成員進來自動發，或讓成員自己按按鈕領。", tone: "light", Demo: RoleMenuDemo },
-  { time: "10:00", title: "表單", sentence: "成員按一顆按鈕，就能私下找管理員，結案後自動封存。", tone: "light", Demo: FormFlowDemo },
-  { time: "12:00", title: "抽獎", sentence: "辦抽獎，一條指令的事", tone: "light", Demo: GiveawayFlowDemo },
-  { time: "15:00", title: "投票", sentence: "最多 18 個選項，可以匿名，結果能匯出", tone: "light", Demo: PollFlowDemo },
-  { time: "18:00", title: "動態語音頻道", sentence: "有人進語音就開一間專屬房間，人走了自動收。", tone: "dark", Demo: AutoChannelsDemo },
+  {
+    image: "opening",
+    alt: "第一回合，鳶妖還有兩層羽甲，準備俯衝小龍，造成 55 點傷害。",
+    title: "鳶妖瞄準了小龍",
+    description:
+      "小龍和阿海都選破甲，就能中斷這次俯衝。兩個人都不會受傷，還能拆掉一層羽甲。",
+  },
+  {
+    image: "interrupt",
+    alt: "第二回合，兩人各有 90 點血。鳶妖暈眩，羽甲剩一層。",
+    title: "趁鳶妖暈眩，一起反攻",
+    description:
+      "這回合鳶妖不會出手。兩人都選「趁暈猛攻」，就能打掉牠 30 點血。下次遇到拍浪，記得幫隊友擋一下。",
+  },
 ];
+
+function SectionHeading({
+  title,
+  href,
+  label,
+}: {
+  title: string;
+  href: string;
+  label: string;
+}) {
+  return (
+    <div className="mb-7 flex flex-wrap items-center justify-between gap-x-5">
+      <h2>{title}</h2>
+      <a
+        href={href}
+        className="inline-flex min-h-11 items-center font-bold underline"
+      >
+        {label} →
+      </a>
+    </div>
+  );
+}
 
 export function HomePage({ locale }: { locale: Locale }) {
   const t = translator(locale);
 
   return (
-    <HomeLayout {...baseOptions(locale)}>
-      <main className="overflow-x-clip">
-        <Hero locale={locale} />
-        <DayJourney label={t("機器龍的一天")}>
-          <div className="mx-auto flex min-h-[60svh] w-full max-w-[1100px] flex-col justify-end gap-3 px-4 pt-32 md:px-6">
-            <h2 className="font-bold text-4xl text-day-ink tracking-tight sm:text-6xl dark:text-white">
-              {t("進來參觀一下")}
-            </h2>
-            <p className="max-w-xl text-pretty text-day-ink/75 text-lg sm:text-xl dark:text-white/75">
+    <div className="home bg-amber-50 text-day-ink leading-relaxed underline-offset-4 [&_h2]:text-[clamp(30px,3.3vw,48px)] [&_h2]:leading-tight [&_h2]:font-black [&_h2]:tracking-tight [&_a:hover]:underline [&_a:focus-visible]:outline-4 [&_a:focus-visible]:outline-offset-4 [&_a:focus-visible]:outline-violet-500">
+      <Hero locale={locale} />
+      <main>
+        <section
+          id="manage"
+          className="mx-auto w-[90%] max-w-280 py-14 md:py-20"
+        >
+          <SectionHeading
+            title={t("管理 Discord 伺服器")}
+            href={contentPath(locale, "/docs/commands")}
+            label={t("查看全部指令")}
+          />
+          <Management locale={locale} />
+        </section>
+        <section
+          id="game"
+          className="bg-linear-to-b from-yee-navy to-yee-sky text-white"
+        >
+          <div className="mx-auto w-[90%] max-w-280 pt-14 pb-6 md:pt-20">
+            <SectionHeading
+              title={locale === "en" ? t("鳶妖冒險玩法") : t("鳶妖冒險")}
+              href={contentPath(locale, "/docs/commands/adventure")}
+              label={t("看完整玩法")}
+            />
+            <p className="text-lg">
               {t(
-                "用指令打開歡迎訊息、身分組或抽獎的設定卡，再選項目、填資料，不用記一串參數",
+                "在 Discord 頻道輸入 /冒險。一個人出海，能迎擊鳶妖的俯衝。找朋友一起上船，就能合力拆掉牠的羽甲。",
               )}
             </p>
+            <div className="my-8 grid gap-8 md:grid-cols-2">
+              {turns.map(({ image, alt, title, description }) => (
+                <article key={image}>
+                  <img
+                    loading="lazy"
+                    width="1040"
+                    height="585"
+                    className="mb-5 w-full rounded-2xl border-2 border-white/45"
+                    src={`/img/rpg/battle-${image}.webp`}
+                    alt={t(alt)}
+                  />
+                  <h3 className="mb-3 text-2xl font-bold text-amber-200">
+                    {t(title)}
+                  </h3>
+                  <p>{t(description)}</p>
+                </article>
+              ))}
+            </div>
+            <p className="text-blue-100">
+              {t("鳶妖冒險還在測試，打贏暫時沒有獎勵。")}
+            </p>
           </div>
-          {hours.map(({ time, title, sentence, tone, Demo }, i) => (
-            <Station
-              key={time}
-              time={time}
-              tone={tone}
-              side={i % 2 ? "left" : "right"}
-              title={t(title)}
-              sentence={t(sentence)}
-            >
-              <Demo locale={locale} />
-            </Station>
-          ))}
-          <Community locale={locale} />
-        </DayJourney>
+        </section>
       </main>
-      <Footer categories={footer(locale)} brand={t("YEE 式機器龍")} />
-    </HomeLayout>
+      <footer className="relative bg-yee-sky px-5 py-14 text-center text-white md:py-20">
+        <img
+          alt=""
+          loading="lazy"
+          width="72"
+          height="76"
+          className="mx-auto mb-4 lg:absolute lg:top-16 lg:left-[10%]"
+          src="/home/scene/moon.svg"
+        />
+        <h2>{t("把機器龍加到你的伺服器")}</h2>
+        <div className="my-8 flex flex-wrap items-center justify-center gap-5">
+          <Invite locale={locale} />
+          <a className="underline" href="https://discord.gg/yeecord">
+            {t("到 Discord 問問題")}
+          </a>
+        </div>
+        <div className="flex flex-wrap justify-center gap-5 underline">
+          <a href={contentPath(locale, "/privacy/")}>{t("隱私權聲明")}</a>
+          <a href={contentPath(locale, "/terms/")}>{t("使用條款")}</a>
+          {localeCodes
+            .filter((code) => code !== locale)
+            .map((code) => (
+              <a key={code} hrefLang={code} href={staticPath(code)}>
+                {locales[code].label}
+              </a>
+            ))}
+        </div>
+      </footer>
+    </div>
   );
 }

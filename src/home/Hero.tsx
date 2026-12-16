@@ -1,143 +1,132 @@
-import Link from "fumadocs-core/link";
+import { Interpolate } from "~/components/mdx/discord";
 import { contentPath, type Locale, staticPath } from "~/i18n";
-import { type Translate, translator } from "~/i18n/translate";
-import { DinoGame } from "./DinoGame";
-import { ServerCount } from "./ServerCount";
-import { Cloud, GroundBand, Plant, Rabbit, Scroller, Sky, Village } from "./scene";
+import { translator } from "~/i18n/translate";
 
-const SERVERS = [
-  { img: "/home/customers/apex-tw.png", name: "APEX Taiwan" },
-  { img: "/home/customers/valorant-tw.png", name: "VALORANT Taiwan" },
-  { img: "/home/customers/avery.png", name: "Avery" },
-  { img: "/home/customers/zeitfrei.png", name: "ZeitFrei" },
-  { img: "/home/customers/daptor.png", name: "有感筆電軍團 - Daptor Army" },
-  { img: "/home/customers/empressival.png", name: "Empressival" },
-  { img: "/home/customers/daidai.png", name: "老查呆呆の迷因調查局總部" },
-];
+export function Invite({ locale }: { locale: Locale }) {
+  return (
+    <a className="btn-chunky" href={staticPath(locale, "/install/")}>
+      {translator(locale)("邀請機器龍")} ＋
+    </a>
+  );
+}
 
 export function Hero({ locale }: { locale: Locale }) {
   const t = translator(locale);
 
   return (
-    <div data-hero className="group/hero relative z-2 w-full">
-      <Sky>
-        <div className="relative flex flex-col items-center px-4 pt-16 pb-52 text-center sm:pt-20 sm:pb-72 md:pt-28"
-        >
-          <Scroller factor={0.08}>
-            <Cloud
-              kind="wide"
-              width={200}
-              className="top-[5%] left-[6%] [--drift:80px] [animation-duration:48s] max-lg:w-36 max-sm:w-24"
-            />
-            <Cloud
-              kind="small"
-              width={110}
-              className="top-[36%] left-[18%] opacity-80 [--drift:-56px] [animation-duration:32s] max-lg:hidden"
-            />
-            <Cloud
-              kind="wide"
-              width={240}
-              className="top-[9%] right-[7%] [--drift:-90px] [animation-duration:56s] max-lg:top-[3%] max-lg:right-[10%] max-lg:w-28 max-sm:top-[3%] max-sm:w-24"
-            />
-            <Cloud
-              kind="small"
-              width={90}
-              className="top-[40%] right-[24%] opacity-70 [--drift:48px] [animation-duration:26s] max-lg:hidden"
-            />
-          </Scroller>
-          <div
-            data-hero-copy
-            className="relative flex flex-col items-center gap-6 transition-[opacity,transform] duration-320 ease-[cubic-bezier(0.23,1,0.32,1)] group-data-game/hero:pointer-events-none group-data-game/hero:-translate-y-4 group-data-game/hero:opacity-0 group-data-game/hero:duration-180 motion-reduce:transition-none sm:gap-7"
+    <>
+      <header className="relative isolate overflow-hidden bg-linear-to-b from-day-noon-top to-teal-50">
+        <nav className="mx-auto flex w-[90%] max-w-280 items-center gap-3 py-5 text-sm font-bold md:gap-6 md:text-base">
+          <a
+            className="mr-auto flex items-center gap-2 text-base font-black md:text-xl"
+            href={staticPath(locale)}
           >
-            <h1 className="text-balance font-bold text-[2.6rem] leading-[1.15] tracking-tight sm:text-6xl xl:text-7xl">
-              {t("一隻恐龍")}
-              <br />
-              {t("搞定整個")}
-              <span className="text-primary">{t("伺服器")}</span>
-            </h1>
-            <p className="max-w-136 text-base text-muted-foreground text-pretty sm:text-lg md:text-xl">
-              {t("抽獎、身分組、動態語音，介面全中文，免費使用")}
-            </p>
-            <div className="flex flex-wrap justify-center gap-3">
-              <Link href={`${staticPath(locale, "/install")}/`} className="btn-chunky">
-                {t("安裝機器人")}
-              </Link>
-              <Link
-                href={contentPath(locale, "/docs")}
-                className="btn-chunky-secondary"
-              >
-                {t("看使用教學")}
-              </Link>
-            </div>
+            <img
+              width="42"
+              height="42"
+              className="size-8 max-[365px]:hidden md:size-10"
+              src="/img/logo.svg"
+              alt=""
+            />
+            {t("YEE 式機器龍")}
+          </a>
+          <a href="#manage">{t("伺服器管理")}</a>
+          <a href="#game">{t("鳶妖冒險")}</a>
+        </nav>
+        <div className="mx-auto w-[90%] max-w-280 pt-8 pb-[clamp(200px,56vw,320px)] text-center md:pt-16 md:pb-36 md:text-left">
+          <h1 className="text-[clamp(34px,10.8vw,60px)] leading-[1.16] font-black tracking-[-.055em] md:text-[min(5.6vw,80px)]">
+            {t("一隻恐龍")}
+            <br />
+            {t("搞定整個")}
+            <span className="text-scene-forest">{t("伺服器")}</span>
+          </h1>
+          <p className="mx-auto my-6 max-w-110 text-pretty text-[17px] leading-relaxed md:mx-0 md:max-w-[min(52%,470px)] md:text-xl">
+            {t(
+              "讓成員在 Discord 自己領身分組、開語音房。想玩一場？輸入 /冒險，找朋友一起出海打鳶妖。",
+            )}
+          </p>
+          <div className="flex flex-wrap justify-center gap-3 md:justify-start">
+            <Invite locale={locale} />
+            <a
+              href={contentPath(locale, "/docs")}
+              className="btn-chunky-secondary"
+            >
+              {t("看使用教學")}
+            </a>
           </div>
-          <Village className="h-32 sm:h-44" />
-          <DinoGame locale={locale} alt={t("YEE 式機器龍")} />
+          <a
+            className="mt-6 inline-block text-sm text-day-ink/75 underline"
+            href={contentPath(locale, "/blog/thats-why-i-gave-up-on-music")}
+          >
+            {t("想聽音樂？音樂功能已經停止，看看原因")}
+          </a>
         </div>
-      </Sky>
-      <GroundBand>
-        <Scroller factor={1}>
-          <Forest />
-        </Scroller>
-        <ServerProof t={t} />
-      </GroundBand>
-    </div>
-  );
-}
-
-function Forest() {
-  return (
-    <div className="absolute inset-x-0 top-0">
-      <Plant kind="pine" height={150} className="bottom-full right-[4%] max-sm:h-24 max-sm:w-auto" />
-      <Plant kind="bush" height={46} className="bottom-full right-[10%] [animation-delay:-1.5s]" />
-      <Rabbit className="bottom-full right-[13.5%] max-sm:hidden" />
-      <Plant
-        kind="flowers"
-        height={36}
-        className="bottom-full right-[16%] [animation-delay:-3s] max-sm:hidden"
-      />
-      <Plant
-        kind="tree"
-        height={120}
-        className="bottom-full left-[33%] [animation-delay:-2s] max-lg:hidden"
-      />
-      <Plant
-        kind="flowers"
-        height={30}
-        className="bottom-full left-[8%] [animation-delay:-4s] max-sm:hidden"
-      />
-      <Plant
-        kind="bush"
-        height={40}
-        className="bottom-full left-[3%] [animation-delay:-2.6s]"
-      />
-    </div>
-  );
-}
-
-function ServerProof({ t }: { t: Translate }) {
-  return (
-    <div
-      data-hero-copy
-      className="flex flex-col items-center justify-center gap-3 px-4 pt-8 pb-6 transition-opacity duration-320 ease-[cubic-bezier(0.23,1,0.32,1)] group-data-game/hero:pointer-events-none group-data-game/hero:opacity-0 group-data-game/hero:duration-180 motion-reduce:transition-none sm:flex-row sm:gap-5"
-    >
-      <div className="-space-x-3 flex shrink-0 items-center">
-        {SERVERS.map((server) => (
+        <div
+          aria-hidden
+          className="absolute inset-0 -z-10 bg-[url(/home/scene/hills.svg)] bg-size-[140%_14%] bg-bottom bg-no-repeat md:bg-size-[100%_21%] [&_img]:absolute"
+        >
           <img
-            key={server.name}
-            alt={server.name}
-            title={server.name}
-            src={server.img}
-            width="40"
-            height="40"
-            className="size-10 rounded-full border-2 border-white/70 shadow-sm"
+            alt=""
+            src="/home/scene/cloud-wide.svg"
+            className="bottom-[21%] left-[7%] w-1/5 md:top-[18%] md:right-[30%] md:left-auto md:w-[14%]"
           />
+          <img
+            alt=""
+            src="/home/scene/balloon.svg"
+            className="right-[10%] bottom-[15%] w-[10%] rotate-9 md:top-[15%] md:right-[6%] md:w-[6%]"
+          />
+          <img
+            alt=""
+            src="/home/scene/pine.svg"
+            className="bottom-[4%] left-[13%] w-[13%] md:right-[36%] md:left-auto md:w-[8%]"
+          />
+          <img
+            alt=""
+            fetchPriority="high"
+            width="1024"
+            height="920"
+            src="/brand/yeecord/poses/happy.png"
+            className="right-[18%] bottom-0 w-[min(54vw,305px)] md:right-[max(1%,50%-600px)] md:bottom-[2%] md:w-[min(38vw,490px)]"
+          />
+          <img
+            alt=""
+            src="/home/scene/flowers.svg"
+            className="right-[15%] bottom-[2%] w-[11%] md:right-[9%] md:w-[6%]"
+          />
+        </div>
+      </header>
+      <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-3 bg-yee-grass px-2 py-6 text-center font-bold md:gap-x-8">
+        <strong className="max-md:w-full">
+          <Interpolate
+            text={t("{count} 個伺服器都在用機器龍")}
+            values={{ count: `${(350000).toLocaleString("en-US")}+` }}
+          />
+        </strong>
+        {[
+          [t("APEX Taiwan"), "apex-tw"],
+          [t("VALORANT Taiwan"), "valorant-tw"],
+        ].map(([name, icon]) => (
+          <span
+            key={icon}
+            className="flex items-center gap-1 text-xs md:gap-2 md:text-base"
+          >
+            <img
+              className="size-7 rounded-full md:size-10"
+              alt=""
+              width="40"
+              height="40"
+              src={`/home/customers/${icon}.png`}
+            />
+            {name}
+          </span>
         ))}
+        <a
+          className="underline max-md:w-full"
+          href="https://status.yeecord.com/"
+        >
+          {t("查看服務狀態")} ↗
+        </a>
       </div>
-      <p className="text-balance text-center font-medium leading-snug max-sm:text-sm">
-        {t("APEX Taiwan、VALORANT Taiwan 等")}
-        <ServerCount value={350000} suffix="+" className="mx-1 font-bold text-scene-forest dark:text-primary" />
-        {t("個伺服器都在用")}
-      </p>
-    </div>
+    </>
   );
 }

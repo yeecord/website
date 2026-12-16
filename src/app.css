@@ -1,6 +1,3 @@
-/* Hallmark · redesign: full (/) · genre: playful · theme: brand (Yeecord) · signature: the dinosaur's day, scrolled from morning to night through live Discord demos */
-/* critique: the old page fell from the hero's sky into a flat grey and stacked three centred boxes; now one sky runs the length of the page and each hour shows a feature you can press */
-/* Hallmark · dropped the hand-built demo server and the owners' quotes · each hour now shows the docs' own demo of one feature, which tracks the bot's real replies */
 /* waive 48, 7a, 22, 24b in the .discord-* rules · they copy Discord's own colours and spacing so the demos read as Discord */
 @import "tailwindcss";
 @import "tw-animate-css";
@@ -20,36 +17,10 @@
   --color-yee-staging: #5e38a8;
   --color-yee-dev: #ba4e25;
   --color-yee-grass: #a8e2b3;
-  /* 首頁「機器龍的一天」每個時段的天色，上緣到下緣 */
-  --color-day-morning-top: #ffe2b8;
-  --color-day-morning-bottom: #fff6e6;
   --color-day-noon-top: #b9dcff;
-  --color-day-noon-bottom: #eaf5ff;
-  --color-day-dusk-top: #2c2a52;
-  --color-day-dusk-bottom: #d0704c;
-  --color-day-night-top: #0d1524;
-  --color-day-night-bottom: #13201a;
-  --color-day-dim-morning-top: #1a2438;
-  --color-day-dim-morning-bottom: #2b2a33;
-  --color-day-dim-noon-top: #15233b;
-  --color-day-dim-noon-bottom: #1c2c44;
-  --color-day-dim-dusk-top: #1f1b36;
-  --color-day-dim-dusk-bottom: #4a2d2a;
   --color-day-ink: #17233b;
-  /* 首頁 hero 的天空，跟「機器龍的一天」的早晨接在一起 */
-  --color-scene-sky-top: #d9e8ff;
-  --color-scene-sky-mid: #e8f1ff;
-  --color-scene-sky-bottom: #f2f8ff;
-  --color-scene-dim-mid: #101a26;
-  --color-scene-dim-bottom: #13201a;
-  --color-scene-night-bottom: #1a2a22;
   --color-scene-forest: #17713a;
-  --color-scene-star-glow: rgb(255 196 61 / 0.95);
-  --color-scene-shadow: rgb(0 0 0 / 0.25);
   --color-day-grass-dim: #16291d;
-  /* 時刻數字用實色，太陽經過時躲在數字後面，不會透出來 */
-  --color-day-time-light: #c9cdd6;
-  --color-day-time-dark: #3f4656;
   /* Tailwind 內建的 ease-out、ease-in-out 太軟，換成比較有力的曲線，全站的 ease-out 都跟著用 */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
@@ -528,32 +499,6 @@ button.discord-button:active:not([aria-disabled="true"]),
     }
   }
 
-  @keyframes dino-hit {
-    0%,
-    100% {
-      transform: translateX(0);
-    }
-    20% {
-      transform: translateX(-7px) rotate(-4deg);
-    }
-    50% {
-      transform: translateX(5px) rotate(3deg);
-    }
-    80% {
-      transform: translateX(-3px);
-    }
-  }
-
-  @keyframes hint-fade {
-    0%,
-    60% {
-      opacity: 1;
-    }
-    100% {
-      opacity: 0;
-    }
-  }
-
   @keyframes cloud-drift {
     to {
       transform: translateX(var(--drift, 64px));
@@ -677,16 +622,28 @@ button.discord-button:active:not([aria-disabled="true"]),
   box-shadow: 0 4px 0 color-mix(in oklab, var(--color-fd-primary) 55%, black);
 }
 
-/* fd-secondary 在深色下幾乎等於背景色，連硬陰影都看不見，改成從前景色調出來的實色 */
-.btn-chunky-secondary {
-  background-color: color-mix(
-    in oklab,
-    var(--color-fd-foreground) 12%,
-    var(--color-fd-background)
-  );
-  color: var(--color-fd-foreground);
-  box-shadow: 0 4px 0
-    color-mix(in oklab, var(--color-fd-foreground) 28%, var(--color-fd-background));
+.home :is(.btn-chunky, .btn-chunky-secondary) {
+  border: 2px solid var(--color-day-ink);
+  background-color: white;
+  color: var(--color-day-ink);
+  box-shadow: 0 4px 0 var(--color-day-ink);
+}
+
+.home .btn-chunky {
+  background-color: var(--color-yellow-300);
+}
+
+@media (hover: hover) {
+  .home :is(.btn-chunky, .btn-chunky-secondary):hover {
+    background-color: var(--color-yellow-200);
+    text-decoration: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home :is(.btn-chunky, .btn-chunky-secondary) {
+    transition: none;
+  }
 }
 
 .btn-chunky:focus-visible,
@@ -696,7 +653,7 @@ button.discord-button:active:not([aria-disabled="true"]),
 }
 
 .btn-chunky:active,
-.btn-chunky-secondary:active {
+.home :is(.btn-chunky, .btn-chunky-secondary):active {
   transform: translateY(4px);
   box-shadow: 0 0 0 transparent;
 }
