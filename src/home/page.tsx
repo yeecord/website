@@ -1,11 +1,9 @@
-import {
-  contentPath,
-  type Locale,
-  localeCodes,
-  locales,
-  staticPath,
-} from "~/i18n";
+import { HomeLayout } from "fumadocs-ui/layouts/home";
+import Footer from "~/components/Footer";
+import { footer } from "~/config";
+import { contentPath, type Locale } from "~/i18n";
 import { type Phrase, translator } from "~/i18n/translate";
+import { baseOptions } from "~/layout-config";
 import { Hero, Invite } from "./Hero";
 import { Management } from "./Management";
 
@@ -57,13 +55,10 @@ export function HomePage({ locale }: { locale: Locale }) {
   const t = translator(locale);
 
   return (
-    <div className="home bg-amber-50 text-day-ink leading-relaxed underline-offset-4 [&_h2]:text-[clamp(30px,3.3vw,48px)] [&_h2]:leading-tight [&_h2]:font-black [&_h2]:tracking-tight [&_a:hover]:underline [&_a:focus-visible]:outline-4 [&_a:focus-visible]:outline-offset-4 [&_a:focus-visible]:outline-violet-500">
-      <Hero locale={locale} />
-      <main>
-        <section
-          id="manage"
-          className="mx-auto w-[90%] max-w-280 py-14 md:py-20"
-        >
+    <HomeLayout {...baseOptions(locale)}>
+      <main className="home overflow-x-clip bg-amber-50 text-day-ink leading-relaxed underline-offset-4 [&_h2]:text-[clamp(30px,3.3vw,48px)] [&_h2]:leading-tight [&_h2]:font-black [&_h2]:tracking-tight [&_a:hover]:underline [&_a:focus-visible]:outline-4 [&_a:focus-visible]:outline-offset-4 [&_a:focus-visible]:outline-violet-500">
+        <Hero locale={locale} />
+        <section className="mx-auto w-[90%] max-w-280 py-14 md:py-20">
           <SectionHeading
             title={t("管理 Discord 伺服器")}
             href={contentPath(locale, "/docs/commands")}
@@ -71,10 +66,7 @@ export function HomePage({ locale }: { locale: Locale }) {
           />
           <Management locale={locale} />
         </section>
-        <section
-          id="game"
-          className="bg-linear-to-b from-yee-navy to-yee-sky text-white"
-        >
+        <section className="bg-linear-to-b from-yee-navy to-yee-sky text-white">
           <div className="mx-auto w-[90%] max-w-280 pt-14 pb-6 md:pt-20">
             <SectionHeading
               title={locale === "en" ? t("鳶妖冒險玩法") : t("鳶妖冒險")}
@@ -109,35 +101,22 @@ export function HomePage({ locale }: { locale: Locale }) {
             </p>
           </div>
         </section>
+        <section className="relative bg-yee-sky px-5 py-14 text-center text-white md:py-20">
+          <img
+            alt=""
+            loading="lazy"
+            width="72"
+            height="76"
+            className="mx-auto mb-4 lg:absolute lg:top-16 lg:left-[10%]"
+            src="/home/scene/moon.svg"
+          />
+          <h2>{t("把機器龍加到你的伺服器")}</h2>
+          <div className="mt-8">
+            <Invite locale={locale} />
+          </div>
+        </section>
       </main>
-      <footer className="relative bg-yee-sky px-5 py-14 text-center text-white md:py-20">
-        <img
-          alt=""
-          loading="lazy"
-          width="72"
-          height="76"
-          className="mx-auto mb-4 lg:absolute lg:top-16 lg:left-[10%]"
-          src="/home/scene/moon.svg"
-        />
-        <h2>{t("把機器龍加到你的伺服器")}</h2>
-        <div className="my-8 flex flex-wrap items-center justify-center gap-5">
-          <Invite locale={locale} />
-          <a className="underline" href="https://discord.gg/yeecord">
-            {t("到 Discord 問問題")}
-          </a>
-        </div>
-        <div className="flex flex-wrap justify-center gap-5 underline">
-          <a href={contentPath(locale, "/privacy/")}>{t("隱私權聲明")}</a>
-          <a href={contentPath(locale, "/terms/")}>{t("使用條款")}</a>
-          {localeCodes
-            .filter((code) => code !== locale)
-            .map((code) => (
-              <a key={code} hrefLang={code} href={staticPath(code)}>
-                {locales[code].label}
-              </a>
-            ))}
-        </div>
-      </footer>
-    </div>
+      <Footer categories={footer(locale)} brand={t("YEE 式機器龍")} />
+    </HomeLayout>
   );
 }

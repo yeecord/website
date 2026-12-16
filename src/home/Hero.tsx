@@ -16,23 +16,6 @@ export function Hero({ locale }: { locale: Locale }) {
   return (
     <>
       <header className="relative isolate overflow-hidden bg-linear-to-b from-day-noon-top to-teal-50">
-        <nav className="mx-auto flex w-[90%] max-w-280 items-center gap-3 py-5 text-sm font-bold md:gap-6 md:text-base">
-          <a
-            className="mr-auto flex items-center gap-2 text-base font-black md:text-xl"
-            href={staticPath(locale)}
-          >
-            <img
-              width="42"
-              height="42"
-              className="size-8 max-[365px]:hidden md:size-10"
-              src="/img/logo.svg"
-              alt=""
-            />
-            {t("YEE 式機器龍")}
-          </a>
-          <a href="#manage">{t("伺服器管理")}</a>
-          <a href="#game">{t("鳶妖冒險")}</a>
-        </nav>
         <div className="mx-auto w-[90%] max-w-280 pt-8 pb-[clamp(200px,56vw,320px)] text-center md:pt-16 md:pb-36 md:text-left">
           <h1 className="text-[clamp(34px,10.8vw,60px)] leading-[1.16] font-black tracking-[-.055em] md:text-[min(5.6vw,80px)]">
             {t("一隻恐龍")}
