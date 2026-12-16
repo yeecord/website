@@ -52,10 +52,10 @@ export const en = {
     "This mode never touches server settings, so it asks for no permissions at all.",
   帶我回家: "Take me home",
   安裝到我的帳號: "Add to my account",
-  "YEE 式機器龍｜免費的 Discord 中文機器人":
-    "Yeecord | A free Discord bot for giveaways, polls and roles",
-  "YEE 式機器龍是全中文的 Discord 機器人，抽獎、投票、身分組選單、動態語音和歡迎訊息都用斜線指令設定，已有 35 萬個伺服器安裝。":
-    "Yeecord is a free Discord bot for giveaways, polls, role menus, dynamic voice channels and welcome messages, all set up with slash commands. More than 350,000 servers have installed it.",
+  "YEE 式機器龍｜Discord 管理與小遊戲機器人":
+    "Yeecord | A Discord bot for server management and community games",
+  "YEE 式機器龍是免費的 Discord 機器人，身分組選單、動態語音、歡迎訊息、抽獎和投票幫你管好伺服器，還能和群友組隊打鳶妖冒險。已有 35 萬個伺服器安裝。":
+    "Yeecord is a free Discord bot that runs your server with role menus, dynamic voice channels, welcome messages, giveaways and polls, and gives your members a co-op RPG adventure to play together. More than 350,000 servers have installed it.",
   一隻恐龍: "One dinosaur",
   搞定整個: "runs your whole ",
   伺服器: "server",

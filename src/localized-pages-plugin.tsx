@@ -22,8 +22,8 @@ const pages = [
   {
     path: "/",
     component: HomePage,
-    title: "YEE 式機器龍｜免費的 Discord 中文機器人",
-    description: "YEE 式機器龍是全中文的 Discord 機器人，抽獎、投票、身分組選單、動態語音和歡迎訊息都用斜線指令設定，已有 35 萬個伺服器安裝。",
+    title: "YEE 式機器龍｜Discord 管理與小遊戲機器人",
+    description: "YEE 式機器龍是免費的 Discord 機器人，身分組選單、動態語音、歡迎訊息、抽獎和投票幫你管好伺服器，還能和群友組隊打鳶妖冒險。已有 35 萬個伺服器安裝。",
   },
   {
     path: "/install",
