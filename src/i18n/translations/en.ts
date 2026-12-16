@@ -52,8 +52,8 @@ export const en = {
     "This mode never touches server settings, so it asks for no permissions at all.",
   帶我回家: "Take me home",
   安裝到我的帳號: "Add to my account",
-  "YEE 式機器龍 - 萬中選一的全中文 Discord 機器人":
-    "Yeecord - the one Chinese Discord bot you keep",
+  "YEE 式機器龍｜免費的 Discord 中文機器人":
+    "Yeecord | A free Chinese Discord bot",
   "YEE 式機器龍是全中文的 Discord 機器人，抽獎、投票、身分組選單、動態語音和歡迎訊息都用斜線指令設定，已有 35 萬個伺服器安裝。":
     "Yeecord is a Discord bot built in Chinese. Giveaways, polls, role menus, dynamic voice channels and welcome messages are all set up with slash commands, and more than 350,000 servers have installed it.",
   一隻恐龍: "One dinosaur",
