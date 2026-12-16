@@ -168,10 +168,9 @@ function neckWeights([x, y]: P): Influence[] {
   const s = ((NECK_BASE[1] - y) / (NECK_BASE[1] - HEAD_PIVOT[1])) * 3;
 
   if (s <= 0.5) {
-    // The back hands over far down the withers so it stretches into one arc as the head drops; the throat hands over
-    // within a few units of the shoulder cut, so it folds cleanly instead of being scooped out.
-    const back = smooth(-150, -215, y) * smooth(-60, 40, x);
-    const throat = smooth(NECK_BASE[1] + 4, NECK_BASE[1] - 4, y);
+    // Both edges need room to turn from the torso into the neck when the jaw drops below the shoulders.
+    const back = smooth(-150, -215, y) * smooth(-82, 40, x);
+    const throat = smooth(-140, NECK_BASE[1] - 10, y);
 
     return onto(torso([x, y]), [["Neck1", 1]], back + (throat - back) * smooth(70, 100, x));
   }
@@ -184,7 +183,7 @@ function neckWeights([x, y]: P): Influence[] {
     return handover("Neck2", "Neck3", s - 1.5);
   }
 
-  return [["Neck3", 1]];
+  return handover("Neck3", "Head", smooth(2.5, 3, s));
 }
 
 /** Each branch hands off to its neighbour before the next handover begins. */
@@ -219,14 +218,13 @@ function bodyWeights(p: P): Influence[] {
   const half = neighbour ? (x < a ? a - neighbour[1] : neighbour[0] - b) / 2 : 8;
   const fade = Math.max(1 - smooth(0, half, gap([a, b])), smooth(CROTCH_Y, CROTCH_Y + 8, y));
 
-  // The knee blends over a few units, so a bent leg keeps a round joint.
-  const limb = handover(`Leg${leg}`, `Shin${leg}`, smooth(KNEE_Y - 5, KNEE_Y + 5, y));
+  const limb = handover(`Leg${leg}`, `Shin${leg}`, smooth(KNEE_Y - 10, KNEE_Y + 10, y));
 
   // The leg hands over just below the crotch, so the crotch arcs stay on the torso and the visible leg turns as one piece.
   // The outer edges of the end legs run straight on from the chest and under the tail, so they hand over along a longer
   // stretch: the chest's from high up, the rump's from where the tail lets go.
   const mid = (a + b) / 2;
-  const crotch = smooth(CROTCH_Y - 2, CROTCH_Y + 8, y);
+  const crotch = smooth(CROTCH_Y, CROTCH_Y + 20, y);
   const outer = leg === 0 ? smooth(mid, a, x) : leg === LEG_SPANS.length - 1 ? smooth(mid, b, x) : 0;
   const hip = crotch + ((leg === 0 ? smooth(TAIL_Y, -34, y) : smooth(-70, -36, y)) - crotch) * outer;
 
