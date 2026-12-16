@@ -53,9 +53,9 @@ export const en = {
   帶我回家: "Take me home",
   安裝到我的帳號: "Add to my account",
   "YEE 式機器龍｜免費的 Discord 中文機器人":
-    "Yeecord | A free Chinese Discord bot",
+    "Yeecord | A free Discord bot for giveaways, polls and roles",
   "YEE 式機器龍是全中文的 Discord 機器人，抽獎、投票、身分組選單、動態語音和歡迎訊息都用斜線指令設定，已有 35 萬個伺服器安裝。":
-    "Yeecord is a Discord bot built in Chinese. Giveaways, polls, role menus, dynamic voice channels and welcome messages are all set up with slash commands, and more than 350,000 servers have installed it.",
+    "Yeecord is a free Discord bot for giveaways, polls, role menus, dynamic voice channels and welcome messages, all set up with slash commands. More than 350,000 servers have installed it.",
   一隻恐龍: "One dinosaur",
   搞定整個: "runs your whole ",
   伺服器: "server",
