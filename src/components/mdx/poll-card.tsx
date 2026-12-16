@@ -100,7 +100,7 @@ export function PollCard({
               <strong>{option.name}</strong>
             </p>
             <p>
-              <code>{meter(option.votes, total)}</code> {votes(option.votes)} ·{" "}
+              <PollMeter votes={option.votes} total={total} /> {votes(option.votes)} ·{" "}
               {percent(option.votes, total)}
             </p>
           </DiscordText>
@@ -114,10 +114,10 @@ export function PollCard({
   );
 }
 
-function meter(votes: number, total: number) {
+export function PollMeter({ votes, total }: { votes: number; total: number }) {
   const filled = total > 0 ? Math.round((votes / total) * BAR_CELLS) : 0;
 
-  return "█".repeat(filled) + "░".repeat(BAR_CELLS - filled);
+  return <code>{"█".repeat(filled) + "░".repeat(BAR_CELLS - filled)}</code>;
 }
 
 function percent(votes: number, total: number) {
