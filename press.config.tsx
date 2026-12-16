@@ -36,6 +36,7 @@ import { baseOptions } from "./src/layout-config";
 import { LegalPage } from "./src/legal-layout";
 import { localizedPagesPlugin, staticPageHead } from "./src/localized-pages-plugin";
 import { blogPostHead } from "./src/blog/head";
+import { announcementPlugin } from "./src/announcement";
 import { componentEmbedPlugin } from "./src/component-embed";
 import { BlogOgImage, OgImage, ogFonts } from "./src/og-image";
 import { ogPlugin } from "./src/og-plugin";
@@ -142,6 +143,7 @@ export const app = createPress(
   localizedPagesPlugin(),
   ogPlugin(),
   componentEmbedPlugin(),
+  announcementPlugin(),
   blogPlugin({ source: "blog" }),
 );
 

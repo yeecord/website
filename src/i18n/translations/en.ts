@@ -272,4 +272,5 @@ export const en = {
   "表單": "Forms",
   "投票": "Polls",
   "最多 18 個選項，可以匿名，結果能匯出": "Up to 18 options, anonymous if you like, with results you can export.",
+  "YEE 式機器龍整個重寫了，看看改了什麼": "Yeecord has been rewritten. See what changed",
 } satisfies Record<keyof typeof zhCn, string>;
