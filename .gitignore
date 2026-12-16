@@ -1,8 +1,6 @@
 # dependencies
 /node_modules
 
-.source
-
 # waku
 /dist
 /.waku

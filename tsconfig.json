@@ -1,5 +1,5 @@
 {
-  "include": ["**/*", ".source/**/*"],
+  "include": ["**/*"],
   "exclude": ["node_modules", "dist", ".waku", "out"],
   "compilerOptions": {
     "lib": ["DOM", "DOM.Iterable", "ESNext"],

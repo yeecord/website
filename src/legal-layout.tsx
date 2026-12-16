@@ -1,5 +1,5 @@
 import { footer } from "~/config";
-import { DocsBody } from "fumadocs-ui/page";
+import { DocsBody } from "fumadocs-ui/layouts/docs/page";
 import { HomeLayout } from "fumadocs-ui/layouts/home";
 import type { ReactNode } from "react";
 import Footer from "~/components/Footer";

@@ -1,7 +1,7 @@
 import type { BlogPost, TagInfo } from "@fumapress/blog";
 import { blogAuthors, domain, footer, type AuthorData } from "~/config";
 import Link from "fumadocs-core/link";
-import { DocsBody } from "fumadocs-ui/page";
+import { DocsBody } from "fumadocs-ui/layouts/docs/page";
 import { HomeLayout } from "fumadocs-ui/layouts/home";
 import { EyeIcon } from "lucide-react";
 import { Fragment, type ReactNode } from "react";
