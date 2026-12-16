@@ -1,9 +1,9 @@
 // Every language the site ships. Adding one here is what makes it appear in the
 // nav, the hreflang set, the search index and the generated static routes.
 export const locales = {
-  "zh-tw": { label: "繁體中文", hreflang: "zh-Hant", cjk: true },
-  "zh-cn": { label: "简体中文", hreflang: "zh-Hans", cjk: true },
-  en: { label: "English", hreflang: "en", cjk: false },
+  "zh-tw": { label: "繁體中文", hreflang: "zh-Hant" },
+  "zh-cn": { label: "简体中文", hreflang: "zh-Hans" },
+  en: { label: "English", hreflang: "en" },
 } as const;
 
 export type Locale = keyof typeof locales;

@@ -1,8 +1,6 @@
 # dependencies
 /node_modules
 
-.source
-
 # waku
 /dist
 /.waku
@@ -22,3 +20,4 @@
 .vscode
 public/og/*
 .wrangler/
+.source

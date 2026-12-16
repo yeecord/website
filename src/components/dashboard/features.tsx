@@ -1,27 +1,14 @@
-import {
-  AudioLines,
-  CircleAlert,
-  CircleCheck,
-  CircleDashed,
-  Crosshair,
-  Gift,
-  type LucideIcon,
-  Moon,
-  ShieldCheck,
-  Tag,
-  UserMinus,
-  UserPlus,
-} from "lucide-react";
 import type { ReactNode } from "react";
-import { Badge } from "~/components/ui/badge";
 import type { Locale } from "~/i18n";
 import type { Phrase, Translate } from "~/i18n/translate";
+import { cn } from "~/utils/cn";
 import type { Failure, FeatureStatus, GuildFeature, Named } from "./api";
 
 export type FeaturePage = {
   slug: string;
   label: Phrase;
-  icon: LucideIcon;
+  /** What the feature does, for a guild that has not set it up. */
+  blurb: Phrase;
   /** The slash command that sets the feature up, for a guild the API lists nothing for. */
   command: string;
   matches: (feature: GuildFeature) => boolean;
@@ -34,7 +21,7 @@ export const groups: { label: Phrase; pages: FeaturePage[] }[] = [
       {
         slug: "join",
         label: "加入通知",
-        icon: UserPlus,
+        blurb: "新成員加入時，在指定頻道發歡迎訊息",
         command: "member-notification",
         matches: (feature) =>
           feature.type === "member_notification" &&
@@ -43,7 +30,7 @@ export const groups: { label: Phrase; pages: FeaturePage[] }[] = [
       {
         slug: "leave",
         label: "離開通知",
-        icon: UserMinus,
+        blurb: "有人離開時，在指定頻道發道別訊息",
         command: "member-notification",
         matches: (feature) =>
           feature.type === "member_notification" &&
@@ -52,7 +39,7 @@ export const groups: { label: Phrase; pages: FeaturePage[] }[] = [
       {
         slug: "auto-role",
         label: "新成員身分組",
-        icon: Tag,
+        blurb: "新成員加入時自動給身分組",
         command: "auto-role",
         matches: (feature) => feature.type === "auto_role",
       },
@@ -64,14 +51,14 @@ export const groups: { label: Phrase; pages: FeaturePage[] }[] = [
       {
         slug: "auto-channels",
         label: "動態語音頻道",
-        icon: AudioLines,
+        blurb: "有人加入大廳就開一個專屬語音頻道，沒人用就收回",
         command: "auto-channels",
         matches: (feature) => feature.type === "auto_channels",
       },
       {
         slug: "afk-channel",
         label: "掛機頻道",
-        icon: Moon,
+        blurb: "讓機器龍一直待在某個語音頻道",
         command: "afk-channel set",
         matches: (feature) => feature.type === "afk_channel",
       },
@@ -83,14 +70,14 @@ export const groups: { label: Phrase; pages: FeaturePage[] }[] = [
       {
         slug: "trap-channel",
         label: "陷阱頻道",
-        icon: Crosshair,
+        blurb: "在陷阱頻道發言的非管理員會被立即封鎖",
         command: "bot-fight",
         matches: (feature) => feature.type === "trap_channel",
       },
       {
         slug: "scam-filter",
         label: "詐騙過濾",
-        icon: ShieldCheck,
+        blurb: "自動偵測並處理詐騙圖片訊息",
         command: "bot-fight",
         matches: (feature) => feature.type === "scam_filter",
       },
@@ -102,7 +89,7 @@ export const groups: { label: Phrase; pages: FeaturePage[] }[] = [
       {
         slug: "giveaway",
         label: "抽獎",
-        icon: Gift,
+        blurb: "在伺服器辦抽獎，時間到自動開獎",
         command: "giveaway",
         matches: (feature) => feature.type === "giveaway",
       },
@@ -241,6 +228,27 @@ export function describer(t: Translate, locale: Locale) {
     }
   };
 
+  /** What a feature is set to as plain text, for a row too narrow for chips. */
+  const value = (feature: GuildFeature): string | undefined => {
+    const named = (list: (Named | null | undefined)[], prefix: string, gone: Phrase) =>
+      list.map((item) => (item?.name ? `${prefix}${item.name}` : t(gone))).join("、") || undefined;
+
+    switch (feature.type) {
+      case "member_notification":
+        return named([feature.member_notification.channel], "#", "已刪除的頻道");
+      case "auto_role":
+        return named(feature.auto_role.roles ?? [], "@", "已刪除的身分組");
+      case "auto_channels":
+        return named(feature.auto_channels.lobbies ?? [], "", "已刪除的頻道");
+      case "trap_channel":
+        return named([feature.trap_channel.channel], "#", "已刪除的頻道");
+      case "afk_channel":
+        return named([feature.afk_channel.channel], "", "已刪除的頻道");
+      default:
+        return undefined;
+    }
+  };
+
   /** Why a feature stopped and how to fix it. */
   const failure = (feature: GuildFeature, failure: Failure): { title: ReactNode; detail?: ReactNode } => {
     const values = {
@@ -294,7 +302,7 @@ export function describer(t: Translate, locale: Locale) {
     }
   };
 
-  return { summary, settings, failure };
+  return { summary, settings, value, failure };
 }
 
 export function Chip({ children }: { children: ReactNode }) {
@@ -319,43 +327,37 @@ export const statusLabels: Record<FeatureStatus, Phrase> = {
   not_configured: "還沒設定",
 };
 
-export function StatusBadge({ t, status }: { t: Translate; status: FeatureStatus }) {
+/** A feature's status as words; only a failing one takes a color. */
+export function StatusText({
+  t,
+  status,
+  className,
+}: {
+  t: Translate;
+  status: FeatureStatus;
+  className?: string;
+}) {
   return (
-    <Badge variant="outline" className="text-muted-foreground">
-      <StatusIcon status={status} t={t} decorative />
+    <span
+      className={cn(
+        "text-sm",
+        status === "failing" && "text-destructive",
+        status === "enabled" && "text-muted-foreground",
+        status === "not_configured" && "text-muted-foreground/70",
+        className,
+      )}
+    >
       {t(statusLabels[status])}
-    </Badge>
+    </span>
   );
 }
 
-export function StatusIcon({
-  status,
-  t,
-  decorative,
-}: {
-  status: FeatureStatus;
-  t: Translate;
-  decorative?: boolean;
-}) {
-  const className = decorative ? "size-4 shrink-0" : "mt-0.5 size-5 shrink-0";
-  const label = decorative ? undefined : t(statusLabels[status]);
-
-  switch (status) {
-    case "failing":
-      return (
-        <CircleAlert className={`${className} text-destructive`} aria-label={label} aria-hidden={decorative} />
-      );
-    case "enabled":
-      return (
-        <CircleCheck className={`${className} text-fd-primary`} aria-label={label} aria-hidden={decorative} />
-      );
-    default:
-      return (
-        <CircleDashed
-          className={`${className} text-fd-muted-foreground`}
-          aria-label={label}
-          aria-hidden={decorative}
-        />
-      );
-  }
+/** Why a feature stopped, in the destructive tint every failure shares. */
+export function ProblemNote({ title, detail }: { title: ReactNode; detail?: ReactNode }) {
+  return (
+    <div className="flex flex-col gap-1 rounded-xl border border-destructive/40 bg-destructive/5 px-4 py-3.5">
+      <span className="font-semibold">{title}</span>
+      {detail && <span className="text-muted-foreground text-sm leading-relaxed">{detail}</span>}
+    </div>
+  );
 }

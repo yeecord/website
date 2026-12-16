@@ -1,5 +1,7 @@
 import { blogPlugin } from "@fumapress/blog";
+import { blogMetaSchema, blogPageSchema } from "@fumapress/blog/schema";
 import { lucideIconsPlugin } from "fumadocs-core/source/plugins/lucide-icons";
+import { defineDocs } from "fumadocs-mdx/macro";
 import mdxPlugin from "fumadocs-mdx/press";
 import defaultMdxComponents from "fumadocs-ui/mdx";
 import {
@@ -8,9 +10,10 @@ import {
   recommendedPreset,
   selectTreeRoot,
 } from "fumapress";
+import { metaSchema, pageSchema } from "fumapress/schema";
 import wasmModule from "takumi-js/wasm";
-import { blogAuthors, canonicalUrl, domain } from "~/config";
-import { blog, docs, legal } from "./.source/server";
+import { z } from "zod";
+import { blogAuthors, canonicalUrl, domain, stagingHost } from "~/config";
 import {
   BlogIndex,
   BlogPostPage,
@@ -31,12 +34,38 @@ import {
 } from "./src/i18n";
 import { baseOptions } from "./src/layout-config";
 import { LegalPage } from "./src/legal-layout";
-import { staticPageLinks } from "./src/localized-page";
-import { localizedPagesPlugin } from "./src/localized-pages-plugin";
+import { localizedPagesPlugin, staticPageHead } from "./src/localized-pages-plugin";
+import { blogPostHead } from "./src/blog/head";
+import { componentEmbedPlugin } from "./src/component-embed";
 import { BlogOgImage, OgImage, ogFonts } from "./src/og-image";
 import { ogPlugin } from "./src/og-plugin";
 import { searchPlugin } from "./src/search-plugin";
 import { sidebarCommandsPlugin } from "./src/sidebar-commands";
+
+const docs = defineDocs({
+  dir: "content/docs",
+  docs: { schema: pageSchema },
+  meta: { schema: metaSchema },
+});
+
+const blog = defineDocs({
+  dir: "content/blog",
+  docs: {
+    schema: blogPageSchema.extend({
+      tags: z.array(z.string()).default([]),
+      image: z.string().optional(),
+      authors: z.array(z.string()).default([]),
+      date: z.date().or(z.string().transform((s) => new Date(s))),
+    }),
+  },
+  meta: { schema: blogMetaSchema },
+});
+
+const legal = defineDocs({
+  dir: "content/legal",
+  docs: { schema: pageSchema },
+  meta: { schema: metaSchema },
+});
 
 const siteHead: HeadTag[] = [
   {
@@ -44,7 +73,20 @@ const siteHead: HeadTag[] = [
     attrs: { name: "twitter:card", content: "summary_large_image" },
   },
   { tag: "meta", attrs: { property: "og:site_name", content: "Yeecord" } },
-  { tag: "link", attrs: { rel: "icon", href: "/favicon.ico", sizes: "any" } },
+  {
+    tag: "link",
+    attrs: {
+      rel: "icon",
+      href: import.meta.env.DEV
+        ? "/brand/yeecord/favicon-dev.ico"
+        : "/favicon.ico",
+      sizes: "any",
+    },
+  },
+  {
+    tag: "script",
+    children: `if (location.hostname === ${JSON.stringify(stagingHost)}) document.querySelector('link[rel="icon"]').href = "/brand/yeecord/favicon-staging.ico";`,
+  },
   { tag: "link", attrs: { rel: "apple-touch-icon", href: "/apple-icon.png" } },
   {
     tag: "link",
@@ -99,6 +141,7 @@ export const app = createPress(
   searchPlugin(),
   localizedPagesPlugin(),
   ogPlugin(),
+  componentEmbedPlugin(),
   blogPlugin({ source: "blog" }),
 );
 
@@ -181,11 +224,12 @@ export default app.config({
       return [
         { tag: "title", children: title },
         { tag: "meta", attrs: { property: "og:title", content: title } },
+        ...(page.type === "blog" ? blogPostHead(page.url, page.data) : []),
       ];
     }
 
     if (path !== undefined) {
-      return staticPageLinks(path);
+      return staticPageHead(path);
     }
 
     return siteHead;

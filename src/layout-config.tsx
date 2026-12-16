@@ -1,5 +1,6 @@
 import type { BaseLayoutProps } from "fumadocs-ui/layouts/shared";
-import { BookIcon, DownloadIcon, LayoutListIcon, SlidersHorizontalIcon } from "lucide-react";
+import { BookIcon, DownloadIcon, LayoutListIcon, PaletteIcon, SlidersHorizontalIcon } from "lucide-react";
+import { Lockup } from "~/components/Lockup";
 import { contentPath, staticPath, type Locale } from "~/i18n";
 import { translator } from "~/i18n/translate";
 
@@ -17,12 +18,7 @@ export function baseOptions(locale: Locale) {
     githubUrl: "https://github.com/yeecord",
     nav: {
       url: "/",
-      title: (
-        <>
-          <img src="/img/logo.svg" alt="Yeecord" width={18} height={24} />
-          <span className="font-semibold text-lg">Yeecord</span>
-        </>
-      ),
+      title: <Lockup />,
     },
     links: [
       {
@@ -47,6 +43,12 @@ export function baseOptions(locale: Locale) {
         url: staticPath(locale, "/dashboard"),
         icon: <SlidersHorizontalIcon />,
         text: t("伺服器設定"),
+        active: "url",
+      },
+      {
+        url: staticPath(locale, "/branding"),
+        icon: <PaletteIcon />,
+        text: t("品牌素材"),
         active: "url",
       },
       {

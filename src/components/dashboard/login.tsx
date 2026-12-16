@@ -5,9 +5,8 @@ import { useEffect, useState } from "react";
 import { type Locale, staticPath } from "~/i18n";
 import { translator } from "~/i18n/translate";
 import { discordIcon } from "~/layout-config";
-import { Item, ItemContent, ItemDescription, ItemMedia, ItemTitle } from "~/components/ui/item";
 import { type FeatureStatus, type GuildFeature, loginUrl } from "./api";
-import { Command, describer, type FeaturePage, featurePages, fill, StatusBadge, StatusIcon } from "./features";
+import { Command, describer, type FeaturePage, featurePages, fill, ProblemNote, StatusText } from "./features";
 
 /** The login page's address, carrying the page to come back to and whether a link from Discord was spent. */
 export function loginPage(locale: Locale, back: string, expired: boolean) {
@@ -40,7 +39,7 @@ export function LoginPanel({ locale }: { locale: Locale }) {
   }, [dashboard]);
 
   return (
-    <div className="flex flex-col gap-10">
+    <div className="motion-stagger flex flex-col gap-10">
       <div className="flex flex-col gap-3">
         <h1 className="text-balance font-bold text-2xl tracking-tight [overflow-wrap:break-word] sm:text-3xl">
           {expired ? t("這個連結已經失效") : t("機器龍在你的伺服器做了什麼")}
@@ -120,7 +119,7 @@ export function LoginPreview({ locale }: { locale: Locale }) {
     failing.some(page.matches) ? "failing" : page.slug === "afk-channel" ? "not_configured" : "enabled";
 
   return (
-    <div className="flex w-full max-w-md select-none flex-col gap-6">
+    <div className="motion-enter flex w-full max-w-md select-none flex-col gap-6 [animation-delay:200ms]">
       <div className="flex items-center gap-2.5 rounded-xl border bg-background p-2">
         <span className="flex size-8 items-center justify-center rounded-lg bg-secondary font-semibold text-sm">
           Y
@@ -136,35 +135,18 @@ export function LoginPreview({ locale }: { locale: Locale }) {
         {failing.map((feature) => {
           const told = feature.last_failure ? describe.failure(feature, feature.last_failure) : null;
 
-          return (
-            <Item key={feature.type} variant="outline" size="sm" className="bg-background">
-              <ItemMedia>
-                <StatusIcon status="failing" t={t} decorative />
-              </ItemMedia>
-              <ItemContent>
-                <ItemTitle>
-                  <span>{told?.title}</span>
-                </ItemTitle>
-                <ItemDescription className="line-clamp-none leading-relaxed">{told?.detail}</ItemDescription>
-              </ItemContent>
-            </Item>
-          );
+          return told && <ProblemNote key={feature.type} title={told.title} detail={told.detail} />;
         })}
       </div>
       <div className="flex flex-col gap-3">
         <span className="font-semibold">{t("所有功能")}</span>
         <div className="flex flex-col rounded-xl border bg-background p-1.5">
-          {featurePages.map((page) => {
-            const Icon = page.icon;
-
-            return (
-              <span key={page.slug} className="flex h-9 items-center gap-2.5 px-2.5 text-sm">
-                <Icon className="size-4 text-muted-foreground" aria-hidden />
-                <span className="flex-1 truncate">{t(page.label)}</span>
-                <StatusBadge t={t} status={status(page)} />
-              </span>
-            );
-          })}
+          {featurePages.map((page) => (
+            <span key={page.slug} className="flex h-9 items-center gap-2.5 px-2.5 text-sm">
+              <span className="flex-1 truncate font-medium">{t(page.label)}</span>
+              <StatusText t={t} status={status(page)} />
+            </span>
+          ))}
         </div>
       </div>
     </div>
