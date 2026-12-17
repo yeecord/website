@@ -7,7 +7,7 @@
       "dependencies": {
         "@base-ui/react": "^1.9.0",
         "@fumadocs/language": "^0.2.21",
-        "@fumapress/blog": "^0.1.2",
+        "@fumapress/blog": "^0.2.0",
         "@fumapress/language": "^1.1.4",
         "@number-flow/react": "^0.6.2",
         "class-variance-authority": "^0.7.1",
@@ -27,7 +27,7 @@
         "tailwind-merge": "^3.7.3",
         "tailwindcss": "^4.3.5",
         "takumi-js": "^2.22.1",
-        "waku": "1.0.0-rc.5",
+        "waku": "1.0.0-rc.7",
         "zbsearch": "^4.0.4",
         "zod": "^4.6.7",
       },
@@ -65,9 +65,9 @@
 
     "@fumadocs/tailwind": ["@fumadocs/tailwind@0.1.5", "", { "peerDependencies": { "tailwindcss": "^4.0.0" }, "optionalPeers": ["tailwindcss"] }, "sha512-ohzmuLTfNNRvP6B/Xx31lWJ58xu40NcmI+6mc/jivYeOoofnmdxBKu5gCErTgOE/mUqyVv4GvYeqd9FhoLHphg=="],
 
-    "@fumapress/blog": ["@fumapress/blog@0.1.2", "", { "dependencies": { "@fuma-translate/react": "^1.0.2", "@fumapress/core": "^0.3.0", "cn": "^0.5.2", "zod": "^4.6.7" }, "peerDependencies": { "@types/react": "*", "fumadocs-core": "^16.19.3", "fumadocs-ui": "^16.19.3", "react": "^19.2.0", "react-dom": "^19.2.0" }, "optionalPeers": ["@types/react"] }, "sha512-w6sd+0QA8OBV5MHhyUEVohrx3vUAl44FT7/HGdQQbFsDRKSZ09AKG/wu5vFrYrMLpbCKPKysgOQkF3skOdWH6Q=="],
+    "@fumapress/blog": ["@fumapress/blog@0.2.0", "", { "dependencies": { "@fuma-translate/react": "^1.0.2", "@fumapress/core": "^0.4.0", "cn": "^0.5.2", "zod": "^4.6.7" }, "peerDependencies": { "@types/react": "*", "fumadocs-core": "^17.0.0", "fumadocs-ui": "^17.0.0", "react": "^19.2.0", "react-dom": "^19.2.0" }, "optionalPeers": ["@types/react"] }, "sha512-EpLQ2fuZB/nCv/M3xLPsB6qSU+waBQjl+MElABNObVpISDc0Eyar9zAXZS8zPcaJTPG2bVN7NG0PEUZAWx1gMg=="],
 
-    "@fumapress/core": ["@fumapress/core@0.3.0", "", { "dependencies": { "xml-js": "^1.6.11" }, "peerDependencies": { "@types/react": "*", "flexsearch": "*", "fumadocs-core": "^16.19.3", "fumadocs-ui": "^16.19.3", "react": "^19.2.0", "takumi-js": "^2.14.0" }, "optionalPeers": ["@types/react", "flexsearch", "fumadocs-ui", "takumi-js"] }, "sha512-xH7j4FOHDjnmBUD4RiowO8cggP0rDwIHrnNXKtf3cbJWX46x8qFgRylzDNKJbot/uwp9yK6l246pmB2BtGRRgA=="],
+    "@fumapress/core": ["@fumapress/core@0.4.0", "", { "dependencies": { "xml-js": "^1.6.11" }, "peerDependencies": { "@types/react": "*", "flexsearch": "*", "fumadocs-core": "^17.0.0", "fumadocs-ui": "^17.0.0", "react": "^19.2.0", "takumi-js": "^2.14.0" }, "optionalPeers": ["@types/react", "flexsearch", "fumadocs-ui", "takumi-js"] }, "sha512-lHsT9RYVpDqIiWDzQIMsUjDjU0KIx3Pj9ZJ/gd/FxB7etiYhNBKeZZ5Nq1c8WRnB75qIf2lnzN08dVLTpFXOuA=="],
 
     "@fumapress/language": ["@fumapress/language@1.1.4", "", { "dependencies": { "@fumadocs/language": "^0.2.10" }, "peerDependencies": { "fumadocs-core": "*" }, "optionalPeers": ["fumadocs-core"] }, "sha512-uShYRrtms2gLfTa3XowhgFwt+OGhPlD4svFBZb8ZTTyOOXUW70TwKxIWriDZ9pxCkyY7tv/734YmdpaSIvkZzw=="],
 
@@ -767,7 +767,7 @@
 
     "vitefu": ["vitefu@1.1.4", "", { "peerDependencies": { "vite": "^3.0.0 || ^4.0.0 || ^5.0.0 || ^6.0.0 || ^7.0.0 || ^8.0.0" }, "optionalPeers": ["vite"] }, "sha512-qbEIDswfXH3x3IYRMScl/bf1AVW0dn7Z8qkr7g7nohkusfuC7tcFa7t5EoTOz60AunosLM9sDrDjHxsX+Up+CQ=="],
 
-    "waku": ["waku@1.0.0-rc.5", "", { "dependencies": { "@hono/node-server": "^2.1.5", "@vitejs/plugin-react": "^6.0.1", "@vitejs/plugin-rsc": "^0.5.33", "dotenv": "^18.0.8", "hono": "^4.13.17", "magic-string": "^1.4.3", "picocolors": "^1.1.1", "rsc-html-stream": "^0.0.8", "vite": "^8.0.13" }, "peerDependencies": { "react": "~19.3.1", "react-dom": "~19.3.1", "react-server-dom-webpack": "~19.3.1" }, "bin": { "waku": "./cli.js" } }, "sha512-0MdnqySRQNu857FHR41ZBrmvcalFvNbcZ82xZwm3xzfdTzcbHm3zRejiGgnjZcHVwiI/VLqNk6TpVu0ZhEaVAQ=="],
+    "waku": ["waku@1.0.0-rc.7", "", { "dependencies": { "@hono/node-server": "^2.1.11", "@vitejs/plugin-react": "^6.0.1", "@vitejs/plugin-rsc": "^0.5.41", "dotenv": "^18.0.10", "hono": "^4.13.17", "magic-string": "^1.4.5", "picocolors": "^1.1.1", "rsc-html-stream": "^0.0.8", "vite": "^8.3.7" }, "peerDependencies": { "react": "~19.3.1", "react-dom": "~19.3.1", "react-server-dom-webpack": "~19.3.1" }, "bin": { "waku": "./cli.js" } }, "sha512-aooN0SI3CMzYXwGXAJMBRcPkD6xLdld8Ju4nwOujmSKcgk9tYAxjUPBUFY3I4u0J6dI0RAa3hjq3CdYSQlm3YA=="],
 
     "watchpack": ["watchpack@2.6.4", "", { "dependencies": { "graceful-fs": "^4.1.2" } }, "sha512-5H3Tce2GfzWbcr9VnSqyak2whFaONw4BdmI5BDnMXold4qSlCFd64XaMQESRh2vkDKmdUkv6rUo17UvZ9f9nXw=="],
 
@@ -798,6 +798,10 @@
     "@tailwindcss/oxide-wasm32-wasi/@tybys/wasm-util": ["@tybys/wasm-util@0.10.4", "", { "dependencies": { "tslib": "^2.4.0" }, "bundled": true }, "sha512-W3c4gRigFS0T/Ma4qIYF3GDAc5AQdHb1yL5znJT1Zv1YaD9Kitx656wBjvr19qbiosmZT8lWDM5BEMynUqX65A=="],
 
     "@tailwindcss/oxide-wasm32-wasi/tslib": ["tslib@2.9.1", "", { "bundled": true }, "sha512-a4Ux9VKuIMHsOS7ENbEq6hK2ZGYIT27Rtl0E4eD9KqwxhKiQeMZE/9xb3IdYwWaSOyIBQLExhQgXDTYoiCxnWA=="],
+
+    "fumapress/@fumapress/core": ["@fumapress/core@0.3.0", "", { "dependencies": { "xml-js": "^1.6.11" }, "peerDependencies": { "@types/react": "*", "flexsearch": "*", "fumadocs-core": "^16.19.3", "fumadocs-ui": "^16.19.3", "react": "^19.2.0", "takumi-js": "^2.14.0" }, "optionalPeers": ["@types/react", "flexsearch", "fumadocs-ui", "takumi-js"] }, "sha512-xH7j4FOHDjnmBUD4RiowO8cggP0rDwIHrnNXKtf3cbJWX46x8qFgRylzDNKJbot/uwp9yK6l246pmB2BtGRRgA=="],
+
+    "fumapress/waku": ["waku@1.0.0-rc.5", "", { "dependencies": { "@hono/node-server": "^2.1.5", "@vitejs/plugin-react": "^6.0.1", "@vitejs/plugin-rsc": "^0.5.33", "dotenv": "^18.0.8", "hono": "^4.13.17", "magic-string": "^1.4.3", "picocolors": "^1.1.1", "rsc-html-stream": "^0.0.8", "vite": "^8.0.13" }, "peerDependencies": { "react": "~19.3.1", "react-dom": "~19.3.1", "react-server-dom-webpack": "~19.3.1" }, "bin": { "waku": "./cli.js" } }, "sha512-0MdnqySRQNu857FHR41ZBrmvcalFvNbcZ82xZwm3xzfdTzcbHm3zRejiGgnjZcHVwiI/VLqNk6TpVu0ZhEaVAQ=="],
 
     "hast-util-to-jsx-runtime/style-to-object": ["style-to-object@2.0.2", "", { "dependencies": { "inline-style-parser": "0.2.9" } }, "sha512-QmbXPUylqU80HAgTOJeEOdbA40W9KtxmjMhQy+tq+b8F2aoh3aQLuy82hh2jm2qsC9hR9eI0+eQidTMydKcqRA=="],
 
