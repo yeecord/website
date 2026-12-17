@@ -156,7 +156,8 @@ export function DinoGame({ locale, alt, autoStart }: { locale: Locale; alt: stri
   const [stars, setStars] = useState<Star[]>([]);
   const [pops, setPops] = useState<Pop[]>([]);
   const [finalScore, setFinalScore] = useState(0);
-  const [best, setBest] = useState(0);
+  /* 只透過 LazyDinoGame 在瀏覽器裡載入，第一次 render 就能讀 localStorage，自動開始的那局也拿得到最高分 */
+  const [best, setBest] = useState(() => Number(localStorage.getItem(BEST_KEY)) || 0);
 
   const fieldRef = useRef<HTMLDivElement>(null);
   const dinoRef = useRef<HTMLDivElement>(null);
@@ -166,10 +167,6 @@ export function DinoGame({ locale, alt, autoStart }: { locale: Locale; alt: stri
   const playerRef = useRef<MascotPlayer | null>(null);
   const sim = useRef<Sim | null>(null);
   const diedAt = useRef(0);
-
-  useEffect(() => {
-    setBest(Number(localStorage.getItem(BEST_KEY)) || 0);
-  }, []);
 
   function setNight(night: boolean) {
     /* 深色模式本來就是夜晚，不用交替 */
