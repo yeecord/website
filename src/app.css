@@ -929,10 +929,10 @@ button.discord-button:active:not([aria-disabled="true"]),
 
 @keyframes day-dusk {
   0%,
-  50% {
+  47% {
     opacity: 0;
   }
-  56%,
+  52%,
   100% {
     opacity: 1;
   }
@@ -951,7 +951,7 @@ button.discord-button:active:not([aria-disabled="true"]),
 
 @keyframes day-shade {
   0%,
-  50% {
+  44% {
     opacity: 0;
   }
   73%,

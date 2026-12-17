@@ -18,8 +18,8 @@ type Hour = {
 type HourTrackProps = {
   label: string;
   hours: Hour[];
-  nightTime?: string;
-  nightTargetId?: string;
+  nightTime: string;
+  nightTargetId: string;
 };
 
 const tones: Record<
@@ -148,10 +148,6 @@ export function HourTrack({ label, hours, nightTime, nightTargetId }: HourTrackP
   };
 
   const jumpToNight = () => {
-    if (!nightTargetId) {
-      return;
-    }
-
     const target = document.getElementById(nightTargetId);
 
     if (!target) {
@@ -264,24 +260,20 @@ export function HourTrack({ label, hours, nightTime, nightTargetId }: HourTrackP
                   {time.slice(0, 2)}
                 </button>
               ))}
-              {nightTime && nightTargetId ? (
-                <>
-                  <span
-                    aria-hidden
-                    className={clsx("mx-1 h-3.5 w-px transition-colors duration-250", palette.divider)}
-                  />
-                  <button
-                    type="button"
-                    onClick={jumpToNight}
-                    className={clsx(
-                      "cursor-pointer rounded-full px-3 py-1.5 font-semibold text-sm tabular-nums transition-[background-color,color,transform] duration-180 ease-out active:scale-[0.97]",
-                      palette.pillIdle,
-                    )}
-                  >
-                    {nightTime.slice(0, 2)}
-                  </button>
-                </>
-              ) : null}
+              <span
+                aria-hidden
+                className={clsx("mx-1 h-3.5 w-px transition-colors duration-250", palette.divider)}
+              />
+              <button
+                type="button"
+                onClick={jumpToNight}
+                className={clsx(
+                  "cursor-pointer rounded-full px-3 py-1.5 font-semibold text-sm tabular-nums transition-[background-color,color,transform] duration-180 ease-out active:scale-[0.97]",
+                  palette.pillIdle,
+                )}
+              >
+                {nightTime.slice(0, 2)}
+              </button>
             </div>
             <div
               aria-hidden
