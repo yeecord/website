@@ -27,8 +27,8 @@ export function Community({ locale }: { locale: Locale }) {
 
   return (
     <section className="relative z-2">
-      <div className="mx-auto flex max-w-[920px] flex-col items-center gap-6 px-4 pt-10 pb-28 text-center sm:pt-14 sm:pb-36 md:gap-7">
-        <div className="flex flex-col items-center gap-3">
+      <div className="mx-auto flex min-h-svh max-w-[920px] flex-col items-center gap-6 px-4 pt-24 text-center md:gap-7">
+        <div className="mt-auto flex flex-col items-center gap-3">
           <h2 className="text-balance font-bold text-3xl text-white tracking-tight sm:text-5xl">
             {t("把機器龍帶回家")}
           </h2>
@@ -55,7 +55,7 @@ export function Community({ locale }: { locale: Locale }) {
         {/* 結束一天的小村莊剪影：房子亮起暖黃窗燈，機器龍趴在草地上準備睡覺 */}
         <div
           aria-hidden
-          className="relative mt-4 flex w-full max-w-[640px] items-end justify-center gap-6 pt-6 sm:gap-10"
+          className="relative mt-auto mb-9 flex w-full max-w-[720px] items-end justify-center gap-6 pt-6 sm:gap-10"
         >
           <div className="flex items-end gap-2 max-sm:hidden">
             <img
@@ -63,9 +63,9 @@ export function Community({ locale }: { locale: Locale }) {
               alt=""
               loading="lazy"
               draggable={false}
-              className="h-16 w-auto select-none brightness-[.4] saturate-[.75]"
+              className="h-20 w-auto select-none brightness-[.4] saturate-[.75] sm:h-28"
             />
-            <NightCottage className="w-16 sm:w-20" />
+            <NightCottage className="w-20 sm:w-28" />
           </div>
 
           <div className="relative shrink-0">
@@ -82,18 +82,18 @@ export function Community({ locale }: { locale: Locale }) {
               height={920}
               loading="lazy"
               draggable={false}
-              className="w-28 select-none sm:w-36"
+              className="w-32 select-none sm:w-44"
             />
           </div>
 
           <div className="flex items-end gap-2">
-            <NightCottage className="w-14 sm:w-18" />
+            <NightCottage className="w-16 sm:w-24" />
             <img
               src="/home/scene/windmill.svg"
               alt=""
               loading="lazy"
               draggable={false}
-              className="h-16 w-auto select-none brightness-[.4] saturate-[.75] max-sm:hidden"
+              className="h-20 w-auto select-none brightness-[.4] saturate-[.75] max-sm:hidden sm:h-28"
             />
             <img
               src="/home/scene/bush.svg"

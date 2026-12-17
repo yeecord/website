@@ -28,6 +28,7 @@ export function NightChapter({
   const [beat, setBeat] = useState(0);
   const trackRef = useRef<HTMLElement | null>(null);
   const progressRef = useRef<HTMLSpanElement | null>(null);
+  const stageRef = useRef<HTMLDivElement | null>(null);
   const reduce = useReducedMotion();
 
   useEffect(() => {
@@ -59,9 +60,9 @@ export function NightChapter({
         return;
       }
 
-      /* 窄螢幕隨著卡片捲過畫面中段順勢推進節拍，讓手機上往下滑也能看到破甲到中斷 */
-      const travel = Math.max(1, innerHeight * 0.65);
-      const mobileProgress = Math.min(Math.max((innerHeight * 0.72 - rect.top) / travel, 0), 1);
+      /* 窄螢幕跟著戰鬥卡片本身推進節拍：卡片頂端從畫面 85% 捲到 25% 時播完一回合，播放時卡片一直在畫面裡 */
+      const stageTop = stageRef.current?.getBoundingClientRect().top ?? rect.top;
+      const mobileProgress = Math.min(Math.max((innerHeight * 0.85 - stageTop) / (innerHeight * 0.6), 0), 1);
 
       if (progressRef.current) {
         progressRef.current.style.transform = `scaleX(${mobileProgress})`;
@@ -130,6 +131,7 @@ export function NightChapter({
         </header>
 
         <div
+          ref={stageRef}
           data-night-stage
           className="w-full max-w-[680px] rounded-xl text-left shadow-2xl shadow-black/50 [&>*]:my-0"
         >
