@@ -771,6 +771,11 @@ button.discord-button:active:not([aria-disabled="true"]),
 
 .day-sky {
   display: none;
+  --village-w: 11rem;
+
+  @media (width >= 40rem) {
+    --village-w: 24rem;
+  }
 }
 
 /* 寬螢幕固定舞台內的文案與示範卡片切換：只動 transform、opacity、filter，
@@ -881,6 +886,22 @@ button.discord-button:active:not([aria-disabled="true"]),
     animation-name: day-dino;
   }
 
+  .day-sky [data-sky="dino-run"] {
+    animation-name: day-dino-run;
+  }
+
+  .day-sky [data-sky="dino-home"] {
+    animation-name: day-dino-home;
+  }
+
+  .day-sky [data-sky="village"] {
+    animation-name: day-village;
+  }
+
+  .day-sky [data-sky="window"] {
+    animation-name: day-window;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .day-sky :is([data-sky="sun"], [data-sky="moon"], [data-sky="hills"], [data-sky="dino"]) {
       animation: none;
@@ -902,11 +923,6 @@ button.discord-button:active:not([aria-disabled="true"]),
       animation-range: entry 10% cover 40%;
     }
 
-    .day-journey [data-village-light] {
-      animation: village-light auto linear both;
-      animation-timeline: view();
-      animation-range: entry 15% cover 45%;
-    }
   }
 
   /* 窄螢幕不使用固定舞台，改以細緻的捲動位移與縮放帶出各時段示範 */
@@ -1022,16 +1038,56 @@ button.discord-button:active:not([aria-disabled="true"]),
 @keyframes day-dino {
   0% {
     translate: -14vw 0;
-    opacity: 1;
   }
-  80% {
-    translate: 92vw 0;
-    opacity: 1;
-  }
-  88%,
+  86%,
   100% {
-    translate: 104vw 0;
+    translate: calc(96vw - var(--village-w) - 100%) 0;
+  }
+}
+
+@keyframes day-dino-run {
+  0%,
+  85% {
+    opacity: 1;
+  }
+  87%,
+  100% {
     opacity: 0;
+  }
+}
+
+@keyframes day-dino-home {
+  0%,
+  85% {
+    opacity: 0;
+  }
+  87%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes day-village {
+  0%,
+  58% {
+    opacity: 0;
+    translate: 0 16px;
+  }
+  68%,
+  100% {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes day-window {
+  0%,
+  78% {
+    opacity: 0;
+  }
+  86%,
+  100% {
+    opacity: 1;
   }
 }
 
@@ -1042,14 +1098,6 @@ button.discord-button:active:not([aria-disabled="true"]),
   }
 }
 
-@keyframes village-light {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
 
 @keyframes mobile-card-enter {
   from {

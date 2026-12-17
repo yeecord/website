@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { cn } from "~/utils/cn";
 import { STARS } from "./scene";
 
 /* 接近午夜結尾時補滿天空的第二層星群 */
@@ -10,7 +11,7 @@ const LATE_STARS = [
 
 /**
  * The homepage below the hero: one sky pinned behind the page turns from morning to night as it
- * scrolls, the sun crossing it and the dinosaur trotting along the hills, while the hours scroll over it.
+ * scrolls, the sun crossing it and the dinosaur trotting along the hills until it reaches home at night.
  * The scroll-driven animations live in app.css under `.day-journey`.
  */
 export function DayJourney({ label, children }: { label: string; children: ReactNode }) {
@@ -70,8 +71,15 @@ export function DayJourney({ label, children }: { label: string; children: React
           </div>
           <div className="absolute inset-x-0 bottom-0 h-9 bg-yee-grass dark:bg-day-grass-dim" />
           <div data-sky="shade" className="absolute inset-0 bg-day-night-top" />
+          <div data-sky="village" className="absolute right-[4%] bottom-7 flex w-(--village-w) items-end justify-end gap-2 sm:gap-3">
+            <img src="/home/scene/pine.svg" alt="" loading="lazy" className="h-14 w-auto brightness-[.5] sm:h-24" />
+            <Cottage className="w-16 sm:w-28" />
+            <Cottage className="w-12 max-sm:hidden sm:w-22" />
+            <img src="/home/scene/windmill.svg" alt="" loading="lazy" className="h-14 w-auto brightness-[.5] sm:h-24" />
+          </div>
           <div data-sky="dino" className="absolute bottom-6 left-0 w-28 sm:w-36">
             <img
+              data-sky="dino-run"
               src="/brand/yeecord/poses/run.png"
               alt=""
               width={1024}
@@ -79,10 +87,33 @@ export function DayJourney({ label, children }: { label: string; children: React
               loading="lazy"
               className="h-auto w-full animate-[trot_.5s_ease-in-out_infinite] motion-reduce:animate-none"
             />
+            <img
+              data-sky="dino-home"
+              src="/brand/yeecord/poses/idle.png"
+              alt=""
+              width={1024}
+              height={920}
+              loading="lazy"
+              className="absolute inset-0 h-auto w-full"
+            />
           </div>
         </div>
       </div>
       <div className="relative z-10">{children}</div>
     </section>
+  );
+}
+
+/** A cottage on the night hills whose round window lights up as the day ends. */
+function Cottage({ className }: { className: string }) {
+  return (
+    <div className={cn("relative", className)}>
+      <img src="/home/scene/cottage.svg" alt="" loading="lazy" className="w-full brightness-[.5]" />
+      {/* 圓窗在 cottage.svg 裡的位置 */}
+      <span
+        data-sky="window"
+        className="absolute top-[46.7%] left-[36.4%] size-[15%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-yee-crown"
+      />
+    </div>
   );
 }
