@@ -1,35 +1,20 @@
 "use client";
 
-import { useStaticSearch } from "fumadocs-core/search/client";
-import {
-  SearchDialog,
-  SearchDialogClose,
-  SearchDialogContent,
-  SearchDialogHeader,
-  SearchDialogIcon,
-  SearchDialogInput,
-  SearchDialogList,
-  SearchDialogOverlay,
-  type SharedProps,
-} from "fumadocs-ui/components/dialog/search";
-import { useI18n } from "fumadocs-ui/contexts/i18n";
-import { searchIndexPath } from "~/search-index";
+import type { SharedProps } from "fumadocs-ui/components/dialog/search";
+import { lazy, Suspense, useState } from "react";
 
-export default function DefaultSearchDialog(props: SharedProps) {
-  const { locale } = useI18n();
-  const search = useStaticSearch({ from: searchIndexPath, locale });
+const SearchContent = lazy(() => import("./search-content"));
 
-  return (
-    <SearchDialog {...search} {...props}>
-      <SearchDialogOverlay />
-      <SearchDialogContent>
-        <SearchDialogHeader>
-          <SearchDialogIcon />
-          <SearchDialogInput />
-          <SearchDialogClose />
-        </SearchDialogHeader>
-        <SearchDialogList />
-      </SearchDialogContent>
-    </SearchDialog>
-  );
+export default function SearchDialog(props: SharedProps) {
+  const [mounted, setMounted] = useState(false);
+
+  if (!mounted && props.open) {
+    setMounted(true);
+  }
+
+  return mounted ? (
+    <Suspense fallback={null}>
+      <SearchContent {...props} />
+    </Suspense>
+  ) : null;
 }

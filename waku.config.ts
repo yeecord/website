@@ -1,7 +1,56 @@
+import { relative } from "node:path";
 import tailwindcss from "@tailwindcss/vite";
+import { getPluginApi } from "@vitejs/plugin-rsc";
 import mdx from "fumadocs-mdx/vite";
 import press from "fumapress/vite";
+import type { Plugin } from "vite";
 import { defineConfig } from "waku/config";
+
+/**
+ * Gives every client component its own server chunk, so each page preloads only the client code it renders.
+ * Waku groups client components by the server chunk that imports them (https://github.com/wakujs/waku/pull/1653), and Fumapress imports most of them from Waku's server entry.
+ */
+function splitClientReferences(): Plugin {
+  let clientReferences: Record<string, unknown> = {};
+  let root = "";
+
+  return {
+    name: "yeecord:split-client-references",
+    configResolved(config) {
+      const api = getPluginApi(config);
+
+      if (api) {
+        clientReferences = api.manager.clientReferenceMetaMap;
+      }
+
+      root = config.root;
+    },
+    configEnvironment(name) {
+      if (name !== "rsc") {
+        return;
+      }
+
+      return {
+        build: {
+          rolldownOptions: {
+            output: {
+              codeSplitting: {
+                groups: [
+                  {
+                    name: (id) =>
+                      id in clientReferences
+                        ? `client-${relative(root, id).replaceAll(/[^\w.-]+/g, "_")}`
+                        : null,
+                  },
+                ],
+              },
+            },
+          },
+        },
+      };
+    },
+  };
+}
 
 export default defineConfig({
   vite: {
@@ -22,6 +71,6 @@ export default defineConfig({
       tsconfigPaths: true,
       dedupe: ["fumadocs-ui", "fumadocs-core"],
     },
-    plugins: [press(), mdx(), tailwindcss()],
+    plugins: [press(), mdx(), tailwindcss(), splitClientReferences()],
   },
 });
