@@ -431,9 +431,6 @@ export function DinoGame({ locale, alt, autoStart }: { locale: Locale; alt: stri
   function start() {
     const field = fieldRef.current;
 
-    /* 點恐龍或按鈕開始後焦點會留在按鈕上，空白鍵跳躍時會冒出外框，還會再按一次它 */
-    if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
-
     const dino = dinoRef.current;
 
     if (!field || !dino) return;
@@ -570,7 +567,15 @@ export function DinoGame({ locale, alt, autoStart }: { locale: Locale; alt: stri
               </span>
               <div className={cn(ENTER, "delay-300")}>{bestScore}</div>
               <div className={cn(ENTER, "pointer-events-auto mt-4 flex gap-3 delay-500")}>
-                <button type="button" onClick={start} className="btn-chunky">
+                <button
+                  type="button"
+                  onClick={(event) => {
+                    /* 焦點留在按鈕上的話，空白鍵跳躍時會冒出外框，還會再按一次它 */
+                    event.currentTarget.blur();
+                    start();
+                  }}
+                  className="btn-chunky"
+                >
                   {t("再來一次")}
                 </button>
                 <button
