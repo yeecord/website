@@ -3,7 +3,15 @@ import { contentPath, type Locale, staticPath } from "~/i18n";
 import { type Translate, translator } from "~/i18n/translate";
 import { CountUp } from "./CountUp";
 import { LazyDinoGame } from "./LazyDinoGame";
-import { Cloud, GroundBand, Plant, Rabbit, Scroller, Sky, Village } from "./scene";
+import {
+  Cloud,
+  GroundBand,
+  Plant,
+  Rabbit,
+  Scroller,
+  Sky,
+  Village,
+} from "./scene";
 
 const SERVERS = [
   { img: "/home/customers/apex-tw.png", name: "APEX Taiwan" },
@@ -21,8 +29,7 @@ export function Hero({ locale }: { locale: Locale }) {
   return (
     <div data-hero className="group/hero relative z-2 w-full">
       <Sky>
-        <div className="relative flex flex-col items-center px-4 pt-16 pb-52 text-center sm:pt-20 sm:pb-72 md:pt-28"
-        >
+        <div className="relative flex flex-col items-center px-4 pt-16 pb-52 text-center sm:pt-20 sm:pb-72 md:pt-28">
           <Scroller factor={0.08}>
             <Cloud
               kind="wide"
@@ -58,10 +65,15 @@ export function Hero({ locale }: { locale: Locale }) {
               </span>
             </h1>
             <p className="hero-follow max-w-136 text-base text-muted-foreground text-pretty sm:text-lg md:text-xl">
-              {t("身分組、動態語音、抽獎幫你管好伺服器，晚上再找群友一起出海打鳶妖")}
+              {t(
+                "身分組、動態語音、抽獎幫你管好伺服器，晚上再找群友一起出海打鳶妖",
+              )}
             </p>
             <div className="hero-follow flex flex-wrap justify-center gap-3">
-              <Link href={`${staticPath(locale, "/install")}/`} className="btn-chunky">
+              <Link
+                href={`${staticPath(locale, "/install")}/`}
+                className="btn-chunky"
+              >
                 {t("安裝機器人")}
               </Link>
               <Link
@@ -95,8 +107,16 @@ export function Hero({ locale }: { locale: Locale }) {
 function Forest() {
   return (
     <div className="absolute inset-x-0 top-0">
-      <Plant kind="pine" height={150} className="bottom-full right-[4%] max-sm:h-24 max-sm:w-auto" />
-      <Plant kind="bush" height={46} className="bottom-full right-[10%] [animation-delay:-1.5s]" />
+      <Plant
+        kind="pine"
+        height={150}
+        className="bottom-full right-[4%] max-sm:h-24 max-sm:w-auto"
+      />
+      <Plant
+        kind="bush"
+        height={46}
+        className="bottom-full right-[10%] [animation-delay:-1.5s]"
+      />
       <Rabbit className="bottom-full right-[13.5%] max-sm:hidden" />
       <Plant
         kind="flowers"
@@ -143,7 +163,11 @@ function ServerProof({ t }: { t: Translate }) {
       </div>
       <p className="text-balance text-center font-medium leading-snug max-sm:text-sm">
         {t("APEX Taiwan、VALORANT Taiwan 等")}
-        <CountUp value={350000} suffix="+" className="mx-1 text-scene-forest tabular-nums dark:text-primary" />
+        <CountUp
+          value={350000}
+          suffix="+"
+          className="mx-1 text-scene-forest tabular-nums dark:text-primary"
+        />
         {t("個伺服器都在用")}
       </p>
     </div>
@@ -158,9 +182,16 @@ function Rise({ text, from }: { text: string; from: number }) {
     /^\s+$/.test(word) ? (
       word
     ) : (
-      <span key={w} className="-mb-[0.12em] inline-block overflow-clip whitespace-nowrap pb-[0.12em] align-bottom">
+      <span
+        key={w}
+        className="-mb-[0.12em] inline-block overflow-clip whitespace-nowrap pb-[0.12em] align-bottom"
+      >
         {Array.from(word).map((char, c) => (
-          <span key={c} className="hero-rise inline-block" style={{ "--i": index++ }}>
+          <span
+            key={c}
+            className="hero-rise inline-block"
+            style={{ "--i": index++ }}
+          >
             {char}
           </span>
         ))}

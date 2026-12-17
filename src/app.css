@@ -99,8 +99,8 @@
   font-display: swap;
   unicode-range:
     U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
-    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
-    U+2212, U+2215, U+FEFF, U+FFFD;
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
 }
 
 @font-face {
@@ -111,8 +111,8 @@
   font-display: swap;
   unicode-range:
     U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
-    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
-    U+2212, U+2215, U+FEFF, U+FFFD;
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
 }
 
 @font-face {
@@ -123,8 +123,8 @@
   font-display: swap;
   unicode-range:
     U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
-    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
-    U+2212, U+2215, U+FEFF, U+FFFD;
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
 }
 
 @font-face {
@@ -135,8 +135,8 @@
   font-display: swap;
   unicode-range:
     U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
-    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
-    U+2212, U+2215, U+FEFF, U+FFFD;
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
 }
 
 /* Discord 設定裡的「深色」主題（CSS 叫 darker）的色票，數值量自 Discord 網頁版，
@@ -146,7 +146,8 @@
     "Yeecord Sans", "PingFang TC", "Microsoft JhengHei", "微軟正黑體",
     "Noto Sans TC", "Noto Sans CJK TC", "Helvetica Neue", Arial, sans-serif;
   --font-discord-mono:
-    "gg mono", "Source Code Pro", Consolas, Menlo, Monaco, "Courier New", monospace;
+    "gg mono", "Source Code Pro", Consolas, Menlo, Monaco, "Courier New",
+    monospace;
   --color-discord-bg: #1a1a1e;
   --color-discord-embed: #121214;
   --color-discord-chip: #202024;
@@ -641,7 +642,6 @@ button.discord-button:active:not([aria-disabled="true"]),
       opacity: 0.25;
     }
   }
-
 }
 
 .prose {
@@ -659,7 +659,9 @@ button.discord-button:active:not([aria-disabled="true"]),
   padding: --spacing(3) --spacing(6);
   font-weight: var(--font-weight-bold);
   cursor: pointer;
-  transition: transform 0.1s ease-out, box-shadow 0.1s ease-out;
+  transition:
+    transform 0.1s ease-out,
+    box-shadow 0.1s ease-out;
 }
 
 @media (width < 40rem) {
@@ -686,7 +688,11 @@ button.discord-button:active:not([aria-disabled="true"]),
   );
   color: var(--color-fd-foreground);
   box-shadow: 0 4px 0
-    color-mix(in oklab, var(--color-fd-foreground) 28%, var(--color-fd-background));
+    color-mix(
+      in oklab,
+      var(--color-fd-foreground) 28%,
+      var(--color-fd-background)
+    );
 }
 
 .btn-chunky:focus-visible,
@@ -700,7 +706,6 @@ button.discord-button:active:not([aria-disabled="true"]),
   transform: translateY(4px);
   box-shadow: 0 0 0 transparent;
 }
-
 
 #nd-home-layout li > a {
   @apply mx-0;
@@ -903,7 +908,13 @@ button.discord-button:active:not([aria-disabled="true"]),
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .day-sky :is([data-sky="sun"], [data-sky="moon"], [data-sky="hills"], [data-sky="dino"]) {
+    .day-sky
+      :is(
+        [data-sky="sun"],
+        [data-sky="moon"],
+        [data-sky="hills"],
+        [data-sky="dino"]
+      ) {
       animation: none;
     }
 
@@ -922,7 +933,6 @@ button.discord-button:active:not([aria-disabled="true"]),
       animation-timeline: view();
       animation-range: entry 10% cover 40%;
     }
-
   }
 
   /* 窄螢幕不使用固定舞台，改以細緻的捲動位移與縮放帶出各時段示範 */
@@ -1097,7 +1107,6 @@ button.discord-button:active:not([aria-disabled="true"]),
     transform: translateY(18px);
   }
 }
-
 
 @keyframes mobile-card-enter {
   from {

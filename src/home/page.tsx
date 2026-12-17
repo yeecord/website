@@ -28,11 +28,41 @@ type HourSpec = {
 
 /* 白天的五個時段是伺服器管理功能，示範直接共用說明文件裡的互動元件 */
 const dayHours: HourSpec[] = [
-  { time: "07:00", title: "身分組", sentence: "新成員進來自動發，或讓成員自己按按鈕領。", tone: "light", Demo: RoleMenuDemo },
-  { time: "10:00", title: "表單", sentence: "成員按一顆按鈕，就能私下找管理員，結案後自動封存。", tone: "light", Demo: FormFlowDemo },
-  { time: "12:00", title: "抽獎", sentence: "辦抽獎，一條指令的事", tone: "light", Demo: GiveawayFlowDemo },
-  { time: "15:00", title: "投票", sentence: "最多 18 個選項，可以匿名，結果能匯出", tone: "light", Demo: PollFlowDemo },
-  { time: "18:00", title: "動態語音頻道", sentence: "有人進語音就開一間專屬房間，人走了自動收。", tone: "dark", Demo: AutoChannelsDemo },
+  {
+    time: "07:00",
+    title: "身分組",
+    sentence: "新成員進來自動發，或讓成員自己按按鈕領。",
+    tone: "light",
+    Demo: RoleMenuDemo,
+  },
+  {
+    time: "10:00",
+    title: "表單",
+    sentence: "成員按一顆按鈕，就能私下找管理員，結案後自動封存。",
+    tone: "light",
+    Demo: FormFlowDemo,
+  },
+  {
+    time: "12:00",
+    title: "抽獎",
+    sentence: "辦抽獎，一條指令的事",
+    tone: "light",
+    Demo: GiveawayFlowDemo,
+  },
+  {
+    time: "15:00",
+    title: "投票",
+    sentence: "最多 18 個選項，可以匿名，結果能匯出",
+    tone: "light",
+    Demo: PollFlowDemo,
+  },
+  {
+    time: "18:00",
+    title: "動態語音頻道",
+    sentence: "有人進語音就開一間專屬房間，人走了自動收。",
+    tone: "dark",
+    Demo: AutoChannelsDemo,
+  },
 ];
 
 const NIGHT_CHAPTER_ID = "night-adventure";

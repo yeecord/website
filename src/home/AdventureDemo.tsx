@@ -22,7 +22,11 @@ type AdventureDemoProps = {
 
 /* 兩張實際戰報圖疊在同一個 16:9 畫框裡，由捲動或點擊切換四個節拍：
    0 開場 → 1 小龍按破甲 → 2 阿海補破甲 → 3 第二回合中斷並拆羽甲 */
-export function AdventureDemo({ locale, beat = 0, onAdvance }: AdventureDemoProps) {
+export function AdventureDemo({
+  locale,
+  beat = 0,
+  onAdvance,
+}: AdventureDemoProps) {
   const t = translator(locale);
   const interrupted = beat >= 3;
 
@@ -51,7 +55,9 @@ export function AdventureDemo({ locale, beat = 0, onAdvance }: AdventureDemoProp
           <div className="relative aspect-video w-full overflow-hidden rounded-lg bg-discord-embed">
             <img
               src="/img/rpg/battle-opening.webp"
-              alt={t("第一回合，鳶妖還有兩層羽甲，準備俯衝小龍，造成 55 點傷害。")}
+              alt={t(
+                "第一回合，鳶妖還有兩層羽甲，準備俯衝小龍，造成 55 點傷害。",
+              )}
               width={1280}
               height={720}
               draggable={false}
@@ -62,7 +68,9 @@ export function AdventureDemo({ locale, beat = 0, onAdvance }: AdventureDemoProp
             />
             <img
               src="/img/rpg/battle-interrupt.webp"
-              alt={t("第二回合，雙人破甲中斷了俯衝，鳶妖羽甲剩 1 層並陷入暈眩。")}
+              alt={t(
+                "第二回合，雙人破甲中斷了俯衝，鳶妖羽甲剩 1 層並陷入暈眩。",
+              )}
               width={1280}
               height={720}
               loading="lazy"
@@ -70,7 +78,9 @@ export function AdventureDemo({ locale, beat = 0, onAdvance }: AdventureDemoProp
               aria-hidden={!interrupted}
               className={clsx(
                 "absolute inset-0 block size-full object-cover transition-[opacity,transform] duration-280 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none",
-                interrupted ? "scale-100 opacity-100" : "scale-[1.015] opacity-0",
+                interrupted
+                  ? "scale-100 opacity-100"
+                  : "scale-[1.015] opacity-0",
               )}
             />
           </div>

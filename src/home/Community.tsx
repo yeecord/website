@@ -20,7 +20,10 @@ export function Community({ locale }: { locale: Locale }) {
 
         <div className="flex w-full max-w-xs flex-col justify-center gap-3 sm:w-auto sm:max-w-none sm:flex-row sm:flex-wrap">
           <Cheer>
-            <Link href={`${staticPath(locale, "/install")}/`} className="btn-chunky">
+            <Link
+              href={`${staticPath(locale, "/install")}/`}
+              className="btn-chunky"
+            >
               {t("安裝機器人")}
             </Link>
           </Cheer>
@@ -32,7 +35,6 @@ export function Community({ locale }: { locale: Locale }) {
             {t("加入 Discord 社群")}
           </Link>
         </div>
-
       </div>
     </section>
   );

@@ -42,7 +42,8 @@ const tones: Record<
     railTrack: "bg-day-ink/15 dark:bg-white/15",
     railFill: "bg-day-ink dark:bg-white",
     pillActive: "bg-day-ink/12 text-day-ink dark:bg-white/15 dark:text-white",
-    pillIdle: "text-day-ink/55 hover:text-day-ink dark:text-white/55 dark:hover:text-white",
+    pillIdle:
+      "text-day-ink/55 hover:text-day-ink dark:text-white/55 dark:hover:text-white",
     divider: "bg-day-ink/20 dark:bg-white/20",
   },
   dark: {
@@ -74,7 +75,12 @@ const digitRoll = {
 
 /* 寬螢幕把白天的五個管理時段鎖在同一個固定舞台內，捲動進度連續推進時間條與目前顯示的示範，
    避免高矮不一的卡片互疊露底；窄螢幕與減少動態模式則退回垂直章節，確保每個 h2 與示範都可直接閱讀 */
-export function HourTrack({ label, hours, nightTime, nightTargetId }: HourTrackProps) {
+export function HourTrack({
+  label,
+  hours,
+  nightTime,
+  nightTargetId,
+}: HourTrackProps) {
   const [active, setActive] = useState({ index: 0, direction: 1 });
   const trackRef = useRef<HTMLDivElement | null>(null);
   const progressRef = useRef<HTMLSpanElement | null>(null);
@@ -101,7 +107,10 @@ export function HourTrack({ label, hours, nightTime, nightTargetId }: HourTrackP
         progressRef.current.style.transform = `scaleX(${progress})`;
       }
 
-      const index = Math.min(hours.length - 1, Math.floor(progress * hours.length));
+      const index = Math.min(
+        hours.length - 1,
+        Math.floor(progress * hours.length),
+      );
 
       setActive((now) => {
         if (now.index === index) {
@@ -154,7 +163,10 @@ export function HourTrack({ label, hours, nightTime, nightTargetId }: HourTrackP
       return;
     }
 
-    target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    target.scrollIntoView({
+      behavior: reduce ? "auto" : "smooth",
+      block: "start",
+    });
   };
 
   return (
@@ -168,7 +180,11 @@ export function HourTrack({ label, hours, nightTime, nightTargetId }: HourTrackP
             <p className="flex font-bold text-6xl tabular-nums tracking-tight md:text-7xl lg:text-8xl xl:text-[6.5rem]">
               {Array.from(current.time).map((char, i) => (
                 <span key={i} className="relative inline-flex overflow-clip">
-                  <AnimatePresence initial={false} mode="popLayout" custom={active.direction}>
+                  <AnimatePresence
+                    initial={false}
+                    mode="popLayout"
+                    custom={active.direction}
+                  >
                     <motion.span
                       key={char}
                       custom={active.direction}
@@ -181,7 +197,10 @@ export function HourTrack({ label, hours, nightTime, nightTargetId }: HourTrackP
                           ? { duration: 0 }
                           : { duration: 0.42, ease: EASE_OUT, delay: i * 0.03 }
                       }
-                      className={clsx("transition-colors duration-250", palette.heading)}
+                      className={clsx(
+                        "transition-colors duration-250",
+                        palette.heading,
+                      )}
                     >
                       {char}
                     </motion.span>
@@ -193,7 +212,11 @@ export function HourTrack({ label, hours, nightTime, nightTargetId }: HourTrackP
 
           {hours.map(({ time, title, sentence, tone, demo }, i) => {
             const state =
-              i === active.index ? "active" : i < active.index ? "past" : "future";
+              i === active.index
+                ? "active"
+                : i < active.index
+                  ? "past"
+                  : "future";
 
             return (
               <section
@@ -262,7 +285,10 @@ export function HourTrack({ label, hours, nightTime, nightTargetId }: HourTrackP
               ))}
               <span
                 aria-hidden
-                className={clsx("mx-1 h-3.5 w-px transition-colors duration-250", palette.divider)}
+                className={clsx(
+                  "mx-1 h-3.5 w-px transition-colors duration-250",
+                  palette.divider,
+                )}
               />
               <button
                 type="button"

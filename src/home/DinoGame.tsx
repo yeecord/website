@@ -58,21 +58,101 @@ const OBSTACLES: Record<
     walk?: boolean;
   }
 > = {
-  rock: { height: 26, ratio: 856 / 546, group: SMALL_GROUP, multipleSpeed: 4, minGap: 120, minSpeed: 0 },
-  mushroom: { height: 34, ratio: 751 / 820, group: SMALL_GROUP, multipleSpeed: 4, minGap: 120, minSpeed: 0 },
-  cone: { height: 34, ratio: 607 / 708, group: SMALL_GROUP, multipleSpeed: 4, minGap: 120, minSpeed: 0 },
-  cactus: { height: 48, ratio: 609 / 751, group: LARGE_GROUP, multipleSpeed: 7, minGap: 120, minSpeed: 0 },
-  crate: { height: 40, ratio: 857 / 855, group: LARGE_GROUP, multipleSpeed: 7, minGap: 120, minSpeed: 0 },
-  log: { height: 22, ratio: 713 / 436, group: 0, multipleSpeed: 999, minGap: 120, minSpeed: 0 },
-  hedgehog: { height: 24, ratio: 631 / 501, group: 0, multipleSpeed: 999, minGap: 140, minSpeed: 6.5, walk: true },
-  bird: { height: 32, ratio: 571 / 506, group: 0, multipleSpeed: 999, minGap: 150, minSpeed: 8.5, flying: true },
-  plane: { height: 24, ratio: 579 / 367, group: 0, multipleSpeed: 999, minGap: 150, minSpeed: 8.5, flying: true },
-  bee: { height: 28, ratio: 824 / 808, group: 0, multipleSpeed: 999, minGap: 150, minSpeed: 7.5, flying: true },
+  rock: {
+    height: 26,
+    ratio: 856 / 546,
+    group: SMALL_GROUP,
+    multipleSpeed: 4,
+    minGap: 120,
+    minSpeed: 0,
+  },
+  mushroom: {
+    height: 34,
+    ratio: 751 / 820,
+    group: SMALL_GROUP,
+    multipleSpeed: 4,
+    minGap: 120,
+    minSpeed: 0,
+  },
+  cone: {
+    height: 34,
+    ratio: 607 / 708,
+    group: SMALL_GROUP,
+    multipleSpeed: 4,
+    minGap: 120,
+    minSpeed: 0,
+  },
+  cactus: {
+    height: 48,
+    ratio: 609 / 751,
+    group: LARGE_GROUP,
+    multipleSpeed: 7,
+    minGap: 120,
+    minSpeed: 0,
+  },
+  crate: {
+    height: 40,
+    ratio: 857 / 855,
+    group: LARGE_GROUP,
+    multipleSpeed: 7,
+    minGap: 120,
+    minSpeed: 0,
+  },
+  log: {
+    height: 22,
+    ratio: 713 / 436,
+    group: 0,
+    multipleSpeed: 999,
+    minGap: 120,
+    minSpeed: 0,
+  },
+  hedgehog: {
+    height: 24,
+    ratio: 631 / 501,
+    group: 0,
+    multipleSpeed: 999,
+    minGap: 140,
+    minSpeed: 6.5,
+    walk: true,
+  },
+  bird: {
+    height: 32,
+    ratio: 571 / 506,
+    group: 0,
+    multipleSpeed: 999,
+    minGap: 150,
+    minSpeed: 8.5,
+    flying: true,
+  },
+  plane: {
+    height: 24,
+    ratio: 579 / 367,
+    group: 0,
+    multipleSpeed: 999,
+    minGap: 150,
+    minSpeed: 8.5,
+    flying: true,
+  },
+  bee: {
+    height: 28,
+    ratio: 824 / 808,
+    group: 0,
+    multipleSpeed: 999,
+    minGap: 150,
+    minSpeed: 7.5,
+    flying: true,
+  },
 };
 
 /* 星星：偶爾三顆排成弧形懸在地面障礙物正上方，跳過障礙物時順手吃到。
    恐龍脖子長，所以放在頭頂以上（恐龍畫布高度的比例），站著吃不到 */
-const STAR = { chance: 0.35, size: 0.13, spread: 1.4, altitudes: [1.0, 1.14, 1.0], bonus: 10 };
+const STAR = {
+  chance: 0.35,
+  size: 0.13,
+  spread: 1.4,
+  altitudes: [1.0, 1.14, 1.0],
+  bonus: 10,
+};
 /* Chrome 每 100 分閃一次分數，每 700 分日夜交替 */
 const MILESTONE = 100;
 const NIGHT_EVERY = 700;
@@ -108,7 +188,13 @@ const DUCKING_BOXES = [
 const BEST_KEY = "dino-best";
 
 type Mode = "idle" | "playing" | "over";
-type Obstacle = { id: number; kind: ObstacleKind; size: number; height: number; altitude: number };
+type Obstacle = {
+  id: number;
+  kind: ObstacleKind;
+  size: number;
+  height: number;
+  altitude: number;
+};
 type Item = Obstacle & { x: number; width: number; gap: number };
 type Star = { id: number; x: number; size: number; altitude: number };
 type Pop = { id: number; x: number; bottom: number };
@@ -137,8 +223,10 @@ type Sim = {
 /* 水平是畫面座標，垂直是離地高度 */
 type Box = { left: number; right: number; bottom: number; top: number };
 
-const overlaps = (a: Box, b: Box) => a.left < b.right && a.right > b.left && a.bottom < b.top && a.top > b.bottom;
-const random = (min: number, max: number) => min + Math.floor(Math.random() * (max - min + 1));
+const overlaps = (a: Box, b: Box) =>
+  a.left < b.right && a.right > b.left && a.bottom < b.top && a.top > b.bottom;
+const random = (min: number, max: number) =>
+  min + Math.floor(Math.random() * (max - min + 1));
 /* Chrome 把分數補到五位數 */
 const pad = (score: number) => String(score).padStart(5, "0");
 
@@ -146,10 +234,21 @@ const pad = (score: number) => String(score).padStart(5, "0");
 function blink(el: HTMLElement) {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-  el.animate([{ opacity: 1 }, { opacity: 0 }, { opacity: 1 }], { duration: 250, iterations: 3 });
+  el.animate([{ opacity: 1 }, { opacity: 0 }, { opacity: 1 }], {
+    duration: 250,
+    iterations: 3,
+  });
 }
 
-export function DinoGame({ locale, alt, autoStart }: { locale: Locale; alt: string; autoStart?: boolean }) {
+export function DinoGame({
+  locale,
+  alt,
+  autoStart,
+}: {
+  locale: Locale;
+  alt: string;
+  autoStart?: boolean;
+}) {
   const t = translator(locale);
   const [mode, setMode] = useState<Mode>("idle");
   const [obstacles, setObstacles] = useState<Obstacle[]>([]);
@@ -157,7 +256,9 @@ export function DinoGame({ locale, alt, autoStart }: { locale: Locale; alt: stri
   const [pops, setPops] = useState<Pop[]>([]);
   const [finalScore, setFinalScore] = useState(0);
   /* 只透過 LazyDinoGame 在瀏覽器裡載入，第一次 render 就能讀 localStorage，自動開始的那局也拿得到最高分 */
-  const [best, setBest] = useState(() => Number(localStorage.getItem(BEST_KEY)) || 0);
+  const [best, setBest] = useState(
+    () => Number(localStorage.getItem(BEST_KEY)) || 0,
+  );
 
   const fieldRef = useRef<HTMLDivElement>(null);
   const dinoRef = useRef<HTMLDivElement>(null);
@@ -172,11 +273,14 @@ export function DinoGame({ locale, alt, autoStart }: { locale: Locale; alt: stri
     /* 深色模式本來就是夜晚，不用交替 */
     const dark = document.documentElement.classList.contains("dark");
 
-    fieldRef.current?.closest("[data-hero]")?.toggleAttribute("data-night", night && !dark);
+    fieldRef.current
+      ?.closest("[data-hero]")
+      ?.toggleAttribute("data-night", night && !dark);
   }
 
   function resetLayers() {
-    for (const layer of sim.current?.layers ?? []) layer.el.style.transform = "";
+    for (const layer of sim.current?.layers ?? [])
+      layer.el.style.transform = "";
   }
 
   function stopLoop() {
@@ -221,7 +325,8 @@ export function DinoGame({ locale, alt, autoStart }: { locale: Locale; alt: stri
   function endJump() {
     const current = sim.current;
 
-    if (current?.reachedMinHeight && current.vy > TREX.dropVelocity) current.vy = TREX.dropVelocity;
+    if (current?.reachedMinHeight && current.vy > TREX.dropVelocity)
+      current.vy = TREX.dropVelocity;
   }
 
   function duck(down: boolean) {
@@ -244,16 +349,26 @@ export function DinoGame({ locale, alt, autoStart }: { locale: Locale; alt: stri
   function spawn(current: Sim, unit: number, height: number) {
     const speed = current.speed;
     const repeated = (kind: ObstacleKind) =>
-      current.history.length >= CHROME.maxObstacleDuplication && current.history.every((seen) => seen === kind);
-    const allowed = KINDS.filter((kind) => speed >= OBSTACLES[kind].minSpeed && !repeated(kind));
+      current.history.length >= CHROME.maxObstacleDuplication &&
+      current.history.every((seen) => seen === kind);
+    const allowed = KINDS.filter(
+      (kind) => speed >= OBSTACLES[kind].minSpeed && !repeated(kind),
+    );
     const kind = allowed[random(0, allowed.length - 1)] ?? "rock";
     const type = OBSTACLES[kind];
     const fits = Math.floor(type.group / (type.height * type.ratio));
-    const size = speed > type.multipleSpeed ? random(1, Math.max(1, Math.min(CHROME.maxObstacleLength, fits))) : 1;
+    const size =
+      speed > type.multipleSpeed
+        ? random(1, Math.max(1, Math.min(CHROME.maxObstacleLength, fits)))
+        : 1;
     const h = type.height * unit;
     const width = h * type.ratio * size;
-    const minGap = Math.round(width * speed + type.minGap * CHROME.gapCoefficient * unit);
-    const altitude = type.flying ? (FLIGHT_ALTITUDES[random(0, FLIGHT_ALTITUDES.length - 1)] ?? 0) * height : 0;
+    const minGap = Math.round(
+      width * speed + type.minGap * CHROME.gapCoefficient * unit,
+    );
+    const altitude = type.flying
+      ? (FLIGHT_ALTITUDES[random(0, FLIGHT_ALTITUDES.length - 1)] ?? 0) * height
+      : 0;
     const item: Item = {
       id: current.nextId++,
       kind,
@@ -280,7 +395,10 @@ export function DinoGame({ locale, alt, autoStart }: { locale: Locale; alt: stri
       setStars((list) => [...list, ...arc]);
     }
 
-    current.history = [kind, ...current.history].slice(0, CHROME.maxObstacleDuplication);
+    current.history = [kind, ...current.history].slice(
+      0,
+      CHROME.maxObstacleDuplication,
+    );
     setObstacles((list) => [...list, item]);
   }
 
@@ -299,11 +417,17 @@ export function DinoGame({ locale, alt, autoStart }: { locale: Locale; alt: stri
     const unit = height * UNIT;
     /* 場地整個水平鏡像，所以在場地座標裡從右緣量；translateY 不影響寬度，跳躍中量也安全 */
     const dinoLeft = fieldRect.right - dinoRect.right;
-    const pace = Math.min(1, Math.max(CHROME.minPace, dinoLeft / unit / CHROME.approach));
+    const pace = Math.min(
+      1,
+      Math.max(CHROME.minPace, dinoLeft / unit / CHROME.approach),
+    );
 
     current.last = now;
     current.elapsed += dt;
-    current.speed = Math.min(CHROME.maxSpeed, current.speed + CHROME.acceleration * frames);
+    current.speed = Math.min(
+      CHROME.maxSpeed,
+      current.speed + CHROME.acceleration * frames,
+    );
     current.score += current.speed * frames * CHROME.scoreCoefficient;
     current.distance += current.speed * frames * unit * pace;
 
@@ -313,10 +437,14 @@ export function DinoGame({ locale, alt, autoStart }: { locale: Locale; alt: stri
     }
     /* Chrome 的 updateJump：y 是離地高度、vy 往上為正，都用 Chrome 像素 */
     if (current.jumping) {
-      current.y += current.vy * (current.speedDrop ? TREX.speedDropCoefficient : 1) * frames;
+      current.y +=
+        current.vy *
+        (current.speedDrop ? TREX.speedDropCoefficient : 1) *
+        frames;
       current.vy -= TREX.gravity * frames;
 
-      if (current.y > TREX.minJumpHeight || current.speedDrop) current.reachedMinHeight = true;
+      if (current.y > TREX.minJumpHeight || current.speedDrop)
+        current.reachedMinHeight = true;
       if (current.y > TREX.maxJumpHeight || current.speedDrop) endJump();
 
       if (current.y <= 0) {
@@ -350,12 +478,14 @@ export function DinoGame({ locale, alt, autoStart }: { locale: Locale; alt: stri
     /* 恐龍在場地座標裡是鏡像的：artboard 右邊在場地左邊 */
     const scale = height / VIEW.height;
     const viewRight = VIEW.x + VIEW.width;
-    const hitboxes = (current.ducking ? DUCKING_BOXES : STANDING_BOXES).map(([left, right, bottom, top]): Box => ({
-      left: dinoLeft + (viewRight - right) * scale,
-      right: dinoLeft + (viewRight - left) * scale,
-      bottom: lift + bottom * scale,
-      top: lift + top * scale,
-    }));
+    const hitboxes = (current.ducking ? DUCKING_BOXES : STANDING_BOXES).map(
+      ([left, right, bottom, top]): Box => ({
+        left: dinoLeft + (viewRight - right) * scale,
+        right: dinoLeft + (viewRight - left) * scale,
+        bottom: lift + bottom * scale,
+        top: lift + top * scale,
+      }),
+    );
     let gone = false;
 
     for (const item of current.items) {
@@ -382,7 +512,11 @@ export function DinoGame({ locale, alt, autoStart }: { locale: Locale; alt: stri
     }
 
     if (gone) {
-      const alive = new Set(current.items.filter((item) => item.x - item.width <= fieldRect.width).map((item) => item.id));
+      const alive = new Set(
+        current.items
+          .filter((item) => item.x - item.width <= fieldRect.width)
+          .map((item) => item.id),
+      );
 
       current.items = current.items.filter((item) => alive.has(item.id));
       setObstacles((list) => list.filter((o) => alive.has(o.id)));
@@ -395,18 +529,31 @@ export function DinoGame({ locale, alt, autoStart }: { locale: Locale; alt: stri
 
       if (el) el.style.transform = `translateX(${star.x}px)`;
 
-      const box = { left: star.x - star.size, right: star.x, bottom: star.altitude, top: star.altitude + star.size };
+      const box = {
+        left: star.x - star.size,
+        right: star.x,
+        bottom: star.altitude,
+        top: star.altitude + star.size,
+      };
 
       if (hitboxes.some((dinoBox) => overlaps(dinoBox, box))) {
         current.score += STAR.bonus;
         star.x = Number.POSITIVE_INFINITY;
-        setPops((list) => [...list, { id: star.id, x: box.left, bottom: box.top }]);
-        setTimeout(() => setPops((list) => list.filter((pop) => pop.id !== star.id)), 700);
+        setPops((list) => [
+          ...list,
+          { id: star.id, x: box.left, bottom: box.top },
+        ]);
+        setTimeout(
+          () => setPops((list) => list.filter((pop) => pop.id !== star.id)),
+          700,
+        );
       }
     }
 
     if (current.stars.some((star) => star.x - star.size > fieldRect.width)) {
-      current.stars = current.stars.filter((star) => star.x - star.size <= fieldRect.width);
+      current.stars = current.stars.filter(
+        (star) => star.x - star.size <= fieldRect.width,
+      );
 
       const alive = new Set(current.stars.map((star) => star.id));
 
@@ -416,7 +563,9 @@ export function DinoGame({ locale, alt, autoStart }: { locale: Locale; alt: stri
     const shown = Math.floor(current.score);
 
     if (shown !== current.shown && scoreRef.current) {
-      if (Math.floor(shown / MILESTONE) > Math.floor(current.shown / MILESTONE)) {
+      if (
+        Math.floor(shown / MILESTONE) > Math.floor(current.shown / MILESTONE)
+      ) {
         blink(scoreRef.current);
       }
 
@@ -456,7 +605,11 @@ export function DinoGame({ locale, alt, autoStart }: { locale: Locale; alt: stri
       distance: 0,
       layers: window.matchMedia("(prefers-reduced-motion: reduce)").matches
         ? []
-        : [...(field.closest("[data-hero]")?.querySelectorAll<HTMLElement>("[data-parallax]") ?? [])].map((el) => ({
+        : [
+            ...(field
+              .closest("[data-hero]")
+              ?.querySelectorAll<HTMLElement>("[data-parallax]") ?? []),
+          ].map((el) => ({
             el,
             factor: Number(el.dataset.parallax),
             period: el.clientWidth,
@@ -478,7 +631,8 @@ export function DinoGame({ locale, alt, autoStart }: { locale: Locale; alt: stri
         if (event.repeat) return;
         if (mode === "playing") jump();
         /* Chrome 的 gameoverClearTime：剛撞到時連按不會馬上重開 */
-        else if (performance.now() - diedAt.current > TREX.gameoverClearTime) start();
+        else if (performance.now() - diedAt.current > TREX.gameoverClearTime)
+          start();
       } else if (event.code === "ArrowDown") {
         event.preventDefault();
         if (mode === "playing") duck(true);
@@ -550,7 +704,10 @@ export function DinoGame({ locale, alt, autoStart }: { locale: Locale; alt: stri
             <>
               <span
                 ref={scoreRef}
-                className={cn(ENTER, "font-bold font-mono text-4xl tabular-nums tracking-wider sm:text-5xl")}
+                className={cn(
+                  ENTER,
+                  "font-bold font-mono text-4xl tabular-nums tracking-wider sm:text-5xl",
+                )}
               >
                 00000
               </span>
@@ -561,12 +718,19 @@ export function DinoGame({ locale, alt, autoStart }: { locale: Locale; alt: stri
             </>
           ) : (
             <>
-              <span className="text-muted-foreground group-data-night/hero:text-white/70">{t("得分")}</span>
+              <span className="text-muted-foreground group-data-night/hero:text-white/70">
+                {t("得分")}
+              </span>
               <span className="font-bold font-mono text-5xl tabular-nums tracking-wider sm:text-6xl">
                 {pad(finalScore)}
               </span>
               <div className={cn(ENTER, "delay-300")}>{bestScore}</div>
-              <div className={cn(ENTER, "pointer-events-auto mt-4 flex gap-3 delay-500")}>
+              <div
+                className={cn(
+                  ENTER,
+                  "pointer-events-auto mt-4 flex gap-3 delay-500",
+                )}
+              >
                 <button
                   type="button"
                   onClick={(event) => {
@@ -603,7 +767,12 @@ export function DinoGame({ locale, alt, autoStart }: { locale: Locale; alt: stri
               if (el) starEls.current.set(star.id, el);
               else starEls.current.delete(star.id);
             }}
-            style={{ width: star.size, height: star.size, left: -star.size, bottom: star.altitude }}
+            style={{
+              width: star.size,
+              height: star.size,
+              left: -star.size,
+              bottom: star.altitude,
+            }}
             className="absolute will-change-transform"
           >
             <img
@@ -634,9 +803,15 @@ export function DinoGame({ locale, alt, autoStart }: { locale: Locale; alt: stri
             style={{
               height: obstacle.height,
               bottom: obstacle.altitude,
-              left: -obstacle.height * OBSTACLES[obstacle.kind].ratio * obstacle.size,
+              left:
+                -obstacle.height *
+                OBSTACLES[obstacle.kind].ratio *
+                obstacle.size,
             }}
-            className={cn("absolute flex select-none drop-shadow-[0_3px_2px_var(--color-scene-shadow)] will-change-transform", plantDim)}
+            className={cn(
+              "absolute flex select-none drop-shadow-[0_3px_2px_var(--color-scene-shadow)] will-change-transform",
+              plantDim,
+            )}
           >
             {Array.from({ length: obstacle.size }, (_, i) => (
               <img

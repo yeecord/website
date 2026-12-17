@@ -7,7 +7,15 @@ import { EASE_OUT } from "~/components/mdx/flow";
 const format = new Intl.NumberFormat("en-US");
 
 /** Renders `value` on the server and counts up to it from zero the first time it scrolls into view. */
-export function CountUp({ value, suffix, className }: { value: number; suffix: string; className?: string }) {
+export function CountUp({
+  value,
+  suffix,
+  className,
+}: {
+  value: number;
+  suffix: string;
+  className?: string;
+}) {
   const ref = useRef<HTMLElement>(null);
   const inView = useInView(ref, { once: true });
   const reduce = useReducedMotion();

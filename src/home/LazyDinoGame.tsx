@@ -4,7 +4,9 @@ import { lazy, Suspense, useEffect, useState } from "react";
 import type { Locale } from "~/i18n";
 import { translator } from "~/i18n/translate";
 
-const DinoGame = lazy(() => import("./DinoGame").then((module) => ({ default: module.DinoGame })));
+const DinoGame = lazy(() =>
+  import("./DinoGame").then((module) => ({ default: module.DinoGame })),
+);
 
 /**
  * Shows the mascot's rest pose as a picture and loads the game once the page is idle, or at once
@@ -28,7 +30,9 @@ export function LazyDinoGame({ locale, alt }: { locale: Locale; alt: string }) {
     return () => cancelIdleCallback(id);
   }, []);
 
-  const still = <DinoStill locale={locale} alt={alt} onPress={() => setLoad("play")} />;
+  const still = (
+    <DinoStill locale={locale} alt={alt} onPress={() => setLoad("play")} />
+  );
 
   return load === "no" ? (
     still
@@ -40,7 +44,15 @@ export function LazyDinoGame({ locale, alt }: { locale: Locale; alt: string }) {
 }
 
 /* 跟 DinoGame 待機時恐龍的位置和大小一樣，換過去時不會跳動 */
-function DinoStill({ locale, alt, onPress }: { locale: Locale; alt: string; onPress: () => void }) {
+function DinoStill({
+  locale,
+  alt,
+  onPress,
+}: {
+  locale: Locale;
+  alt: string;
+  onPress: () => void;
+}) {
   return (
     <div className="pointer-events-none absolute inset-0 z-1">
       <button

@@ -54,21 +54,31 @@ export function NightChapter({
           progressRef.current.style.transform = `scaleX(${progress})`;
         }
 
-        const next = Math.min(beatLabels.length - 1, Math.floor(progress * beatLabels.length));
+        const next = Math.min(
+          beatLabels.length - 1,
+          Math.floor(progress * beatLabels.length),
+        );
 
         setBeat((now) => (now === next ? now : next));
         return;
       }
 
       /* 窄螢幕跟著戰鬥卡片本身推進節拍：卡片頂端從畫面 85% 捲到 25% 時播完一回合，播放時卡片一直在畫面裡 */
-      const stageTop = stageRef.current?.getBoundingClientRect().top ?? rect.top;
-      const mobileProgress = Math.min(Math.max((innerHeight * 0.85 - stageTop) / (innerHeight * 0.6), 0), 1);
+      const stageTop =
+        stageRef.current?.getBoundingClientRect().top ?? rect.top;
+      const mobileProgress = Math.min(
+        Math.max((innerHeight * 0.85 - stageTop) / (innerHeight * 0.6), 0),
+        1,
+      );
 
       if (progressRef.current) {
         progressRef.current.style.transform = `scaleX(${mobileProgress})`;
       }
 
-      const next = Math.min(beatLabels.length - 1, Math.floor(mobileProgress * beatLabels.length));
+      const next = Math.min(
+        beatLabels.length - 1,
+        Math.floor(mobileProgress * beatLabels.length),
+      );
 
       setBeat((now) => (now === next ? now : next));
     };
