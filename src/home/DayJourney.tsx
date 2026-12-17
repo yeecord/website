@@ -1,6 +1,13 @@
 import type { ReactNode } from "react";
 import { STARS } from "./scene";
 
+/* 接近午夜結尾時補滿天空的第二層星群 */
+const LATE_STARS = [
+  [5, 22, -0.8], [19, 16, -2.1], [29, 34, -1.5], [38, 14, -3.2], [47, 24, -0.4],
+  [54, 18, -2.6], [62, 36, -1.1], [71, 18, -2.9], [79, 28, -0.7], [88, 19, -1.9],
+  [94, 34, -3.0], [11, 38, -2.3], [44, 36, -1.4], [83, 42, -0.5],
+];
+
 /**
  * The homepage below the hero: one sky pinned behind the page turns from morning to night as it
  * scrolls, the sun crossing it and the dinosaur trotting along the hills, while the hours scroll over it.
@@ -21,6 +28,15 @@ export function DayJourney({ label, children }: { label: string; children: React
               className="absolute size-1 animate-[twinkle_4s_ease-in-out_infinite] rounded-full bg-white/80 motion-reduce:animate-none"
             />
           ))}
+          <div data-sky="stars-late" className="absolute inset-0">
+            {LATE_STARS.map(([left, top, delay]) => (
+              <span
+                key={`late-${left}-${top}`}
+                style={{ left: `${left}%`, top: `${top}%`, animationDelay: `${delay}s` }}
+                className="absolute size-0.5 animate-[twinkle_5s_ease-in-out_infinite] rounded-full bg-white/75 motion-reduce:animate-none"
+              />
+            ))}
+          </div>
           <img
             data-sky="moon"
             src="/home/scene/moon.svg"

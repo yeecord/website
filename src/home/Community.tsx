@@ -3,33 +3,41 @@ import { type Locale, staticPath } from "~/i18n";
 import { translator } from "~/i18n/translate";
 import { Cheer } from "./Cheer";
 
+function NightCottage({ className }: { className: string }) {
+  return (
+    <div aria-hidden className={`relative ${className}`}>
+      <img
+        src="/home/scene/cottage.svg"
+        alt=""
+        draggable={false}
+        loading="lazy"
+        className="w-full select-none brightness-[.42] saturate-[.8]"
+      />
+      {/* 對齊 cottage.svg 圓窗位置（viewBox 104 186 814 621 內圓心約 400, 476），入夜捲到結尾時亮起實色暖黃 */}
+      <span
+        data-village-light
+        className="absolute top-[46.7%] left-[36.4%] size-[15%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-yee-crown"
+      />
+    </div>
+  );
+}
+
 export function Community({ locale }: { locale: Locale }) {
   const t = translator(locale);
 
   return (
-    <div className="relative z-2">
-      <div className="relative flex min-h-svh flex-col items-center justify-center gap-6 px-4 pt-16 pb-48 text-center">
-        <div className="relative">
-          <span className="-right-6 -top-2 absolute animate-pulse motion-reduce:animate-none font-bold text-white/70 text-xl">
-            z
-          </span>
-          <span className="-right-11 -top-7 absolute animate-pulse motion-reduce:animate-none font-bold text-lg text-white/50 [animation-delay:.4s]">
-            z
-          </span>
-          <img
-            alt=""
-            src="/img/logo.svg"
-            className="h-24 rotate-6 animate-[bob_7s_ease-in-out_infinite] motion-reduce:animate-none"
-            draggable={false}
-          />
+    <section className="relative z-2">
+      <div className="mx-auto flex max-w-[920px] flex-col items-center gap-6 px-4 pt-10 pb-28 text-center sm:pt-14 sm:pb-36 md:gap-7">
+        <div className="flex flex-col items-center gap-3">
+          <h2 className="text-balance font-bold text-3xl text-white tracking-tight sm:text-5xl">
+            {t("把機器龍帶回家")}
+          </h2>
+          <p className="max-w-lg text-balance text-base text-white/75 sm:text-lg">
+            {t("安裝免費，設定時遇到問題，到 Discord 社群問")}
+          </p>
         </div>
-        <h2 className="text-balance font-bold text-3xl text-white tracking-tight sm:text-5xl">
-          {t("把機器龍帶回家")}
-        </h2>
-        <p className="max-w-lg text-balance text-base text-white/75 sm:text-lg">
-          {t("安裝免費，設定時遇到問題，到 Discord 社群問")}
-        </p>
-        <div className="flex w-full max-w-xs flex-col justify-center gap-3 pb-10 sm:w-auto sm:max-w-none sm:flex-row sm:flex-wrap">
+
+        <div className="flex w-full max-w-xs flex-col justify-center gap-3 sm:w-auto sm:max-w-none sm:flex-row sm:flex-wrap">
           <Cheer>
             <Link href={`${staticPath(locale, "/install")}/`} className="btn-chunky">
               {t("安裝機器人")}
@@ -43,7 +51,60 @@ export function Community({ locale }: { locale: Locale }) {
             {t("加入 Discord 社群")}
           </Link>
         </div>
+
+        {/* 結束一天的小村莊剪影：房子亮起暖黃窗燈，機器龍趴在草地上準備睡覺 */}
+        <div
+          aria-hidden
+          className="relative mt-4 flex w-full max-w-[640px] items-end justify-center gap-6 pt-6 sm:gap-10"
+        >
+          <div className="flex items-end gap-2 max-sm:hidden">
+            <img
+              src="/home/scene/pine.svg"
+              alt=""
+              loading="lazy"
+              draggable={false}
+              className="h-16 w-auto select-none brightness-[.4] saturate-[.75]"
+            />
+            <NightCottage className="w-16 sm:w-20" />
+          </div>
+
+          <div className="relative shrink-0">
+            <span className="-top-1 right-2 absolute animate-pulse font-bold text-base text-white/70 motion-reduce:animate-none">
+              z
+            </span>
+            <span className="-top-6 -right-2 absolute animate-pulse font-bold text-sm text-white/45 [animation-delay:.5s] motion-reduce:animate-none">
+              z
+            </span>
+            <img
+              src="/brand/yeecord/poses/duck.png"
+              alt=""
+              width={1024}
+              height={920}
+              loading="lazy"
+              draggable={false}
+              className="w-28 select-none sm:w-36"
+            />
+          </div>
+
+          <div className="flex items-end gap-2">
+            <NightCottage className="w-14 sm:w-18" />
+            <img
+              src="/home/scene/windmill.svg"
+              alt=""
+              loading="lazy"
+              draggable={false}
+              className="h-16 w-auto select-none brightness-[.4] saturate-[.75] max-sm:hidden"
+            />
+            <img
+              src="/home/scene/bush.svg"
+              alt=""
+              loading="lazy"
+              draggable={false}
+              className="h-7 w-auto select-none brightness-[.4] saturate-[.75]"
+            />
+          </div>
+        </div>
       </div>
-    </div>
+    </section>
   );
 }

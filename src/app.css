@@ -869,6 +869,10 @@ button.discord-button:active:not([aria-disabled="true"]),
     animation-name: day-moon;
   }
 
+  .day-sky [data-sky="stars-late"] {
+    animation-name: day-stars-late;
+  }
+
   .day-sky [data-sky="hills"] {
     animation-name: day-hills;
   }
@@ -898,16 +902,16 @@ button.discord-button:active:not([aria-disabled="true"]),
       animation-range: entry 10% cover 40%;
     }
 
-    .day-journey [data-night-stage] {
-      animation: night-reveal auto linear both;
+    .day-journey [data-village-light] {
+      animation: village-light auto linear both;
       animation-timeline: view();
-      animation-range: entry 0% cover 42%;
+      animation-range: entry 15% cover 45%;
     }
   }
 
   /* 窄螢幕不使用固定舞台，改以細緻的捲動位移與縮放帶出各時段示範 */
   @media (prefers-reduced-motion: no-preference) and (width < 48rem) {
-    .day-journey [data-mobile-card] {
+    .day-journey :is([data-mobile-card], [data-night-stage]) {
       animation: mobile-card-enter auto linear both;
       animation-timeline: view();
       animation-range: entry 0% cover 36%;
@@ -915,13 +919,13 @@ button.discord-button:active:not([aria-disabled="true"]),
   }
 }
 
-/* 天色斷點：07–10 早晨、12–15 正午、18 黃昏、21 與結尾夜晚 */
+/* 天色斷點對齊新版章節比例（785svh）：07–10 早晨、12–15 正午、18 黃昏、21 固定戰鬥與村莊結尾夜晚 */
 @keyframes day-noon {
   0%,
-  20% {
+  16% {
     opacity: 0;
   }
-  32%,
+  26%,
   100% {
     opacity: 1;
   }
@@ -929,10 +933,10 @@ button.discord-button:active:not([aria-disabled="true"]),
 
 @keyframes day-dusk {
   0%,
-  47% {
+  38% {
     opacity: 0;
   }
-  52%,
+  43%,
   100% {
     opacity: 1;
   }
@@ -940,10 +944,10 @@ button.discord-button:active:not([aria-disabled="true"]),
 
 @keyframes day-night {
   0%,
-  64% {
+  52% {
     opacity: 0;
   }
-  73%,
+  62%,
   100% {
     opacity: 1;
   }
@@ -951,10 +955,10 @@ button.discord-button:active:not([aria-disabled="true"]),
 
 @keyframes day-shade {
   0%,
-  44% {
+  38% {
     opacity: 0;
   }
-  73%,
+  62%,
   100% {
     opacity: 0.62;
   }
@@ -966,17 +970,17 @@ button.discord-button:active:not([aria-disabled="true"]),
     translate: -6vw 4vh;
     opacity: 1;
   }
-  18% {
+  15% {
     translate: 18vw -2vh;
   }
-  38% {
+  30% {
     translate: 44vw -5vh;
   }
-  55% {
+  45% {
     translate: 74vw 1vh;
     opacity: 1;
   }
-  66%,
+  55%,
   100% {
     translate: 94vw 10vh;
     opacity: 0;
@@ -986,13 +990,24 @@ button.discord-button:active:not([aria-disabled="true"]),
 /* 入夜時月亮隨捲動緩緩升起就位 */
 @keyframes day-moon {
   0%,
-  64% {
+  54% {
     translate: 0 28px;
     opacity: 0;
   }
-  76%,
+  66%,
   100% {
     translate: 0 0;
+    opacity: 1;
+  }
+}
+
+@keyframes day-stars-late {
+  0%,
+  80% {
+    opacity: 0;
+  }
+  96%,
+  100% {
     opacity: 1;
   }
 }
@@ -1003,12 +1018,20 @@ button.discord-button:active:not([aria-disabled="true"]),
   }
 }
 
+/* 跑步的恐龍在進入結尾村莊前跑完退場，把畫面交給趴著睡覺的恐龍 */
 @keyframes day-dino {
-  from {
+  0% {
     translate: -14vw 0;
+    opacity: 1;
   }
-  to {
-    translate: 96vw 0;
+  80% {
+    translate: 92vw 0;
+    opacity: 1;
+  }
+  88%,
+  100% {
+    translate: 104vw 0;
+    opacity: 0;
   }
 }
 
@@ -1019,16 +1042,12 @@ button.discord-button:active:not([aria-disabled="true"]),
   }
 }
 
-@keyframes night-reveal {
+@keyframes village-light {
   from {
-    opacity: 0.35;
-    transform: translateY(20px) scale(0.96);
-    clip-path: inset(8% 0 0 0 round 12px);
+    opacity: 0;
   }
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
-    clip-path: inset(0 0 0 0 round 12px);
   }
 }
 

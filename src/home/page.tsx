@@ -9,7 +9,6 @@ import {
 } from "~/components/mdx/feature-flows";
 import { FormFlowDemo } from "~/components/mdx/form-flow";
 import { footer } from "~/config";
-import { AdventureDemo } from "~/home/AdventureDemo";
 import { Community } from "~/home/Community";
 import { DayJourney } from "~/home/DayJourney";
 import { Hero } from "~/home/Hero";
@@ -36,19 +35,11 @@ const dayHours: HourSpec[] = [
   { time: "18:00", title: "動態語音頻道", sentence: "有人進語音就開一間專屬房間，人走了自動收。", tone: "dark", Demo: AutoChannelsDemo },
 ];
 
-const nightHour: HourSpec = {
-  time: "21:00",
-  title: "鳶妖冒險",
-  sentence: "大家都上線了，輸入 /冒險 出海。一個人迎擊鳶妖的俯衝，兩個人一起拆牠的羽甲。",
-  tone: "dark",
-  Demo: AdventureDemo,
-};
-
 const NIGHT_CHAPTER_ID = "night-adventure";
+const NIGHT_TIME = "21:00";
 
 export function HomePage({ locale }: { locale: Locale }) {
   const t = translator(locale);
-  const NightDemo = nightHour.Demo;
 
   return (
     <HomeLayout {...baseOptions(locale)}>
@@ -77,15 +68,23 @@ export function HomePage({ locale }: { locale: Locale }) {
               sentence: t(sentence),
               demo: <Demo locale={locale} />,
             }))}
-            nightTime={nightHour.time}
+            nightTime={NIGHT_TIME}
             nightTargetId={NIGHT_CHAPTER_ID}
           />
           <NightChapter
             id={NIGHT_CHAPTER_ID}
-            time={nightHour.time}
-            title={t(nightHour.title)}
-            sentence={t(nightHour.sentence)}
-            demo={<NightDemo locale={locale} />}
+            locale={locale}
+            time={NIGHT_TIME}
+            title={t("鳶妖冒險")}
+            sentence={t(
+              "大家都上線了，輸入 /冒險 出海。一個人迎擊鳶妖的俯衝，兩個人一起拆牠的羽甲。",
+            )}
+            beatLabels={[
+              t("兩人一起破甲"),
+              t("小龍已出招"),
+              t("雙人破甲！"),
+              t("羽甲剩 1 層！"),
+            ]}
           />
           <Community locale={locale} />
         </DayJourney>
