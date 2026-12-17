@@ -148,8 +148,11 @@
 /docs/faq/ /zh-tw/docs/faq 301
 /docs/credit/ /zh-tw/docs 301
 /docs/credit /zh-tw/docs 301
+/zh-tw/docs/credit/ /zh-tw/docs 301
 /zh-tw/docs/credit /zh-tw/docs 301
+/zh-cn/docs/credit/ /zh-cn/docs 301
 /zh-cn/docs/credit /zh-cn/docs 301
+/en/docs/credit/ /en/docs 301
 /en/docs/credit /en/docs 301
 /docs/copyright/ /zh-tw/docs/copyright 301
 /blog/tags/commandHanlder/ /zh-tw/blog/tags/commandhanlder 301
