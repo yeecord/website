@@ -1,6 +1,5 @@
 import { HomeLayout } from "fumadocs-ui/layouts/home";
 import type { ComponentType } from "react";
-import Footer from "~/components/Footer";
 import {
   AutoChannelsDemo,
   GiveawayFlowDemo,
@@ -8,7 +7,6 @@ import {
   RoleMenuDemo,
 } from "~/components/mdx/feature-flows";
 import { FormFlowDemo } from "~/components/mdx/form-flow";
-import { footer } from "~/config";
 import { Community } from "~/home/Community";
 import { DayJourney } from "~/home/DayJourney";
 import { Hero } from "~/home/Hero";
@@ -119,7 +117,6 @@ export function HomePage({ locale }: { locale: Locale }) {
           <Community locale={locale} />
         </DayJourney>
       </main>
-      <Footer categories={footer(locale)} brand={t("YEE 式機器龍")} />
     </HomeLayout>
   );
 }
