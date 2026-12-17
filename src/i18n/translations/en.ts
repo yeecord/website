@@ -307,14 +307,10 @@ export const en = {
     "Turn 1. The Kite still has two layers of plumage and is about to dive at Xiaolong for 55 damage.",
   "小龍還在想 ・ 阿海還在想": "Xiaolong is thinking ・ Ahai is thinking",
   "小龍已出招 ・ 阿海還在想": "Xiaolong is ready ・ Ahai is thinking",
-  "小龍已出招 ・ 阿海已出招": "Xiaolong is ready ・ Ahai is ready",
   擋下俯衝: "Block the Dive",
   "破甲 0/2": "Break 0/2",
-  "破甲 1/2": "Break 1/2",
-  "破甲 2/2": "Break 2/2",
   趁隙攻擊: "Strike the opening",
   趁暈猛攻: "Hit it while stunned",
-  防禦: "Defend",
   "第二回合，雙人破甲中斷了俯衝，鳶妖羽甲剩 1 層並陷入暈眩。":
     "Turn 2. Breaking together interrupted the dive. The Kite has 1 plumage left and is stunned.",
   兩人一起破甲: "Break together",
@@ -328,4 +324,5 @@ export const en = {
   鳶妖冒險: "The Kite adventure",
   "大家都上線了，輸入 /冒險 出海。一個人迎擊鳶妖的俯衝，兩個人一起拆牠的羽甲。":
     "Everyone is online. Type /adventure to set sail. Alone, you meet the Kite's dive head-on. With a friend, you tear off its plumage together.",
+  再一下就中斷: "One more break interrupts",
 } satisfies Record<keyof typeof zhCn, string>;
