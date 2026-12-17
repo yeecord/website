@@ -11,8 +11,9 @@ import { FormFlowDemo } from "~/components/mdx/form-flow";
 import { footer } from "~/config";
 import { AdventureDemo } from "~/home/AdventureDemo";
 import { Community } from "~/home/Community";
-import { DayJourney, Station } from "~/home/DayJourney";
+import { DayJourney } from "~/home/DayJourney";
 import { Hero } from "~/home/Hero";
+import { HourTrack } from "~/home/HourTrack";
 import type { Locale } from "~/i18n";
 import { type Phrase, translator } from "~/i18n/translate";
 import { baseOptions } from "~/layout-config";
@@ -51,18 +52,15 @@ export function HomePage({ locale }: { locale: Locale }) {
               )}
             </p>
           </div>
-          {hours.map(({ time, title, sentence, tone, Demo }, i) => (
-            <Station
-              key={time}
-              time={time}
-              tone={tone}
-              side={i % 2 ? "left" : "right"}
-              title={t(title)}
-              sentence={t(sentence)}
-            >
-              <Demo locale={locale} />
-            </Station>
-          ))}
+          <HourTrack
+            hours={hours.map(({ time, title, sentence, tone, Demo }) => ({
+              time,
+              tone,
+              title: t(title),
+              sentence: t(sentence),
+              demo: <Demo locale={locale} />,
+            }))}
+          />
           <Community locale={locale} />
         </DayJourney>
       </main>

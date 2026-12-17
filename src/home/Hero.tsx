@@ -1,6 +1,7 @@
 import Link from "fumadocs-core/link";
 import { contentPath, type Locale, staticPath } from "~/i18n";
 import { type Translate, translator } from "~/i18n/translate";
+import { CountUp } from "./CountUp";
 import { LazyDinoGame } from "./LazyDinoGame";
 import { Cloud, GroundBand, Plant, Rabbit, Scroller, Sky, Village } from "./scene";
 
@@ -49,15 +50,17 @@ export function Hero({ locale }: { locale: Locale }) {
             className="relative flex flex-col items-center gap-6 transition-[opacity,transform] duration-320 ease-[cubic-bezier(0.23,1,0.32,1)] group-data-game/hero:pointer-events-none group-data-game/hero:-translate-y-4 group-data-game/hero:opacity-0 group-data-game/hero:duration-180 motion-reduce:transition-none sm:gap-7"
           >
             <h1 className="text-balance font-bold text-[2.6rem] leading-[1.15] tracking-tight sm:text-6xl xl:text-7xl">
-              {t("一隻恐龍")}
+              <Rise text={t("一隻恐龍")} from={0} />
               <br />
-              {t("搞定整個")}
-              <span className="text-primary">{t("伺服器")}</span>
+              <Rise text={t("搞定整個")} from={4} />
+              <span className="text-primary">
+                <Rise text={t("伺服器")} from={8} />
+              </span>
             </h1>
-            <p className="max-w-136 text-base text-muted-foreground text-pretty sm:text-lg md:text-xl">
+            <p className="hero-follow max-w-136 text-base text-muted-foreground text-pretty sm:text-lg md:text-xl">
               {t("身分組、動態語音、抽獎幫你管好伺服器，晚上再找群友一起出海打鳶妖")}
             </p>
-            <div className="flex flex-wrap justify-center gap-3">
+            <div className="hero-follow flex flex-wrap justify-center gap-3">
               <Link href={`${staticPath(locale, "/install")}/`} className="btn-chunky">
                 {t("安裝機器人")}
               </Link>
@@ -140,9 +143,28 @@ function ServerProof({ t }: { t: Translate }) {
       </div>
       <p className="text-balance text-center font-medium leading-snug max-sm:text-sm">
         {t("APEX Taiwan、VALORANT Taiwan 等")}
-        <strong className="mx-1 text-scene-forest tabular-nums dark:text-primary">350,000+</strong>
+        <CountUp value={350000} suffix="+" className="mx-1 text-scene-forest tabular-nums dark:text-primary" />
         {t("個伺服器都在用")}
       </p>
     </div>
+  );
+}
+
+/** Each character slides up out of a clip, `from` offsetting its stagger after the phrases before it. */
+function Rise({ text, from }: { text: string; from: number }) {
+  let index = from;
+
+  return text.split(/(\s+)/).map((word, w) =>
+    /^\s+$/.test(word) ? (
+      word
+    ) : (
+      <span key={w} className="-mb-[0.12em] inline-block overflow-clip whitespace-nowrap pb-[0.12em] align-bottom">
+        {Array.from(word).map((char, c) => (
+          <span key={c} className="hero-rise inline-block" style={{ "--i": index++ }}>
+            {char}
+          </span>
+        ))}
+      </span>
+    ),
   );
 }

@@ -1,4 +1,3 @@
-import clsx from "clsx";
 import type { ReactNode } from "react";
 import { STARS } from "./scene";
 
@@ -61,50 +60,5 @@ export function DayJourney({ label, children }: { label: string; children: React
       </div>
       <div className="relative z-10">{children}</div>
     </section>
-  );
-}
-
-type Tone = "light" | "dark";
-
-const tones: Record<Tone, { heading: string; body: string; time: string }> = {
-  light: {
-    heading: "text-day-ink dark:text-white",
-    body: "text-day-ink/75 dark:text-white/75",
-    time: "text-day-time-light dark:text-day-time-dark",
-  },
-  dark: { heading: "text-white", body: "text-white/75", time: "text-day-time-dark" },
-};
-
-/** One hour of the day: its time, what the dinosaur does then, and the channel where it happens. */
-export function Station({
-  time,
-  title,
-  sentence,
-  tone,
-  side,
-  children,
-}: {
-  time: string;
-  title: ReactNode;
-  sentence: ReactNode;
-  tone: Tone;
-  side: "left" | "right";
-  children: ReactNode;
-}) {
-  const look = tones[tone];
-
-  return (
-    <div className="mx-auto grid min-h-[90svh] w-full max-w-[1100px] items-center gap-10 px-4 pt-24 pb-48 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-14 md:px-6">
-      <div className={clsx("flex min-w-0 flex-col gap-4", side === "left" && "md:order-2")}>
-        <p className={clsx("font-bold text-6xl tabular-nums tracking-tight sm:text-8xl", look.time)}>{time}</p>
-        <h2 className={clsx("text-balance font-bold text-3xl tracking-tight [overflow-wrap:break-word] sm:text-5xl", look.heading)}>
-          {title}
-        </h2>
-        <p className={clsx("max-w-md text-pretty text-lg sm:text-xl", look.body)}>{sentence}</p>
-      </div>
-      <div data-station={side} className="min-w-0 rounded-xl shadow-2xl shadow-black/30 [&>*]:my-0">
-        {children}
-      </div>
-    </div>
   );
 }

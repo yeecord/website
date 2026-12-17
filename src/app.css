@@ -940,3 +940,33 @@ button.discord-button:active:not([aria-disabled="true"]),
 .day-journey [data-station="left"] {
   --tilt: -5deg;
 }
+
+/* 首頁標題逐字從下方切入，副標和按鈕接在後面出現 */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-rise {
+    animation: hero-rise 720ms cubic-bezier(0.23, 1, 0.32, 1) both;
+    animation-delay: calc(var(--i) * 45ms + 80ms);
+  }
+
+  .hero-follow {
+    animation: hero-follow 560ms cubic-bezier(0.23, 1, 0.32, 1) both;
+    animation-delay: 620ms;
+  }
+
+  .hero-follow + .hero-follow {
+    animation-delay: 720ms;
+  }
+}
+
+@keyframes hero-rise {
+  from {
+    transform: translateY(110%);
+  }
+}
+
+@keyframes hero-follow {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
