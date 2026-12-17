@@ -831,7 +831,8 @@ button.discord-button:active:not([aria-disabled="true"]),
     }
   }
 
-  @media (prefers-reduced-motion: no-preference) {
+  /* 寬螢幕的卡片改成疊牌，由 HourTrack 跟著捲動縮放 */
+  @media (prefers-reduced-motion: no-preference) and (width < 48rem) {
     .day-journey [data-station] {
       animation: station-rise auto linear both;
       animation-timeline: view();

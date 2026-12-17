@@ -53,6 +53,7 @@ export function HomePage({ locale }: { locale: Locale }) {
             </p>
           </div>
           <HourTrack
+            label={t("機器龍的一天")}
             hours={hours.map(({ time, title, sentence, tone, Demo }) => ({
               time,
               tone,
