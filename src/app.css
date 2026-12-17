@@ -748,28 +748,84 @@ button.discord-button:active:not([aria-disabled="true"]),
   }
 }
 
-/* 首頁「機器龍的一天」：天色、太陽、山丘和跑步的恐龍都跟著整段的捲動走，不用 JS。
+/* 首頁「機器龍的一天」：天色、太陽、月亮、山丘和跑步的恐龍都跟著整段的捲動走，不用 JS。
+   各天色斷點對齊固定舞台與夜晚章節的比例，讓每個時段永遠落在正確的天色上；
    不支援捲動動畫的瀏覽器隱藏固定的天空，改由整段背景從早上漸層到晚上 */
 .day-journey {
   background: linear-gradient(
     var(--color-day-morning-bottom),
-    var(--color-day-noon-bottom) 30%,
-    var(--color-day-dusk-bottom) 66%,
-    var(--color-day-night-top) 80%
+    var(--color-day-noon-bottom) 28%,
+    var(--color-day-dusk-bottom) 58%,
+    var(--color-day-night-top) 74%
   );
 }
 
 .dark .day-journey {
   background: linear-gradient(
     var(--color-day-dim-morning-bottom),
-    var(--color-day-dim-noon-bottom) 30%,
-    var(--color-day-dim-dusk-bottom) 66%,
-    var(--color-day-night-top) 80%
+    var(--color-day-dim-noon-bottom) 28%,
+    var(--color-day-dim-dusk-bottom) 58%,
+    var(--color-day-night-top) 74%
   );
 }
 
 .day-sky {
   display: none;
+}
+
+/* 寬螢幕固定舞台內的文案與示範卡片切換：只動 transform、opacity、filter，
+   並用 2px blur 銜接狀態轉換。標題區保留在輔助樹裡讓螢幕閱讀器與 SEO 讀得到，
+   互動示範卡片則在非作用中時加上 visibility: hidden，避免鍵盤焦點落到隱藏按鈕或卡片互疊露底 */
+@media (min-width: 48rem) and (prefers-reduced-motion: no-preference) {
+  .hour-panel-copy {
+    transition:
+      opacity 240ms var(--ease-out),
+      transform 280ms var(--ease-out),
+      filter 240ms var(--ease-out);
+  }
+
+  .hour-panel-demo {
+    transition:
+      opacity 240ms var(--ease-out),
+      transform 280ms var(--ease-out),
+      filter 240ms var(--ease-out),
+      visibility 0s linear 240ms;
+  }
+
+  .hour-panel[data-state="active"] {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0px);
+    pointer-events: auto;
+  }
+
+  .hour-panel-demo[data-state="active"] {
+    visibility: visible;
+    transition:
+      opacity 240ms var(--ease-out),
+      transform 280ms var(--ease-out),
+      filter 240ms var(--ease-out),
+      visibility 0s linear 0s;
+  }
+
+  .hour-panel[data-state="past"] {
+    opacity: 0;
+    transform: translateY(-14px) scale(0.975);
+    filter: blur(2px);
+    pointer-events: none;
+  }
+
+  .hour-panel[data-state="future"] {
+    opacity: 0;
+    transform: translateY(14px) scale(0.975);
+    filter: blur(2px);
+    pointer-events: none;
+  }
+
+  .hour-panel-demo[data-state="past"],
+  .hour-panel-demo[data-state="future"] {
+    visibility: hidden;
+  }
 }
 
 @supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
@@ -809,6 +865,10 @@ button.discord-button:active:not([aria-disabled="true"]),
     animation-name: day-sun;
   }
 
+  .day-sky [data-sky="moon"] {
+    animation-name: day-moon;
+  }
+
   .day-sky [data-sky="hills"] {
     animation-name: day-hills;
   }
@@ -818,7 +878,7 @@ button.discord-button:active:not([aria-disabled="true"]),
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .day-sky :is([data-sky="sun"], [data-sky="hills"], [data-sky="dino"]) {
+    .day-sky :is([data-sky="sun"], [data-sky="moon"], [data-sky="hills"], [data-sky="dino"]) {
       animation: none;
     }
 
@@ -831,22 +891,37 @@ button.discord-button:active:not([aria-disabled="true"]),
     }
   }
 
-  /* 寬螢幕的卡片改成疊牌，由 HourTrack 跟著捲動縮放 */
-  @media (prefers-reduced-motion: no-preference) and (width < 48rem) {
-    .day-journey [data-station] {
-      animation: station-rise auto linear both;
+  @media (prefers-reduced-motion: no-preference) {
+    .day-journey [data-dawn-opener] {
+      animation: dawn-enter auto linear both;
       animation-timeline: view();
-      animation-range: entry 0% cover 50%;
+      animation-range: entry 10% cover 40%;
+    }
+
+    .day-journey [data-night-stage] {
+      animation: night-reveal auto linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 42%;
+    }
+  }
+
+  /* 窄螢幕不使用固定舞台，改以細緻的捲動位移與縮放帶出各時段示範 */
+  @media (prefers-reduced-motion: no-preference) and (width < 48rem) {
+    .day-journey [data-mobile-card] {
+      animation: mobile-card-enter auto linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 36%;
     }
   }
 }
 
+/* 天色斷點：07–10 早晨、12–15 正午、18 黃昏、21 與結尾夜晚 */
 @keyframes day-noon {
   0%,
-  18% {
+  20% {
     opacity: 0;
   }
-  34%,
+  32%,
   100% {
     opacity: 1;
   }
@@ -854,10 +929,10 @@ button.discord-button:active:not([aria-disabled="true"]),
 
 @keyframes day-dusk {
   0%,
-  58% {
+  50% {
     opacity: 0;
   }
-  68%,
+  56%,
   100% {
     opacity: 1;
   }
@@ -865,10 +940,10 @@ button.discord-button:active:not([aria-disabled="true"]),
 
 @keyframes day-night {
   0%,
-  72% {
+  64% {
     opacity: 0;
   }
-  80%,
+  73%,
   100% {
     opacity: 1;
   }
@@ -876,37 +951,49 @@ button.discord-button:active:not([aria-disabled="true"]),
 
 @keyframes day-shade {
   0%,
-  58% {
+  50% {
     opacity: 0;
   }
-  80%,
+  73%,
   100% {
-    opacity: 0.6;
+    opacity: 0.62;
   }
 }
 
-/* 太陽沿著拋物線從左邊升起，傍晚從右邊落下 */
+/* 太陽沿著拋物線從左邊升起，正午在頂點，傍晚在 18:00 末段落下 */
 @keyframes day-sun {
   0% {
-    translate: -6vw 0;
+    translate: -6vw 4vh;
     opacity: 1;
   }
-  17% {
-    translate: 18vw -3.75vh;
+  18% {
+    translate: 18vw -2vh;
   }
-  34% {
-    translate: 43vw -5vh;
+  38% {
+    translate: 44vw -5vh;
   }
-  51% {
-    translate: 67vw -3.75vh;
-  }
-  60% {
+  55% {
+    translate: 74vw 1vh;
     opacity: 1;
   }
-  68%,
+  66%,
   100% {
-    translate: 92vw 0;
+    translate: 94vw 10vh;
     opacity: 0;
+  }
+}
+
+/* 入夜時月亮隨捲動緩緩升起就位 */
+@keyframes day-moon {
+  0%,
+  64% {
+    translate: 0 28px;
+    opacity: 0;
+  }
+  76%,
+  100% {
+    translate: 0 0;
+    opacity: 1;
   }
 }
 
@@ -925,21 +1012,31 @@ button.discord-button:active:not([aria-disabled="true"]),
   }
 }
 
-/* 每個時段的示範捲進畫面時，從下方斜斜地浮上來 */
-@keyframes station-rise {
+@keyframes dawn-enter {
   from {
-    translate: 0 140px;
-    rotate: var(--tilt);
-    scale: 0.9;
+    opacity: 0.25;
+    transform: translateY(18px);
   }
 }
 
-.day-journey [data-station="right"] {
-  --tilt: 5deg;
+@keyframes night-reveal {
+  from {
+    opacity: 0.35;
+    transform: translateY(20px) scale(0.96);
+    clip-path: inset(8% 0 0 0 round 12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    clip-path: inset(0 0 0 0 round 12px);
+  }
 }
 
-.day-journey [data-station="left"] {
-  --tilt: -5deg;
+@keyframes mobile-card-enter {
+  from {
+    opacity: 0.35;
+    transform: translateY(22px) scale(0.98);
+  }
 }
 
 /* 首頁標題逐字從下方切入，副標和按鈕接在後面出現 */

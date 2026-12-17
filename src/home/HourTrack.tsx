@@ -7,34 +7,77 @@ import { EASE_OUT } from "~/components/mdx/flow";
 
 type Tone = "light" | "dark";
 
-type Hour = { time: string; title: string; sentence: string; tone: Tone; demo: ReactNode };
+type Hour = {
+  time: string;
+  title: string;
+  sentence: string;
+  tone: Tone;
+  demo: ReactNode;
+};
 
-const tones: Record<Tone, { heading: string; body: string; time: string }> = {
+type HourTrackProps = {
+  label: string;
+  hours: Hour[];
+  nightTime?: string;
+  nightTargetId?: string;
+};
+
+const tones: Record<
+  Tone,
+  {
+    heading: string;
+    body: string;
+    time: string;
+    railTrack: string;
+    railFill: string;
+    pillActive: string;
+    pillIdle: string;
+    divider: string;
+  }
+> = {
   light: {
     heading: "text-day-ink dark:text-white",
     body: "text-day-ink/75 dark:text-white/75",
     time: "text-day-time-light dark:text-day-time-dark",
+    railTrack: "bg-day-ink/15 dark:bg-white/15",
+    railFill: "bg-day-ink dark:bg-white",
+    pillActive: "bg-day-ink/12 text-day-ink dark:bg-white/15 dark:text-white",
+    pillIdle: "text-day-ink/55 hover:text-day-ink dark:text-white/55 dark:hover:text-white",
+    divider: "bg-day-ink/20 dark:bg-white/20",
   },
-  dark: { heading: "text-white", body: "text-white/75", time: "text-day-time-dark" },
+  dark: {
+    heading: "text-white",
+    body: "text-white/75",
+    time: "text-day-time-dark",
+    railTrack: "bg-white/20",
+    railFill: "bg-white",
+    pillActive: "bg-white/18 text-white",
+    pillIdle: "text-white/55 hover:text-white",
+    divider: "bg-white/25",
+  },
 };
 
-const roll = {
-  enter: (direction: number) => ({ y: direction > 0 ? "100%" : "-100%", filter: "blur(6px)" }),
-  center: { y: "0%", filter: "blur(0px)" },
-  exit: (direction: number) => ({ y: direction > 0 ? "-100%" : "100%", filter: "blur(6px)" }),
+const digitRoll = {
+  enter: (direction: number) => ({
+    y: direction > 0 ? "100%" : "-100%",
+    filter: "blur(4px)",
+  }),
+  center: {
+    y: "0%",
+    filter: "blur(0px)",
+  },
+  exit: (direction: number) => ({
+    y: direction > 0 ? "-100%" : "100%",
+    filter: "blur(4px)",
+  }),
 };
 
-/** How far each pinned card sits below the one before it, so the covered cards' top edges stay in sight. */
-const STACK_STEP = 14;
-
-/**
- * The dinosaur's day. On wide screens the demos pin and stack like a deck, each covered card shrinking
- * as the next slides over it, while a clock beside them rolls to the hour on top.
- */
-export function HourTrack({ label, hours }: { label: string; hours: Hour[] }) {
+/* 寬螢幕把白天的五個管理時段鎖在同一個固定舞台內，捲動進度連續推進時間條與目前顯示的示範，
+   避免高矮不一的卡片互疊露底；窄螢幕與減少動態模式則退回垂直章節，確保每個 h2 與示範都可直接閱讀 */
+export function HourTrack({ label, hours, nightTime, nightTargetId }: HourTrackProps) {
   const [active, setActive] = useState({ index: 0, direction: 1 });
-  const sections = useRef<(HTMLElement | null)[]>([]);
-  const cards = useRef<(HTMLDivElement | null)[]>([]);
+  const trackRef = useRef<HTMLDivElement | null>(null);
+  const progressRef = useRef<HTMLSpanElement | null>(null);
   const reduce = useReducedMotion();
 
   useEffect(() => {
@@ -44,27 +87,29 @@ export function HourTrack({ label, hours }: { label: string; hours: Hour[] }) {
     const update = () => {
       frame = 0;
 
-      const tops = sections.current.map((section) => section?.getBoundingClientRect().top ?? Infinity);
-      const index = Math.max(0, tops.findLastIndex((top) => top < innerHeight / 2));
+      const track = trackRef.current;
 
-      setActive((now) => (now.index === index ? now : { index, direction: Math.sign(index - now.index) }));
+      if (!track || !wide.matches || reduce) {
+        return;
+      }
 
-      /* 每張卡被後面幾張蓋過多少，加總起來決定它縮多小、暗多少 */
-      const covered = tops.map((top) => Math.min(Math.max((innerHeight - top) / (innerHeight * 0.7), 0), 1));
-      let depth = 0;
+      const rect = track.getBoundingClientRect();
+      const scrollable = Math.max(1, rect.height - innerHeight);
+      const progress = Math.min(Math.max(-rect.top / scrollable, 0), 1);
 
-      for (let i = cards.current.length - 1; i >= 0; i--) {
-        const card = cards.current[i];
+      if (progressRef.current) {
+        progressRef.current.style.transform = `scaleX(${progress})`;
+      }
 
-        if (card) {
-          const stacked = wide.matches && !reduce;
+      const index = Math.min(hours.length - 1, Math.floor(progress * hours.length));
 
-          card.style.transform = stacked ? `scale(${1 - 0.05 * Math.min(depth, 3)})` : "";
-          card.style.filter = stacked && depth > 0 ? `brightness(${1 - 0.35 * Math.min(depth, 1)})` : "";
+      setActive((now) => {
+        if (now.index === index) {
+          return now;
         }
 
-        depth += covered[i] ?? 0;
-      }
+        return { index, direction: Math.sign(index - now.index) };
+      });
     };
 
     const schedule = () => {
@@ -80,128 +125,182 @@ export function HourTrack({ label, hours }: { label: string; hours: Hour[] }) {
       removeEventListener("scroll", schedule);
       removeEventListener("resize", schedule);
     };
-  }, [reduce]);
+  }, [hours.length, reduce]);
 
-  const hour = hours[active.index];
+  const current = hours[active.index] ?? hours[0];
+  const palette = tones[current.tone];
 
-  const jump = (i: number) => {
-    const section = sections.current[i];
+  const jumpToHour = (index: number) => {
+    const track = trackRef.current;
 
-    if (!section) {
+    if (!track) {
       return;
     }
 
-    /* 固定住的卡片量不到原本的位置，改用它前面的錨點 */
-    const anchor = section.previousElementSibling;
-
-    if (!anchor) {
-      return;
-    }
+    const scrollable = Math.max(0, track.offsetHeight - innerHeight);
+    const trackTop = track.getBoundingClientRect().top + scrollY;
+    const targetProgress = (index + 0.15) / hours.length;
 
     scrollTo({
-      top: anchor.getBoundingClientRect().bottom + scrollY - Number.parseFloat(getComputedStyle(section).top),
+      top: trackTop + scrollable * targetProgress,
       behavior: reduce ? "auto" : "smooth",
     });
   };
 
-  return (
-    <div className="mx-auto w-full max-w-[1100px] px-4 md:grid md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-14 md:px-6">
-      <div className="max-md:hidden">
-        <div className="sticky top-0 flex h-svh flex-col justify-center gap-4">
-          <p aria-hidden className="flex font-bold text-8xl tabular-nums tracking-tight lg:text-9xl">
-            {Array.from(hour.time).map((char, i) => (
-              <span key={i} className="relative inline-flex overflow-clip">
-                <AnimatePresence initial={false} mode="popLayout" custom={active.direction}>
-                  <motion.span
-                    key={char}
-                    custom={active.direction}
-                    variants={roll}
-                    initial="enter"
-                    animate="center"
-                    exit="exit"
-                    transition={reduce ? { duration: 0 } : { duration: 0.55, ease: EASE_OUT, delay: i * 0.04 }}
-                    className={tones[hour.tone].heading}
-                  >
-                    {char}
-                  </motion.span>
-                </AnimatePresence>
-              </span>
-            ))}
-          </p>
-          <div aria-hidden className="grid">
-            {hours.map(({ time, title, sentence, tone }, i) => {
-              const offset = Math.sign(i - active.index) * 12;
+  const jumpToNight = () => {
+    if (!nightTargetId) {
+      return;
+    }
 
-              return (
-                <motion.div
-                  key={time}
-                  initial={false}
-                  animate={
-                    i === active.index
-                      ? { opacity: 1, y: 0, filter: "blur(0px)" }
-                      : { opacity: 0, y: offset, filter: "blur(4px)" }
-                  }
-                  transition={reduce ? { duration: 0 } : { duration: 0.3, ease: EASE_OUT }}
-                  className="col-start-1 row-start-1 flex flex-col gap-4"
-                >
-                  <p className={clsx("text-balance font-bold text-5xl tracking-tight [overflow-wrap:break-word]", tones[tone].heading)}>{title}</p>
-                  <p className={clsx("max-w-md text-pretty text-xl", tones[tone].body)}>{sentence}</p>
-                </motion.div>
-              );
-            })}
+    const target = document.getElementById(nightTargetId);
+
+    if (!target) {
+      return;
+    }
+
+    target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  };
+
+  return (
+    <div ref={trackRef} className="relative motion-safe:md:h-[400svh]">
+      <div className="mx-auto w-full max-w-[1120px] px-4 md:px-6 motion-safe:md:sticky motion-safe:md:top-0 motion-safe:md:flex motion-safe:md:h-svh motion-safe:md:items-center motion-safe:md:py-16">
+        <div className="flex w-full flex-col motion-safe:md:grid motion-safe:md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] motion-safe:md:grid-rows-[1fr_auto_auto_auto_1fr] motion-safe:md:items-center motion-safe:md:gap-x-12 lg:motion-safe:md:gap-x-16">
+          <div
+            aria-hidden
+            className="hidden motion-safe:md:col-start-1 motion-safe:md:row-start-2 motion-safe:md:mb-3 motion-safe:md:block"
+          >
+            <p className="flex font-bold text-6xl tabular-nums tracking-tight md:text-7xl lg:text-8xl xl:text-[6.5rem]">
+              {Array.from(current.time).map((char, i) => (
+                <span key={i} className="relative inline-flex overflow-clip">
+                  <AnimatePresence initial={false} mode="popLayout" custom={active.direction}>
+                    <motion.span
+                      key={char}
+                      custom={active.direction}
+                      variants={digitRoll}
+                      initial="enter"
+                      animate="center"
+                      exit="exit"
+                      transition={
+                        reduce
+                          ? { duration: 0 }
+                          : { duration: 0.42, ease: EASE_OUT, delay: i * 0.03 }
+                      }
+                      className={clsx("transition-colors duration-250", palette.heading)}
+                    >
+                      {char}
+                    </motion.span>
+                  </AnimatePresence>
+                </span>
+              ))}
+            </p>
           </div>
-          <nav aria-label={label} className="mt-6 flex gap-1.5">
-            {hours.map(({ time }, i) => (
-              <button
+
+          {hours.map(({ time, title, sentence, tone, demo }, i) => {
+            const state =
+              i === active.index ? "active" : i < active.index ? "past" : "future";
+
+            return (
+              <section
                 key={time}
-                type="button"
-                aria-current={i === active.index ? "step" : undefined}
-                onClick={() => jump(i)}
-                className={clsx(
-                  "rounded-full px-3 py-1.5 font-semibold text-sm tabular-nums transition-[background-color,color,scale] duration-200 ease-out active:scale-[0.96]",
-                  i === active.index
-                    ? clsx("bg-current/15", tones[hour.tone].heading)
-                    : clsx("opacity-55 hover:opacity-90", tones[hour.tone].body),
-                )}
+                className="grid grid-cols-1 gap-6 py-12 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:items-center md:gap-12 md:py-16 motion-safe:md:contents"
               >
-                {time.slice(0, 2)}
-              </button>
-            ))}
+                <header
+                  data-state={state}
+                  className="hour-panel hour-panel-copy flex flex-col gap-3 motion-safe:md:col-start-1 motion-safe:md:row-start-3 motion-safe:md:gap-4"
+                >
+                  <p
+                    className={clsx(
+                      "font-bold text-5xl tabular-nums tracking-tight sm:text-6xl motion-safe:md:hidden",
+                      tones[tone].time,
+                    )}
+                  >
+                    {time}
+                  </p>
+                  <h2
+                    className={clsx(
+                      "text-balance font-bold text-3xl leading-[1.12] tracking-tight [overflow-wrap:break-word] sm:text-4xl lg:text-5xl",
+                      tones[tone].heading,
+                    )}
+                  >
+                    {title}
+                  </h2>
+                  <p
+                    className={clsx(
+                      "max-w-md text-pretty text-base sm:text-lg lg:text-xl",
+                      tones[tone].body,
+                    )}
+                  >
+                    {sentence}
+                  </p>
+                </header>
+
+                <div
+                  data-state={state}
+                  data-mobile-card
+                  className="hour-panel hour-panel-demo min-w-0 rounded-xl shadow-2xl shadow-black/30 motion-safe:md:col-start-2 motion-safe:md:row-start-1 motion-safe:md:row-span-5 [&>*]:my-0"
+                >
+                  {demo}
+                </div>
+              </section>
+            );
+          })}
+
+          <nav
+            aria-label={label}
+            className="hidden motion-safe:md:col-start-1 motion-safe:md:row-start-4 motion-safe:md:mt-7 motion-safe:md:flex motion-safe:md:flex-col motion-safe:md:gap-2.5"
+          >
+            <div className="flex items-center gap-1">
+              {hours.map(({ time }, i) => (
+                <button
+                  key={time}
+                  type="button"
+                  aria-current={i === active.index ? "step" : undefined}
+                  onClick={() => jumpToHour(i)}
+                  className={clsx(
+                    "cursor-pointer rounded-full px-3 py-1.5 font-semibold text-sm tabular-nums transition-[background-color,color,transform] duration-180 ease-out active:scale-[0.97]",
+                    i === active.index ? palette.pillActive : palette.pillIdle,
+                  )}
+                >
+                  {time.slice(0, 2)}
+                </button>
+              ))}
+              {nightTime && nightTargetId ? (
+                <>
+                  <span
+                    aria-hidden
+                    className={clsx("mx-1 h-3.5 w-px transition-colors duration-250", palette.divider)}
+                  />
+                  <button
+                    type="button"
+                    onClick={jumpToNight}
+                    className={clsx(
+                      "cursor-pointer rounded-full px-3 py-1.5 font-semibold text-sm tabular-nums transition-[background-color,color,transform] duration-180 ease-out active:scale-[0.97]",
+                      palette.pillIdle,
+                    )}
+                  >
+                    {nightTime.slice(0, 2)}
+                  </button>
+                </>
+              ) : null}
+            </div>
+            <div
+              aria-hidden
+              className={clsx(
+                "h-0.5 w-full max-w-[240px] overflow-hidden rounded-full transition-colors duration-250",
+                palette.railTrack,
+              )}
+            >
+              <span
+                ref={progressRef}
+                style={{ transform: "scaleX(0)" }}
+                className={clsx(
+                  "block h-full w-full origin-left rounded-full transition-colors duration-250",
+                  palette.railFill,
+                )}
+              />
+            </div>
           </nav>
         </div>
-      </div>
-      <div className="md:pt-[30svh]">
-        {hours.map(({ time, title, sentence, tone, demo }, i) => (
-          <div key={time} className="contents">
-            <div aria-hidden className="max-md:hidden" />
-            <section
-              ref={(el) => {
-                sections.current[i] = el;
-              }}
-              style={{ "--pinned": `calc(max(5rem, 14svh) + ${i * STACK_STEP}px)` }}
-              className="flex flex-col gap-10 pt-24 pb-48 max-md:min-h-[90svh] max-md:justify-center md:sticky md:top-(--pinned) md:mb-[55svh] md:py-0"
-            >
-              <header className="flex flex-col gap-4 md:sr-only">
-                <p className={clsx("font-bold text-6xl tabular-nums tracking-tight sm:text-8xl", tones[tone].time)}>
-                  {time}
-                </p>
-                <h2 className={clsx("text-balance font-bold text-3xl tracking-tight [overflow-wrap:break-word] sm:text-5xl", tones[tone].heading)}>
-                  {title}
-                </h2>
-                <p className={clsx("max-w-md text-pretty text-lg sm:text-xl", tones[tone].body)}>{sentence}</p>
-              </header>
-              <div
-                ref={(el) => {
-                  cards.current[i] = el;
-                }}
-                data-station={i % 2 ? "left" : "right"}
-                className="min-w-0 origin-top rounded-xl shadow-2xl shadow-black/30 [&>*]:my-0"
-              >
-                {demo}
-              </div>
-            </section>
-          </div>
-        ))}
       </div>
     </div>
   );

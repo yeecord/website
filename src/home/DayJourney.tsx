@@ -21,7 +21,15 @@ export function DayJourney({ label, children }: { label: string; children: React
               className="absolute size-1 animate-[twinkle_4s_ease-in-out_infinite] rounded-full bg-white/80 motion-reduce:animate-none"
             />
           ))}
-          <img src="/home/scene/moon.svg" alt="" width={84} height={88} loading="lazy" className="absolute top-[9%] right-[12%] max-sm:w-14" />
+          <img
+            data-sky="moon"
+            src="/home/scene/moon.svg"
+            alt=""
+            width={84}
+            height={88}
+            loading="lazy"
+            className="absolute top-[9%] right-[12%] max-sm:w-14"
+          />
         </div>
         <img
           data-sky="sun"
