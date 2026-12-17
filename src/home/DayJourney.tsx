@@ -1,95 +1,159 @@
-"use client";
-
-import clsx from "clsx";
-import {
-  type MotionValue,
-  motion,
-  useReducedMotion,
-  useScroll,
-  useTransform,
-} from "motion/react";
-import { type ReactNode, useRef } from "react";
+import type { ReactNode } from "react";
+import { cn } from "~/utils/cn";
 import { STARS } from "./scene";
 
-/** One stretch of sky, top to bottom, faded in over the one below it. */
-function SkyLayer({ className, opacity }: { className: string; opacity?: MotionValue<number> }) {
-  return <motion.div style={{ opacity }} className={clsx("absolute inset-0 bg-linear-to-b", className)} />;
-}
+/* 接近午夜結尾時補滿天空的第二層星群 */
+const LATE_STARS = [
+  [5, 22, -0.8],
+  [19, 16, -2.1],
+  [29, 34, -1.5],
+  [38, 14, -3.2],
+  [47, 24, -0.4],
+  [54, 18, -2.6],
+  [62, 36, -1.1],
+  [71, 18, -2.9],
+  [79, 28, -0.7],
+  [88, 19, -1.9],
+  [94, 34, -3.0],
+  [11, 38, -2.3],
+  [44, 36, -1.4],
+  [83, 42, -0.5],
+];
 
 /**
  * The homepage below the hero: one sky pinned behind the page turns from morning to night as it
- * scrolls, the sun crossing it and the dinosaur trotting along the hills, while the hours scroll over it.
+ * scrolls, the sun crossing it and the dinosaur trotting along the hills until it reaches home at night.
+ * The scroll-driven animations live in app.css under `.day-journey`.
  */
-export function DayJourney({ label, children }: { label: string; children: ReactNode }) {
-  const ref = useRef<HTMLElement>(null);
-  const reduce = useReducedMotion();
-  const { scrollYProgress: day } = useScroll({ target: ref, offset: ["start start", "end end"] });
-  const noon = useTransform(day, [0.2, 0.38], [0, 1]);
-  const dusk = useTransform(day, [0.62, 0.74], [0, 1]);
-  const night = useTransform(day, [0.8, 0.9], [0, 1]);
-  const shade = useTransform(day, [0.62, 0.9], [0, 0.6]);
-  const sunX = useTransform(day, [0, 0.76], reduce ? ["70vw", "70vw"] : ["-6vw", "92vw"]);
-  const sunY = useTransform(day, (v) => {
-    const t = Math.min(v / 0.76, 1) * 2 - 1;
-
-    return reduce ? "0vh" : `${(t * t - 1) * 5}vh`;
-  });
-  const sunOpacity = useTransform(day, [0.64, 0.76], [1, 0]);
-  const hillsX = useTransform(day, [0, 1], reduce ? ["0%", "0%"] : ["0%", "-33%"]);
-  const dinoX = useTransform(day, [0, 1], reduce ? ["12vw", "12vw"] : ["-14vw", "96vw"]);
-
+export function DayJourney({
+  label,
+  children,
+}: {
+  label: string;
+  children: ReactNode;
+}) {
   return (
-    <section ref={ref} aria-label={label} className="relative isolate">
-      <div aria-hidden className="-mb-[100svh] pointer-events-none sticky top-0 z-0 h-svh overflow-hidden">
-        <SkyLayer className="from-day-morning-top to-day-morning-bottom dark:from-day-dim-morning-top dark:to-day-dim-morning-bottom" />
-        <SkyLayer opacity={noon} className="from-day-noon-top to-day-noon-bottom dark:from-day-dim-noon-top dark:to-day-dim-noon-bottom" />
-        <SkyLayer opacity={dusk} className="from-day-dusk-top to-day-dusk-bottom dark:from-day-dim-dusk-top dark:to-day-dim-dusk-bottom" />
-        <SkyLayer opacity={night} className="from-day-night-top to-day-night-bottom" />
-
-        <motion.div style={{ opacity: night }} className="absolute inset-0">
+    <section aria-label={label} className="day-journey relative isolate">
+      <div
+        aria-hidden
+        className="day-sky pointer-events-none sticky top-0 z-0 -mb-[100svh] h-svh overflow-hidden"
+      >
+        <div className="absolute inset-0 bg-linear-to-b from-day-morning-top to-day-morning-bottom dark:from-day-dim-morning-top dark:to-day-dim-morning-bottom" />
+        <div
+          data-sky="noon"
+          className="absolute inset-0 bg-linear-to-b from-day-noon-top to-day-noon-bottom dark:from-day-dim-noon-top dark:to-day-dim-noon-bottom"
+        />
+        <div
+          data-sky="dusk"
+          className="absolute inset-0 bg-linear-to-b from-day-dusk-top to-day-dusk-bottom dark:from-day-dim-dusk-top dark:to-day-dim-dusk-bottom"
+        />
+        <div
+          data-sky="night"
+          className="absolute inset-0 bg-linear-to-b from-day-night-top to-day-night-bottom"
+        >
           {STARS.map(([left, top, delay]) => (
             <span
               key={`${left}-${top}`}
-              style={{ left: `${left}%`, top: `${top}%`, animationDelay: `${delay}s` }}
+              style={{
+                left: `${left}%`,
+                top: `${top}%`,
+                animationDelay: `${delay}s`,
+              }}
               className="absolute size-1 animate-[twinkle_4s_ease-in-out_infinite] rounded-full bg-white/80 motion-reduce:animate-none"
             />
           ))}
-          <img src="/home/scene/moon.svg" alt="" width={84} height={88} className="absolute top-[9%] right-[12%] max-sm:w-14" />
-        </motion.div>
-
-        <motion.img
+          <div data-sky="stars-late" className="absolute inset-0">
+            {LATE_STARS.map(([left, top, delay]) => (
+              <span
+                key={`late-${left}-${top}`}
+                style={{
+                  left: `${left}%`,
+                  top: `${top}%`,
+                  animationDelay: `${delay}s`,
+                }}
+                className="absolute size-0.5 animate-[twinkle_5s_ease-in-out_infinite] rounded-full bg-white/75 motion-reduce:animate-none"
+              />
+            ))}
+          </div>
+          <img
+            data-sky="moon"
+            src="/home/scene/moon.svg"
+            alt=""
+            width={84}
+            height={88}
+            loading="lazy"
+            className="absolute top-[9%] right-[12%] max-sm:w-14"
+          />
+        </div>
+        <img
+          data-sky="sun"
           src="/home/scene/sun.svg"
           alt=""
           width={120}
           height={120}
-          style={{ x: sunX, y: sunY, opacity: sunOpacity }}
           className="absolute top-[11%] left-0 w-24 max-sm:w-16"
         />
-
         <div className="absolute inset-x-0 bottom-0 h-32 sm:h-40">
-          <motion.div style={{ x: hillsX }} className="absolute bottom-8 left-0 flex h-24 sm:h-32">
-            {[0, 1, 2].map((copy) => (
-              <img
-                key={copy}
-                src="/home/scene/hills-tile.svg"
-                alt=""
-                width={1998}
-                height={273}
-                className="h-full w-auto max-w-none dark:brightness-[.34] dark:saturate-[1.6]"
-              />
-            ))}
-          </motion.div>
-          <div className="absolute inset-x-0 bottom-0 h-9 bg-yee-grass dark:bg-day-grass-dim" />
-          <motion.div style={{ opacity: shade }} className="absolute inset-0 bg-day-night-top" />
-          <motion.div style={{ x: dinoX }} className="absolute bottom-6 left-0 w-28 sm:w-36">
+          <div data-sky="shade" className="absolute inset-0">
+            <div
+              data-sky="hills"
+              className="absolute bottom-8 left-0 flex h-24 sm:h-32"
+            >
+              {[0, 1, 2].map((copy) => (
+                <img
+                  key={copy}
+                  src="/home/scene/hills-tile.svg"
+                  alt=""
+                  width={1998}
+                  height={273}
+                  className="h-full w-auto max-w-none dark:brightness-[.34] dark:saturate-[1.6]"
+                />
+              ))}
+            </div>
+            <div className="absolute inset-x-0 bottom-0 h-9 bg-yee-grass dark:bg-day-grass-dim" />
+          </div>
+          <div
+            data-sky="village"
+            className="absolute right-[4%] bottom-7 flex w-(--village-w) items-end justify-end gap-2 sm:gap-3"
+          >
             <img
+              src="/home/scene/pine.svg"
+              alt=""
+              loading="lazy"
+              className="h-14 w-auto brightness-[.5] sm:h-24"
+            />
+            <Cottage className="w-16 sm:w-28" />
+            <Cottage className="w-12 max-sm:hidden sm:w-22" />
+            <img
+              src="/home/scene/windmill.svg"
+              alt=""
+              loading="lazy"
+              className="h-14 w-auto brightness-[.5] sm:h-24"
+            />
+          </div>
+          <div
+            data-sky="dino"
+            className="absolute bottom-6 left-0 w-28 sm:w-36"
+          >
+            <img
+              data-sky="dino-run"
               src="/brand/yeecord/poses/run.png"
               alt=""
               width={1024}
               height={920}
+              loading="lazy"
               className="h-auto w-full animate-[trot_.5s_ease-in-out_infinite] motion-reduce:animate-none"
             />
-          </motion.div>
+            <img
+              data-sky="dino-home"
+              src="/brand/yeecord/poses/idle.png"
+              alt=""
+              width={1024}
+              height={920}
+              loading="lazy"
+              className="absolute inset-0 h-auto w-full"
+            />
+          </div>
         </div>
       </div>
       <div className="relative z-10">{children}</div>
@@ -97,54 +161,21 @@ export function DayJourney({ label, children }: { label: string; children: React
   );
 }
 
-type Tone = "light" | "dark";
-
-const tones: Record<Tone, { heading: string; body: string; time: string }> = {
-  light: {
-    heading: "text-day-ink dark:text-white",
-    body: "text-day-ink/75 dark:text-white/75",
-    time: "text-day-time-light dark:text-day-time-dark",
-  },
-  dark: { heading: "text-white", body: "text-white/75", time: "text-day-time-dark" },
-};
-
-/** One hour of the day: its time, what the dinosaur does then, and the channel where it happens. */
-export function Station({
-  time,
-  title,
-  sentence,
-  tone,
-  side,
-  children,
-}: {
-  time: string;
-  title: ReactNode;
-  sentence: ReactNode;
-  tone: Tone;
-  side: "left" | "right";
-  children: ReactNode;
-}) {
-  const ref = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "center center"] });
-  const tilt = side === "right" ? 5 : -5;
-  const y = useTransform(scrollYProgress, [0, 1], [reduce ? 0 : 140, 0]);
-  const rotate = useTransform(scrollYProgress, [0, 1], [reduce ? 0 : tilt, 0]);
-  const scale = useTransform(scrollYProgress, [0, 1], [reduce ? 1 : 0.9, 1]);
-  const look = tones[tone];
-
+/** A cottage on the night hills whose round window lights up as the day ends. */
+function Cottage({ className }: { className: string }) {
   return (
-    <div className="mx-auto grid min-h-[90svh] w-full max-w-[1100px] items-center gap-10 px-4 pt-24 pb-48 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-14 md:px-6">
-      <div className={clsx("flex min-w-0 flex-col gap-4", side === "left" && "md:order-2")}>
-        <p className={clsx("font-bold text-6xl tabular-nums tracking-tight sm:text-8xl", look.time)}>{time}</p>
-        <h2 className={clsx("text-balance font-bold text-3xl tracking-tight [overflow-wrap:break-word] sm:text-5xl", look.heading)}>
-          {title}
-        </h2>
-        <p className={clsx("max-w-md text-pretty text-lg sm:text-xl", look.body)}>{sentence}</p>
-      </div>
-      <motion.div ref={ref} style={{ y, rotate, scale }} className="min-w-0 rounded-xl shadow-2xl shadow-black/30 [&>*]:my-0">
-        {children}
-      </motion.div>
+    <div className={cn("relative", className)}>
+      <img
+        src="/home/scene/cottage.svg"
+        alt=""
+        loading="lazy"
+        className="w-full brightness-[.5]"
+      />
+      {/* 圓窗在 cottage.svg 裡的位置 */}
+      <span
+        data-sky="window"
+        className="absolute top-[46.7%] left-[36.4%] size-[15%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-yee-crown"
+      />
     </div>
   );
 }

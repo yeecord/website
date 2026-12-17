@@ -111,7 +111,9 @@ export function DinoMascot({
           aria-label={label}
           onClick={yell}
           disabled={playing}
-          className={playing ? "pointer-events-none block" : "block cursor-pointer"}
+          className={
+            playing ? "pointer-events-none block" : "block cursor-pointer"
+          }
         >
           <canvas
             ref={canvasRef}
@@ -119,7 +121,7 @@ export function DinoMascot({
             aria-label={alt}
             width={VIEW.width}
             height={VIEW.height}
-            className="h-36 w-auto drop-shadow-lg sm:h-60 lg:h-72"
+            className="h-36 w-auto drop-shadow-lg sm:h-60 lg:h-72 short:sm:h-48 short:lg:h-52"
           />
         </button>
       </div>
