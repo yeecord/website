@@ -1,3 +1,4 @@
+import clsx from "clsx";
 import Link from "fumadocs-core/link";
 import { type Locale, staticPath } from "~/i18n";
 import { translator } from "~/i18n/translate";
@@ -5,7 +6,7 @@ import { Cheer } from "./Cheer";
 
 function NightCottage({ className }: { className: string }) {
   return (
-    <div aria-hidden className={`relative ${className}`}>
+    <div aria-hidden className={clsx("relative", className)}>
       <img
         src="/home/scene/cottage.svg"
         alt=""
