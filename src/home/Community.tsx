@@ -8,7 +8,7 @@ export function Community({ locale }: { locale: Locale }) {
 
   return (
     <section className="relative z-2">
-      <div className="mx-auto flex max-w-[920px] flex-col items-center gap-6 px-4 pt-32 pb-[30svh] text-center md:gap-7">
+      <div className="mx-auto flex max-w-[920px] flex-col items-center gap-6 px-4 pt-16 pb-44 text-center sm:pb-52 md:gap-7">
         <div className="flex flex-col items-center gap-3">
           <h2 className="text-balance font-bold text-3xl text-white tracking-tight sm:text-5xl">
             {t("把機器龍帶回家")}
