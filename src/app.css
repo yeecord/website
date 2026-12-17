@@ -3,10 +3,14 @@
 /* Hallmark · dropped the hand-built demo server and the owners' quotes · each hour now shows the docs' own demo of one feature, which tracks the bot's real replies */
 /* waive 48, 7a, 22, 24b in the .discord-* rules · they copy Discord's own colours and spacing so the demos read as Discord */
 @import "tailwindcss";
+
 @import "tw-animate-css";
 @import "fumadocs-ui/css/neutral.css";
 @import "fumadocs-ui/css/preset.css";
 @import "fumapress/css/preset.css";
+
+/* 視窗不高的筆電（1366×768、1536×864）把首屏縮到一個畫面內 */
+@custom-variant short (@media (max-height: 880px));
 
 @theme {
   --color-discord-blurple: #5865f2;
@@ -1142,5 +1146,11 @@ button.discord-button:active:not([aria-disabled="true"]),
   from {
     opacity: 0;
     transform: translateY(12px);
+  }
+}
+
+@keyframes server-marquee {
+  to {
+    transform: translateX(-100%);
   }
 }

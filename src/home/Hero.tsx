@@ -29,7 +29,7 @@ export function Hero({ locale }: { locale: Locale }) {
   return (
     <div data-hero className="group/hero relative z-2 w-full">
       <Sky>
-        <div className="relative flex flex-col items-center px-4 pt-16 pb-52 text-center sm:pt-20 sm:pb-72 md:pt-28">
+        <div className="relative flex flex-col items-center px-4 pt-16 pb-52 text-center sm:pt-20 sm:pb-72 md:pt-28 short:sm:pt-10 short:sm:pb-56">
           <Scroller factor={0.08}>
             <Cloud
               kind="wide"
@@ -90,7 +90,7 @@ export function Hero({ locale }: { locale: Locale }) {
               {t("想聽音樂？音樂功能已經停止，看看原因")}
             </Link>
           </div>
-          <Village className="h-32 sm:h-44" />
+          <Village className="h-32 sm:h-44 short:sm:h-36" />
           <LazyDinoGame locale={locale} alt={t("YEE 式機器龍")} />
         </div>
       </Sky>
@@ -146,24 +146,9 @@ function ServerProof({ t }: { t: Translate }) {
   return (
     <div
       data-hero-copy
-      className="flex flex-col items-center justify-center gap-3 px-4 pt-8 pb-6 transition-opacity duration-320 ease-[cubic-bezier(0.23,1,0.32,1)] group-data-game/hero:pointer-events-none group-data-game/hero:opacity-0 group-data-game/hero:duration-180 motion-reduce:transition-none sm:flex-row sm:gap-5"
+      className="flex flex-col items-center justify-center gap-2 px-4 pt-2 pb-4 transition-opacity duration-320 ease-[cubic-bezier(0.23,1,0.32,1)] group-data-game/hero:pointer-events-none group-data-game/hero:opacity-0 group-data-game/hero:duration-180 motion-reduce:transition-none sm:flex-row sm:gap-5"
     >
-      <ul className="flex shrink-0 items-center gap-2">
-        {SERVERS.map((server) => (
-          <li key={server.name}>
-            {/* 跟 Discord 伺服器列表一樣，滑上去時圓形變成圓角方形 */}
-            <img
-              alt={server.name}
-              title={server.name}
-              src={server.img}
-              width="40"
-              height="40"
-              className="size-9 rounded-full bg-[#313338] transition-[border-radius] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] hover:rounded-[32%] sm:size-10"
-            />
-          </li>
-        ))}
-      </ul>
-      <p className="text-balance text-center font-medium leading-snug max-sm:text-sm">
+      <p className="shrink-0 text-balance text-center font-medium text-sm leading-snug">
         {t("APEX Taiwan、VALORANT Taiwan 等")}
         <CountUp
           value={350000}
@@ -172,6 +157,32 @@ function ServerProof({ t }: { t: Translate }) {
         />
         {t("個伺服器都在用")}
       </p>
+      {/* 參考 Magic UI 的 Marquee：兩份一樣的清單接著捲，各自位移自己的寬度就能無縫循環 */}
+      <div className="group flex w-full max-w-xl overflow-hidden [--gap:0.5rem] [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)] motion-reduce:[mask-image:none]">
+        {[0, 1].map((copy) => (
+          <ul
+            key={copy}
+            aria-hidden={copy === 1 ? true : undefined}
+            className="flex shrink-0 animate-[server-marquee_36s_linear_infinite] gap-(--gap) pr-(--gap) group-hover:[animation-play-state:paused] motion-reduce:flex-1 motion-reduce:animate-none motion-reduce:flex-wrap motion-reduce:justify-center motion-reduce:nth-2:hidden"
+          >
+            {SERVERS.map((server) => (
+              <li
+                key={server.name}
+                className="flex items-center gap-2 whitespace-nowrap rounded-full bg-black/10 py-1 pr-3 pl-1 text-xs dark:bg-white/6"
+              >
+                <img
+                  alt=""
+                  src={server.img}
+                  width="40"
+                  height="40"
+                  className="size-6 rounded-full bg-[#313338]"
+                />
+                {server.name}
+              </li>
+            ))}
+          </ul>
+        ))}
+      </div>
     </div>
   );
 }

@@ -67,7 +67,7 @@ function DinoStill({
           width={712}
           height={640}
           fetchPriority="high"
-          className="h-36 w-auto drop-shadow-lg sm:h-60 lg:h-72"
+          className="h-36 w-auto drop-shadow-lg sm:h-60 lg:h-72 short:sm:h-48 short:lg:h-52"
         />
       </button>
     </div>
