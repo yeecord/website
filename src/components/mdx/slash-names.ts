@@ -132,6 +132,7 @@ export const SLASH_NAMES: Record<string, { "zh-tw": string; "zh-cn": string }> =
     "lock-channel setup": { "zh-tw": "設定", "zh-cn": "设置" },
     "log-level": { "zh-tw": "日誌等級", "zh-cn": "日志等级" },
     "log-level level": { "zh-tw": "等級", "zh-cn": "等级" },
+    logbook: { "zh-tw": "航海日誌", "zh-cn": "航海日志" },
     lol: { "zh-tw": "英雄聯盟", "zh-cn": "英雄联盟" },
     "lol link": { "zh-tw": "綁定", "zh-cn": "绑定" },
     "lol live": { "zh-tw": "即時戰局", "zh-cn": "即时对局" },
