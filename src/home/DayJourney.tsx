@@ -94,23 +94,24 @@ export function DayJourney({
           className="absolute top-[11%] left-0 w-24 max-sm:w-16"
         />
         <div className="absolute inset-x-0 bottom-0 h-32 sm:h-40">
-          <div
-            data-sky="hills"
-            className="absolute bottom-8 left-0 flex h-24 sm:h-32"
-          >
-            {[0, 1, 2].map((copy) => (
-              <img
-                key={copy}
-                src="/home/scene/hills-tile.svg"
-                alt=""
-                width={1998}
-                height={273}
-                className="h-full w-auto max-w-none dark:brightness-[.34] dark:saturate-[1.6]"
-              />
-            ))}
+          <div data-sky="shade" className="absolute inset-0">
+            <div
+              data-sky="hills"
+              className="absolute bottom-8 left-0 flex h-24 sm:h-32"
+            >
+              {[0, 1, 2].map((copy) => (
+                <img
+                  key={copy}
+                  src="/home/scene/hills-tile.svg"
+                  alt=""
+                  width={1998}
+                  height={273}
+                  className="h-full w-auto max-w-none dark:brightness-[.34] dark:saturate-[1.6]"
+                />
+              ))}
+            </div>
+            <div className="absolute inset-x-0 bottom-0 h-9 bg-yee-grass dark:bg-day-grass-dim" />
           </div>
-          <div className="absolute inset-x-0 bottom-0 h-9 bg-yee-grass dark:bg-day-grass-dim" />
-          <div data-sky="shade" className="absolute inset-0 bg-day-night-top" />
           <div
             data-sky="village"
             className="absolute right-[4%] bottom-7 flex w-(--village-w) items-end justify-end gap-2 sm:gap-3"

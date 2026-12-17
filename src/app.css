@@ -982,11 +982,11 @@ button.discord-button:active:not([aria-disabled="true"]),
 @keyframes day-shade {
   0%,
   38% {
-    opacity: 0;
+    filter: brightness(1);
   }
   62%,
   100% {
-    opacity: 0.62;
+    filter: brightness(0.45);
   }
 }
 
