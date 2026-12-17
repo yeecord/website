@@ -146,7 +146,7 @@ function ServerProof({ t }: { t: Translate }) {
   return (
     <div
       data-hero-copy
-      className="flex flex-col items-center justify-center gap-4 px-4 pt-16 pb-10 transition-opacity duration-320 ease-[cubic-bezier(0.23,1,0.32,1)] group-data-game/hero:pointer-events-none group-data-game/hero:opacity-0 group-data-game/hero:duration-180 motion-reduce:transition-none"
+      className="flex flex-col items-center justify-center gap-3 px-4 pt-8 pb-6 transition-opacity duration-320 ease-[cubic-bezier(0.23,1,0.32,1)] group-data-game/hero:pointer-events-none group-data-game/hero:opacity-0 group-data-game/hero:duration-180 motion-reduce:transition-none sm:flex-row sm:gap-5"
     >
       <ul className="flex shrink-0 items-center gap-2">
         {SERVERS.map((server) => (
