@@ -21,6 +21,15 @@ import {
   Spoiler,
   Timestamp,
 } from "~/components/mdx/discord";
+import {
+  BattleCardAnatomy,
+  CoverCompare,
+  KiteMoveOrder,
+} from "~/components/mdx/adventure-figures";
+import {
+  AdventureBoardingDemo,
+  AdventureBreakDemo,
+} from "~/components/mdx/adventure-flows";
 import { CommandPermissionsDemo } from "~/components/mdx/command-permissions-flow";
 import {
   ChannelPermissionDemo,
@@ -46,9 +55,13 @@ export * from "./LinkButton";
 export const mdxComponents = {
   ...defaultMdxComponents,
   Adsense,
+  AdventureBoardingDemo,
+  AdventureBreakDemo,
   AutoChannelsDemo,
+  BattleCardAnatomy,
   ChannelPermissionDemo,
   CommandPermissionsDemo,
+  CoverCompare,
   DiscordButton,
   DiscordChat,
   DiscordContainer,
@@ -65,6 +78,7 @@ export const mdxComponents = {
   FormBuilderDemo,
   FormFlowDemo,
   GiveawayFlowDemo,
+  KiteMoveOrder,
   LockChannelDemo,
   PollFlowDemo,
   RoleMenuDemo,
@@ -81,14 +95,19 @@ export const mdxComponents = {
 // the demos carry their own copy, so bind the page locale where they are rendered
 export function localeMdxComponents(locale: Locale) {
   return {
+    AdventureBoardingDemo: () => <AdventureBoardingDemo locale={locale} />,
+    AdventureBreakDemo: () => <AdventureBreakDemo locale={locale} />,
     AutoChannelsDemo: () => <AutoChannelsDemo locale={locale} />,
+    BattleCardAnatomy: () => <BattleCardAnatomy locale={locale} />,
     ChannelPermissionDemo: (
       props: ComponentProps<typeof ChannelPermissionDemo>,
     ) => <ChannelPermissionDemo locale={locale} {...props} />,
     CommandPermissionsDemo: () => <CommandPermissionsDemo locale={locale} />,
+    CoverCompare: () => <CoverCompare locale={locale} />,
     FormBuilderDemo: () => <FormBuilderDemo locale={locale} />,
     FormFlowDemo: () => <FormFlowDemo locale={locale} />,
     GiveawayFlowDemo: () => <GiveawayFlowDemo locale={locale} />,
+    KiteMoveOrder: () => <KiteMoveOrder locale={locale} />,
     LockChannelDemo: () => <LockChannelDemo locale={locale} />,
     PollFlowDemo: () => <PollFlowDemo locale={locale} />,
     RoleMenuDemo: () => <RoleMenuDemo locale={locale} />,
