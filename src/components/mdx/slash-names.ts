@@ -2,6 +2,8 @@
 export const SLASH_NAMES: Record<string, { "zh-tw": string; "zh-cn": string }> = {
   "1a2b": { "zh-tw": "1a2b", "zh-cn": "1a2b" },
   "1a2b level": { "zh-tw": "困難度", "zh-cn": "难度" },
+  "adventure": { "zh-tw": "冒險", "zh-cn": "冒险" },
+  "adventure partner": { "zh-tw": "隊友", "zh-cn": "队友" },
   "afk-channel": { "zh-tw": "掛機頻道", "zh-cn": "挂机频道" },
   "afk-channel channel": { "zh-tw": "頻道", "zh-cn": "频道" },
   "afk-channel clear": { "zh-tw": "取消", "zh-cn": "取消" },

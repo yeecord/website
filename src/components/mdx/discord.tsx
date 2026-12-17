@@ -137,17 +137,16 @@ export interface EphemeralNote {
 }
 
 /// The APP tag after a bot's name, in Discord's chat-scaled size.
-function AppTag({ label = "App" }: { label?: string }) {
+function AppTag() {
   return (
     <span className="inline-flex h-[15px] shrink-0 items-center self-center rounded bg-discord-blurple px-[4.4px] text-[12.8px] leading-[15px] font-semibold text-white uppercase">
-      {label}
+      App
     </span>
   );
 }
 
 /// One chat message in Discord's cozy layout: a 40px avatar, content from 72px.
 export function DiscordMessage({
-  appLabel,
   author = BOT_NAME,
   bot = author === BOT_NAME,
   color,
@@ -157,7 +156,6 @@ export function DiscordMessage({
   compact,
   children,
 }: {
-  appLabel?: string;
   author?: string;
   bot?: boolean;
   color?: string;
@@ -194,7 +192,7 @@ export function DiscordMessage({
         {compact ? null : (
           <div className="flex min-h-[22px] flex-wrap items-baseline gap-x-1">
             <span className="font-medium text-discord-strong">{author}</span>
-            {bot ? <AppTag label={appLabel} /> : null}
+            {bot ? <AppTag /> : null}
             {time ? (
               <span
                 className={cn(
