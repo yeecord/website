@@ -148,19 +148,21 @@ function ServerProof({ t }: { t: Translate }) {
       data-hero-copy
       className="flex flex-col items-center justify-center gap-3 px-4 pt-8 pb-6 transition-opacity duration-320 ease-[cubic-bezier(0.23,1,0.32,1)] group-data-game/hero:pointer-events-none group-data-game/hero:opacity-0 group-data-game/hero:duration-180 motion-reduce:transition-none sm:flex-row sm:gap-5"
     >
-      <div className="-space-x-3 flex shrink-0 items-center">
+      <ul className="flex shrink-0 items-center gap-2">
         {SERVERS.map((server) => (
-          <img
-            key={server.name}
-            alt={server.name}
-            title={server.name}
-            src={server.img}
-            width="40"
-            height="40"
-            className="size-10 rounded-full border-2 border-white/70 shadow-sm"
-          />
+          <li key={server.name}>
+            {/* 跟 Discord 伺服器列表一樣，滑上去時圓形變成圓角方形 */}
+            <img
+              alt={server.name}
+              title={server.name}
+              src={server.img}
+              width="40"
+              height="40"
+              className="size-9 rounded-full bg-[#313338] transition-[border-radius] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] hover:rounded-[32%] sm:size-10"
+            />
+          </li>
         ))}
-      </div>
+      </ul>
       <p className="text-balance text-center font-medium leading-snug max-sm:text-sm">
         {t("APEX Taiwan、VALORANT Taiwan 等")}
         <CountUp
