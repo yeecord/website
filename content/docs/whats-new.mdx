@@ -27,14 +27,14 @@ description: 機器龍重寫過，大部分功能改用斜線指令，網頁控�
 `&` 開頭照樣能打，像這些：
 
 <div className="not-prose my-4 flex flex-wrap gap-2 font-mono text-sm">
-  {["&status", "&b", "&guild", "&avatar", "&banner", "&pick", "&1a2b", "&help"].map((command) => (
+  {["&status", "&b", "&guild", "&avatar", "&banner", "&fortune", "&feedback", "&help"].map((command) => (
     <span key={command} className="rounded bg-fd-secondary px-2 py-1 text-fd-secondary-foreground">{command}</span>
   ))}
 </div>
 
 @ 機器龍也可以，像 `@YEE 式機器龍 status`。
 
-舊版的別名也接上了，像 `&ping`、`&mc`、`&jm`、`&lock`，大小寫都可以。
+舊版的別名也接上了，像 `&ping`、`&botinfo`、`&serverinfo`、`&av`，大小寫都可以。`&mc`、`&jm`、`&lock` 這類舊指令也認得，但會回一張卡片，指向新的斜線指令。
 
 前綴這條路有三個限制：
 
@@ -48,18 +48,27 @@ description: 機器龍重寫過，大部分功能改用斜線指令，網頁控�
 
 ### 打了只能用斜線的指令會怎樣
 
-機器龍不會回一句「沒有這個指令」，而是回一張卡片，列出這個指令現在的斜線用法。
+機器龍不會回一句「沒有這個指令」，而是回一張「已轉為斜線指令」的卡片，列出這個指令現在的斜線用法。如果清單裡看不到斜線指令，卡片底下的「重新授權」可以把機器龍重新加進伺服器。
 
 | 類型 | 例子 | 原因 |
 | --- | --- | --- |
 | 有子指令 | `/poll create`、`/lol player` | 前綴語法沒地方放子指令名稱 |
+| 有必填參數 | `/pick`、`/quote`、`/1a2b` | 前綴帶不了參數 |
 | 要管理權限 | `/giveaway`、`/form`、`/clear` | 權限檢查交給 Discord，沒人繞得過 |
 
 ### 打了已經收掉的指令會怎樣
 
-`&play`、`&daily` 這類音樂和舊 RPG 的指令，機器龍會回一張說明卡，寫出功能為什麼結束、會不會回來、現在可以用什麼。同一張卡片在同一個頻道 10 分鐘內只回一次，音樂和 RPG 各自計算，之後再打只加一個表情，不會洗版。
+機器龍會回一張說明卡，內容看是哪一類指令。
 
-舊訊息上音樂和 RPG 的按鈕也一樣，按下去會私下收到同一張說明卡。
+| 指令 | 卡片內容 |
+| --- | --- |
+| `&play`、`&queue` 這類音樂指令 | 音樂在 2024 年 8 月停止，之後也不會再做，想一起聽歌可以用 Discord 內建的 Watch Together。附「停止原因」按鈕 |
+| `&daily`、`&shop` 這類舊 RPG 指令 | 舊 RPG 已經結束，錢和道具不會搬過去。附「改了什麼」按鈕 |
+| `&userinfo`、`&together`、`&time` 這類其他指令 | 新版沒有這個功能，用 <Cmd name="help" /> 看現在有哪些指令 |
+
+同一張卡片在同一個頻道 10 分鐘內只回一次，之後再打只加一個表情，不會洗版。「已轉為斜線指令」的卡片也一樣。
+
+舊訊息上音樂和 RPG 的按鈕，按下去會私下收到同一張說明卡。其他舊按鈕會回「這個按鈕來自舊版」，請改用 <Cmd name="help" /> 找現在的指令。
 
 ## 逐個指令設權限
 
@@ -85,7 +94,7 @@ description: 機器龍重寫過，大部分功能改用斜線指令，網頁控�
 | 以前 | 現在 |
 | --- | --- |
 | `&poll` | <Cmd name="poll create" />，另外多了六個管理用的子指令 |
-| 網頁面板的抽獎 | `/giveaway create`、`/giveaway end` |
+| 網頁面板的抽獎 | `/giveaway create`、`/giveaway end`、`/giveaway reroll`、`/giveaway resend` |
 | `&dvc`、`&temp` | `/auto-channels setup` |
 | `&jm` | `/member-notification`、`/auto-role` |
 | `&role` | `/role-menu` |
@@ -96,7 +105,8 @@ description: 機器龍重寫過，大部分功能改用斜線指令，網頁控�
 | `&minecraft` | `/minecraft player`、`/minecraft server` |
 | `&random` | `/random number`、`/random voice-channel` |
 | `&lol` | `/lol link`、`/lol player`、`/lol matches`、`/lol live`、`/lol rotation` |
-| `&1a2b`、`&pick`、`&avatar`、`&banner` | 同名的斜線指令，前綴也還能打 |
+| `&avatar`、`&banner` | 同名的斜線指令，前綴也還能打 |
+| `&1a2b`、`&pick` | 同名的斜線指令，要帶參數所以前綴打不了 |
 | `&quote` | `/quote`，要選人所以前綴打不了 |
 
 ## 投票整個換掉了
@@ -112,6 +122,8 @@ description: 機器龍重寫過，大部分功能改用斜線指令，網頁控�
 | 描述 | 選填 |
 | 結束時間 | 選填，像 `30m`、`2h`、`3d`。留空就手動結束 |
 
+每人最多可投幾個選項，在 <Cmd name="poll create" /> 的「最多可投」參數設定，預設 1 票。
+
 還有一個進階選單可以複選：**匿名投票**、**投票後不能改票**、**開票前保密**。
 
 <PollFlowDemo />
@@ -120,7 +132,7 @@ description: 機器龍重寫過，大部分功能改用斜線指令，網頁控�
 
 | 指令 | 用途 |
 | --- | --- |
-| <Cmd name="poll edit" /> | 改標題、描述、結束時間、圖片，或補開匿名 |
+| <Cmd name="poll edit" /> | 改標題、描述、結束時間、提及、限定身分組、每人可投幾票、圖片，或切換匿名 |
 | <Cmd name="poll end" /> | 提前結束 |
 | <Cmd name="poll resend" /> | 被洗版了，重發一次投票訊息 |
 | <Cmd name="poll remove-vote" /> | 移掉某個人的票 |
@@ -151,7 +163,7 @@ YouTube 這幾年一直擋機器人，撐到最後每天都在壞，2024 年 8 �
 
 ### 網頁控制面板
 
-`app.yeecord.com` 收起來了。設定全部回到 Discord 裡面做。
+`app.yeecord.com` 收起來了。設定全部回到 Discord 裡面做，想一次看每個功能的狀態，打 <Cmd name="settings" />。
 
 當初搬到網頁是因為填表比打指令好用。後來 Discord 自己把斜線指令和表單做得夠好，多開一個網頁反而多一道手續。
 
@@ -165,10 +177,14 @@ YouTube 這幾年一直擋機器人，撐到最後每天都在壞，2024 年 8 �
 | 進行中的投票和抽獎 | 一起帶過去，設好的時間到就自動公布 |
 | 限定多個身分組的抽獎 | 只認第一個身分組 |
 | 投票的預設身分組權重 | 不搬，之後的投票要用 <Cmd name="poll role-weight" /> 逐一設定 |
-| 沒有密碼的上鎖語音頻道 | 換成隨機密碼，擁有者可以用 <Cmd name="lock-channel change" /> 改掉 |
+| 沒有密碼或讀不到舊密碼的上鎖語音頻道 | 換成隨機密碼，擁有者可以用 <Cmd name="lock-channel change" /> 改掉 |
+| 早就過了結束時間、舊版一直沒開獎的抽獎 | 直接結束，不補開獎 |
+| 歡迎訊息的標題和圖片 | 不搬。加入通知改成圖卡，可以用 <Cmd name="member-notification" /> 查看 |
+| 舊的開單面板 | 按鈕還能開私人討論串，但之後要換成 <Cmd name="form" /> 的表單 |
+| 音樂設定和 DJ 身分組 | 不搬 |
 | 錢、道具、寵物 | 不轉移 |
 
-切換後第一位打斜線指令的管理員，會私下收到一張這個伺服器的搬家紀錄，寫出哪些照常運作、哪些跟以前不一樣、哪些沒有搬過來。其他管理員第一次打指令時，只會看到一行提示說設定已經搬好。管理員之後都能從 <Cmd name="help" /> 的「這個伺服器的設定」再打開這張紀錄。
+切換後，第一位在伺服器裡打斜線指令的管理員，會私下收到一張這個伺服器的搬家紀錄，寫出哪些照常運作、哪些跟以前不一樣、哪些沒有搬過來。這裡的管理員是指有「管理伺服器」權限的人。其他管理員第一次打指令時，只會看到一行提示說設定已經搬好，旁邊有「搬家紀錄」按鈕。之後想再看，打 <Cmd name="settings" />，或從 <Cmd name="help" /> 的「這個伺服器的設定」打開。
 
 舊版的邀請連結沒有要「封鎖成員」、「管理成員禁言」和討論串權限。如果伺服器用到的功能缺這些權限，搬家紀錄會列出來，按「重新授權」就能一次補齊。
 
@@ -182,32 +198,9 @@ YouTube 這幾年一直擋機器人，撐到最後每天都在壞，2024 年 8 �
   <Card title="/form" href="/zh-tw/docs/commands/form" description="表單系統，收報名、意見、申請，回覆開成私人討論串" />
   <Card title="/bot-fight" href="/zh-tw/docs/commands/bot-fight" description="機器人防禦，擋洗版廣告帳號" />
   <Card title="/auto-channels" href="/zh-tw/docs/commands/auto-channels" description="動態語音頻道，一個伺服器可以開多組" />
+  <Card title="/settings" href="/zh-tw/docs/commands/utility#伺服器設定" description="一頁看完這個伺服器開了哪些功能，哪裡缺權限" />
 </Cards>
 
 ## 常見問題
 
-### 為什麼打了指令沒反應
-
-先確認機器龍還在不在伺服器裡。還在的話，到 **伺服器設定 → 整合** 看看這個指令有沒有被權限覆寫擋掉。
-
-斜線清單裡完全找不到某個指令，通常是機器龍是舊的授權方式加進來的。重新安裝一次就會出現。
-
-### 前綴指令帶參數為什麼沒用
-
-前綴這條路只讀得到指令名稱，後面的字一律忽略。`&avatar @某人` 會給你自己的頭貼，`&quote` 因為一定要選人，乾脆連跑都跑不起來。要帶參數就用斜線指令。
-
-### 舊的投票訊息還能按嗎
-
-能。舊格式的按鈕有專門的相容路徑，票會算進同一份結果，不用重發。
-
-只是舊訊息上就只有原本那幾顆按鈕：沒有單獨的收回票按鈕，票數也不會畫成圖片。想換成新版卡片，發起人打 <Cmd name="poll resend" /> 重發一次就好。
-
-### 投票時間到了，卡片還顯示進行中
-
-伺服器頻道裡的投票會自己更新。群組私訊是例外，機器龍改不動那裡的訊息，要等下一個人按下去，卡片才會重畫成已結束。票數不受影響。
-
-### 前綴可以改嗎
-
-目前固定 `&`。@ 機器龍是另一個選擇。
-
-還有問題就到 [支援伺服器](https://discord.gg/yeecord) 問。
+打了指令沒反應、舊投票還能不能按、前綴能不能改，這些都整理在[常見問題](./faq.mdx)。
