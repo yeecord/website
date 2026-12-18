@@ -148,7 +148,7 @@ function ServerProof({ t }: { t: Translate }) {
       data-hero-copy
       className="flex flex-col items-center justify-center gap-2 px-4 pt-6 pb-1 transition-opacity duration-320 ease-[cubic-bezier(0.23,1,0.32,1)] group-data-game/hero:pointer-events-none group-data-game/hero:opacity-0 group-data-game/hero:duration-180 motion-reduce:transition-none sm:flex-row sm:gap-5"
     >
-      <p className="shrink-0 text-balance text-center font-medium text-sm leading-snug">
+      <p className="shrink-0 text-balance text-center font-medium text-base leading-snug">
         {t("APEX Taiwan、VALORANT Taiwan 等")}
         <CountUp
           value={350000}
@@ -168,14 +168,14 @@ function ServerProof({ t }: { t: Translate }) {
             {SERVERS.map((server) => (
               <li
                 key={server.name}
-                className="flex items-center gap-2 whitespace-nowrap text-sm"
+                className="flex items-center gap-2 whitespace-nowrap text-base"
               >
                 <img
                   alt=""
                   src={server.img}
                   width="40"
                   height="40"
-                  className="size-6 rounded-full bg-[#313338]"
+                  className="size-7 rounded-full bg-[#313338]"
                 />
                 {server.name}
               </li>
