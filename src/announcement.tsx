@@ -9,9 +9,9 @@ function Announcement({ locale }: { locale: Locale }) {
   const t = translator(locale);
 
   return (
-    <Banner id="yeecord-rewrite">
+    <Banner id="new-yeecord">
       <Link
-        href={contentPath(locale, "/blog/yeecord-rewrite")}
+        href={contentPath(locale, "/blog/new-yeecord")}
         className="inline-flex items-center gap-1.5 underline-offset-4 hover:underline"
       >
         {t("YEE 式機器龍整個重寫了，看看改了什麼")}
