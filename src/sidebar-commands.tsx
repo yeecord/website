@@ -12,6 +12,7 @@ const sidebarCommands = new Set([
   "member-notification",
   "clear",
   "bot-fight",
+  "adventure",
   "lol",
 ]);
 
