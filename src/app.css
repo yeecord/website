@@ -1148,3 +1148,9 @@ button.discord-button:active:not([aria-disabled="true"]),
     transform: translateY(12px);
   }
 }
+
+@keyframes server-marquee {
+  to {
+    transform: translateX(-100%);
+  }
+}

@@ -14,6 +14,8 @@ import {
 } from "./scene";
 
 const SERVERS = [
+  { img: "/home/customers/apex-tw.png", name: "APEX Taiwan" },
+  { img: "/home/customers/valorant-tw.png", name: "VALORANT Taiwan" },
   { img: "/home/customers/avery.png", name: "Avery" },
   { img: "/home/customers/zeitfrei.png", name: "ZeitFrei" },
   { img: "/home/customers/daptor.png", name: "有感筆電軍團 - Daptor Army" },
@@ -155,23 +157,32 @@ function ServerProof({ t }: { t: Translate }) {
         />
         {t("個伺服器都在用")}
       </p>
-      <ul className="flex flex-wrap justify-center gap-2">
-        {SERVERS.map((server) => (
-          <li
-            key={server.name}
-            className="flex items-center gap-2 whitespace-nowrap rounded-full bg-black/10 py-1 pr-3 pl-1 text-xs dark:bg-white/6"
+      {/* 參考 Magic UI 的 Marquee：兩份一樣的清單接著捲，各自位移自己的寬度就能無縫循環 */}
+      <div className="group flex w-full max-w-xl overflow-hidden [--gap:1.5rem] [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)] motion-reduce:[mask-image:none]">
+        {[0, 1].map((copy) => (
+          <ul
+            key={copy}
+            aria-hidden={copy === 1 ? true : undefined}
+            className="flex shrink-0 animate-[server-marquee_36s_linear_infinite] gap-(--gap) pr-(--gap) group-hover:[animation-play-state:paused] motion-reduce:flex-1 motion-reduce:animate-none motion-reduce:flex-wrap motion-reduce:justify-center motion-reduce:nth-2:hidden"
           >
-            <img
-              alt=""
-              src={server.img}
-              width="40"
-              height="40"
-              className="size-6 rounded-full bg-[#313338]"
-            />
-            {server.name}
-          </li>
+            {SERVERS.map((server) => (
+              <li
+                key={server.name}
+                className="flex items-center gap-2 whitespace-nowrap text-xs"
+              >
+                <img
+                  alt=""
+                  src={server.img}
+                  width="40"
+                  height="40"
+                  className="size-6 rounded-full bg-[#313338]"
+                />
+                {server.name}
+              </li>
+            ))}
+          </ul>
         ))}
-      </ul>
+      </div>
     </div>
   );
 }
