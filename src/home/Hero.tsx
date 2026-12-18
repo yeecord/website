@@ -146,7 +146,7 @@ function ServerProof({ t }: { t: Translate }) {
   return (
     <div
       data-hero-copy
-      className="flex flex-col items-center justify-center gap-2 px-4 pt-6 pb-1 transition-opacity duration-320 ease-[cubic-bezier(0.23,1,0.32,1)] group-data-game/hero:pointer-events-none group-data-game/hero:opacity-0 group-data-game/hero:duration-180 motion-reduce:transition-none sm:flex-row sm:gap-5"
+      className="mx-auto flex w-full max-w-7xl flex-col items-center justify-center gap-2 px-4 pt-6 pb-1 transition-opacity duration-320 ease-[cubic-bezier(0.23,1,0.32,1)] group-data-game/hero:pointer-events-none group-data-game/hero:opacity-0 group-data-game/hero:duration-180 motion-reduce:transition-none sm:flex-row sm:gap-5"
     >
       <p className="shrink-0 text-balance text-center font-medium text-base leading-snug">
         {t("APEX Taiwan、VALORANT Taiwan 等")}
@@ -158,7 +158,7 @@ function ServerProof({ t }: { t: Translate }) {
         {t("個伺服器都在用")}
       </p>
       {/* 參考 Magic UI 的 Marquee：兩份一樣的清單接著捲，各自位移自己的寬度就能無縫循環 */}
-      <div className="group flex w-full max-w-xl overflow-hidden [--gap:1.5rem] [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)] motion-reduce:[mask-image:none]">
+      <div className="group flex w-full min-w-0 overflow-hidden sm:flex-1 [--gap:1.5rem] [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)] motion-reduce:[mask-image:none]">
         {[0, 1].map((copy) => (
           <ul
             key={copy}
