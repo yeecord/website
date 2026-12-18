@@ -146,7 +146,7 @@ function ServerProof({ t }: { t: Translate }) {
   return (
     <div
       data-hero-copy
-      className="flex flex-col items-center justify-center gap-2 px-4 pt-4 pb-2 transition-opacity duration-320 ease-[cubic-bezier(0.23,1,0.32,1)] group-data-game/hero:pointer-events-none group-data-game/hero:opacity-0 group-data-game/hero:duration-180 motion-reduce:transition-none sm:flex-row sm:gap-5"
+      className="flex flex-col items-center justify-center gap-2 px-4 pt-6 pb-1 transition-opacity duration-320 ease-[cubic-bezier(0.23,1,0.32,1)] group-data-game/hero:pointer-events-none group-data-game/hero:opacity-0 group-data-game/hero:duration-180 motion-reduce:transition-none sm:flex-row sm:gap-5"
     >
       <p className="shrink-0 text-balance text-center font-medium text-sm leading-snug">
         {t("APEX Taiwan、VALORANT Taiwan 等")}
@@ -168,7 +168,7 @@ function ServerProof({ t }: { t: Translate }) {
             {SERVERS.map((server) => (
               <li
                 key={server.name}
-                className="flex items-center gap-2 whitespace-nowrap text-xs"
+                className="flex items-center gap-2 whitespace-nowrap text-sm"
               >
                 <img
                   alt=""
