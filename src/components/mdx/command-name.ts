@@ -31,7 +31,10 @@ export function optionName(command: string, option: string, locale: Locale) {
   const parts = command.split(" ");
 
   for (let length = parts.length; length > 0; length--) {
-    const name = lookup(`${parts.slice(0, length).join(" ")} ${option}`, locale);
+    const name = lookup(
+      `${parts.slice(0, length).join(" ")} ${option}`,
+      locale,
+    );
 
     if (name) {
       return name;

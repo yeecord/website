@@ -34,7 +34,10 @@ import {
 } from "./src/i18n";
 import { baseOptions } from "./src/layout-config";
 import { LegalPage } from "./src/legal-layout";
-import { localizedPagesPlugin, staticPageHead } from "./src/localized-pages-plugin";
+import {
+  localizedPagesPlugin,
+  staticPageHead,
+} from "./src/localized-pages-plugin";
 import { blogPostHead } from "./src/blog/head";
 import { blogListingsPlugin } from "./src/blog/listings-plugin";
 import { docsPageHead } from "./src/docs-head";
@@ -227,7 +230,9 @@ export default app.config({
         toLocale(page.locale),
         page,
         [...trail, page],
-        page.slugs.at(-1) === "faq" ? await this.getPageStructuredData(page) : undefined,
+        page.slugs.at(-1) === "faq"
+          ? await this.getPageStructuredData(page)
+          : undefined,
       );
     }
 

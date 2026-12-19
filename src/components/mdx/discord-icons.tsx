@@ -38,7 +38,14 @@ export function EyeIcon(props: IconProps) {
         <rect width="24" height="24" fill="white" />
         <circle cx="15" cy="9" r="2.5" fill="black" />
       </mask>
-      <circle cx="12" cy="12" r="4" fill="currentColor" stroke="none" mask={`url(#${mask})`} />
+      <circle
+        cx="12"
+        cy="12"
+        r="4"
+        fill="currentColor"
+        stroke="none"
+        mask={`url(#${mask})`}
+      />
     </Icon>
   );
 }
@@ -62,7 +69,10 @@ export function ChevronIcon({ up, ...props }: IconProps & { up?: boolean }) {
 }
 
 /** An X whose arms each span `span` units, centred in the box. */
-export function CrossIcon({ span = 12, ...props }: IconProps & { span?: number }) {
+export function CrossIcon({
+  span = 12,
+  ...props
+}: IconProps & { span?: number }) {
   const from = 12 - span / 2;
   const to = 12 + span / 2;
 
@@ -169,7 +179,10 @@ export function FileIllustration({
 }: SVGProps<SVGSVGElement> & { archive?: boolean }) {
   return (
     <svg viewBox="0 0 30 40" aria-hidden {...props}>
-      <path d="M2 0h18l10 10v28a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2Z" fill="#d3d6fd" />
+      <path
+        d="M2 0h18l10 10v28a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2Z"
+        fill="#d3d6fd"
+      />
       <path d="M20 0v8a2 2 0 0 0 2 2h8Z" fill="#a5abf7" />
       {archive ? (
         <g fill="#5865f2">

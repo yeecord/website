@@ -147,7 +147,9 @@ export function DiscordTextInput({
             : "border-discord-border bg-discord-field",
       )}
     >
-      <span className={value ? "text-discord-text" : "text-discord-placeholder"}>
+      <span
+        className={value ? "text-discord-text" : "text-discord-placeholder"}
+      >
         {value ?? placeholder}
       </span>
     </div>
@@ -187,7 +189,10 @@ function Choice({
             }
           : undefined
       }
-      className={cn("group flex items-start gap-3 rounded-lg", onPick && "cursor-pointer")}
+      className={cn(
+        "group flex items-start gap-3 rounded-lg",
+        onPick && "cursor-pointer",
+      )}
     >
       {mark}
       <div className="min-w-0">
@@ -284,7 +289,10 @@ export function DiscordCheckboxGroup({
         const blocked = !checked && values.length >= max;
 
         return (
-          <div key={option.value} className={blocked ? "opacity-50" : undefined}>
+          <div
+            key={option.value}
+            className={blocked ? "opacity-50" : undefined}
+          >
             <Choice
               strong
               option={option}

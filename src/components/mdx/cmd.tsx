@@ -15,7 +15,8 @@ export function createCmd(locale: Locale) {
       return <code>/{name}</code>;
     }
 
-    const label = locale === "zh-cn" ? "在 Discord 中显示为" : "在 Discord 中顯示為";
+    const label =
+      locale === "zh-cn" ? "在 Discord 中显示为" : "在 Discord 中顯示為";
 
     return (
       <TooltipProvider>

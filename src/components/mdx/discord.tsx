@@ -376,7 +376,9 @@ function MediaTile({
   );
 
   return item.spoiler ? (
-    <SpoilerCover className={cn("rounded-none", className)}>{tile}</SpoilerCover>
+    <SpoilerCover className={cn("rounded-none", className)}>
+      {tile}
+    </SpoilerCover>
   ) : (
     tile
   );
@@ -505,7 +507,10 @@ export function DiscordSeparator({
 }) {
   return (
     <div
-      className={cn(divider ? "h-px bg-discord-border" : "h-0", large && "my-2")}
+      className={cn(
+        divider ? "h-px bg-discord-border" : "h-0",
+        large && "my-2",
+      )}
     />
   );
 }
@@ -515,12 +520,7 @@ export function DiscordRow({ children }: { children: ReactNode }) {
 }
 
 export type DiscordButtonVariant =
-  | "primary"
-  | "secondary"
-  | "success"
-  | "danger"
-  | "link"
-  | "premium";
+  "primary" | "secondary" | "success" | "danger" | "link" | "premium";
 
 export function DiscordButton({
   variant = "secondary",
