@@ -19,8 +19,7 @@ export const dashboardApi: string =
 // Workers static assets 設 drop-trailing-slash，帶斜線網址一律 308 到無斜線，
 // canonical 必須指向最終網址
 export function canonicalUrl(path: string) {
-  const clean =
-    path !== "/" && path.endsWith("/") ? path.slice(0, -1) : path;
+  const clean = path !== "/" && path.endsWith("/") ? path.slice(0, -1) : path;
 
   return `${domain}${clean}`;
 }

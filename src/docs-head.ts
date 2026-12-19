@@ -14,13 +14,20 @@ export function docsPageHead(
   faq?: StructuredData,
 ): HeadTag[] {
   const title =
-    page.data.seoTitle ?? `${page.data.title} - ${translator(locale)("YEE 式機器龍")}`;
+    page.data.seoTitle ??
+    `${page.data.title} - ${translator(locale)("YEE 式機器龍")}`;
 
   return [
     { tag: "title", children: title },
     { tag: "meta", attrs: { property: "og:title", content: title } },
     ...(trail.length > 1
-      ? [jsonLd(breadcrumbList(trail.map(({ url, data }) => ({ name: data.title, url }))))]
+      ? [
+          jsonLd(
+            breadcrumbList(
+              trail.map(({ url, data }) => ({ name: data.title, url })),
+            ),
+          ),
+        ]
       : []),
     ...(faq ? [jsonLd(faqPage(faq))] : []),
   ];

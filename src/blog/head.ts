@@ -34,10 +34,14 @@ export function blogPostHead(url: string, data: PostData): HeadTag[] {
 
   return [
     { tag: "meta", attrs: { property: "og:type", content: "article" } },
-    { tag: "meta", attrs: { property: "article:published_time", content: published } },
-    ...(data.tags ?? []).map(
-      (tag): HeadTag => ({ tag: "meta", attrs: { property: "article:tag", content: tag } }),
-    ),
+    {
+      tag: "meta",
+      attrs: { property: "article:published_time", content: published },
+    },
+    ...(data.tags ?? []).map((tag): HeadTag => ({
+      tag: "meta",
+      attrs: { property: "article:tag", content: tag },
+    })),
     jsonLd(posting),
   ];
 }

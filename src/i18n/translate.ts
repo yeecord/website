@@ -31,6 +31,7 @@ export function localized<T extends Partial<Record<Locale, unknown>>>(
   table: T,
   locale: Locale,
 ): NonNullable<T[typeof defaultLocale]> {
-  return (table[locale] ??
-    table[defaultLocale]) as NonNullable<T[typeof defaultLocale]>;
+  return (table[locale] ?? table[defaultLocale]) as NonNullable<
+    T[typeof defaultLocale]
+  >;
 }

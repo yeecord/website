@@ -7,11 +7,12 @@ export * from "./locales";
 
 // fumadocs' own UI keys are English source strings, so an empty preset leaves
 // them as they are
-export const uiPresets: Record<Locale, () => { name: string; value: object }> = {
-  "zh-tw": zhTW,
-  "zh-cn": zhCN,
-  en: () => ({ name: "English", value: {} }),
-};
+export const uiPresets: Record<Locale, () => { name: string; value: object }> =
+  {
+    "zh-tw": zhTW,
+    "zh-cn": zhCN,
+    en: () => ({ name: "English", value: {} }),
+  };
 
 export const i18n = defineI18n({
   languages: localeCodes,
