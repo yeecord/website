@@ -1,45 +1,51 @@
 ---
 title: 命令总览
 seoTitle: YEE 式机器龙命令列表
-description: YEE 式机器龙的所有斜杠命令，以及哪些命令可以在私信使用。
+description: 查找机器龙的命令、所需的服务器权限，以及哪些功能可以在私信里用
 index: true
 ---
 
-在输入框打 `/` 就会列出机器龙的命令，Discord 会提示每个参数的名称和说明，必填参数不填会直接拦下来。
+在 Discord 消息框里输入 `/`，再输入几个字就能查找命令
+
+例如输入 `/投票`，选择“发起投票”，就能打开[投票表单](./poll.mdx)
 
 <SlashCommand
   name="poll create"
-  description="输入 / 之后选择命令，Discord 会引导你填完参数"
+  description="发起投票，每人默认可投一票"
 />
 
-`&status` 这类不用带参数的 `&` 命令还能用，其他旧命令会回一张卡片，告诉你对应的斜杠命令是哪一个。详见[前缀命令还在](../whats-new.mdx#前缀命令还在)。
+在服务器里，`&status`、`&1a2b` 都还能直接用，其他命令可以查[新旧命令对照表](../whats-new.mdx#命令对照表)
 
 ## 在哪里可以用
 
-把机器龙 [安装到账号](../index.mdx#两种安装方式) 之后，标了「到处可用」的命令在私信、群组私信、任何服务器都能使用；其他命令只能在装了机器龙的服务器里用。
+把机器龙[安装到账号](../index.mdx#两种安装方式)后，标有“到处可用”的命令就能在私信、群组私信和任何服务器里使用
+
+其他命令只能在装了机器龙的服务器里用，例如你可以在私信里发起投票，但举办抽奖得回到服务器
 
 ## 服务器管理
 
-| 命令 | 说明 | 需要权限 |
+下表列出你使用命令时需要的权限，点击命令名称可以查看机器龙本身需要哪些权限
+
+| 命令 | 说明 | 你需要的权限 |
 | ---- | ---- | -------- |
 | [<Cmd name="auto-channels" />](./auto-channels.mdx) | 动态语音频道 | 管理频道 |
-| [<Cmd name="lock-channel" />](./lock-channel.mdx) | 密码锁定语音频道 | 管理频道 |
+| [<Cmd name="lock-channel" />](./lock-channel.mdx) | 给语音频道设置密码 | 管理频道 |
 | <Cmd name="afk-channel" /> | 设置 AFK 语音频道 | 管理服务器 |
-| [<Cmd name="clear" />](./clear.mdx) | 大量删除消息 | 管理消息 |
-| [<Cmd name="bot-fight" />](./bot-fight.mdx) | 机器人防御模式 | 封禁成员 |
-| [<Cmd name="auto-role" />](./auto-role.mdx) | 新成员自动身份组 | 管理身份组 |
-| [<Cmd name="role-menu" />](./role-menu.mdx) | 自助领取身份组菜单 | 管理身份组 |
+| [<Cmd name="clear" />](./clear.mdx) | 用 <Cmd name="clear add" /> 指定要删除的消息数量 | 管理消息 |
+| [<Cmd name="bot-fight" />](./bot-fight.mdx) | 防范广告和诈骗账号 | 封禁成员、管理消息 |
+| [<Cmd name="auto-role" />](./auto-role.mdx) | 自动为新成员分配指定的身份组 | 管理身份组 |
+| [<Cmd name="role-menu" />](./role-menu.mdx) | 让成员自己选择身份组 | 管理身份组 |
 | [<Cmd name="member-notification" />](./member-notification.mdx) | 成员加入／退出通知 | 管理服务器 |
 | [<Cmd name="form" />](./form.mdx) | 表单与回报系统 | 管理频道 |
-| <Cmd name="language" /> | 这个服务器要用的语言，有广东话 | 管理服务器 |
-| [<Cmd name="settings" />](./utility.mdx#服务器设置) | 这个服务器开了哪些功能、哪些需要处理 | 管理服务器 |
+| <Cmd name="language" /> | 设置机器龙在这个服务器使用的语言，也支持粤语 | 管理服务器 |
+| [<Cmd name="settings" />](./utility.mdx#服务器设置) | 查看已启用的功能和机器龙缺少的权限 | 管理服务器 |
 
 ## 活动
 
 | 命令 | 说明 | 到处可用 |
 | ---- | ---- | -------- |
-| [<Cmd name="poll" />](./poll.mdx) | 可设置匿名、开票和身份组权重的投票 | ✅ |
-| [<Cmd name="giveaway" />](./giveaway.mdx) | 创建、重发或提前结束抽奖 | |
+| [<Cmd name="poll" />](./poll.mdx) | 发起投票、设置匿名或导出结果 | ✅ |
+| [<Cmd name="giveaway" />](./giveaway.mdx) | 发起抽奖或提前开奖，默认需要“管理服务器”权限 | 仅限服务器 |
 
 ## 游戏
 
@@ -51,21 +57,21 @@ index: true
 
 ## 实用工具
 
-详细说明在 [实用小工具](./utility.mdx)。
+[实用小工具](./utility.mdx)里有各条命令的用法
 
 | 命令 | 说明 | 到处可用 |
 | ---- | ---- | -------- |
 | <Cmd name="status" /> | 机器人状态 | ✅ |
 | <Cmd name="guild" /> | 服务器信息 | |
-| <Cmd name="avatar" /> | 获取用户头像 | ✅ |
+| <Cmd name="avatar" /> | 查看自己或其他成员的头像 | ✅ |
 | <Cmd name="banner" /> | 获取用户横幅 | ✅ |
 | <Cmd name="quote" /> | 把消息做成名言图片 | |
 | <Cmd name="pick" /> | 帮你选一个答案 | ✅ |
 | <Cmd name="random" /> | 随机抽数字或语音频道成员 | ✅ |
 | <Cmd name="bullshit" /> | 道歉文、情书生成器 | ✅ |
 | <Cmd name="feedback" /> | 反馈问题或提供建议 | ✅ |
-| <Cmd name="delete-data" /> | 删除你的账号绑定、游戏数据和旧时代数据 | ✅ |
-| <Cmd name="help" /> | 按类别列出命令和以前的功能去向 | ✅ |
+| <Cmd name="delete-data" /> | 移除账号绑定、游戏和旧版数据 | ✅ |
+| <Cmd name="help" /> | 查询命令和旧功能的替代用法 | ✅ |
 
 ## 图片与趣味
 

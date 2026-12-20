@@ -1,0 +1,10 @@
+{
+  "zh-tw/docs/whats-new": "## [機器龍改版指南](https://yeecord.com/zh-tw/docs/whats-new)\n查舊指令現在怎麼用，確認哪些設定會保留，以及還沒結束的投票和抽獎要怎麼處理",
+  "zh-tw/docs/faq": "## [常見問題](https://yeecord.com/zh-tw/docs/faq)\n找不到機器龍的指令、改版後設定不一樣，或是歡迎訊息和身分組突然沒發出來，可以從這裡查原因",
+  "zh-tw/docs/commands/poll": "## [投票](https://yeecord.com/zh-tw/docs/commands/poll)\n在 Discord 辦單選、複選或匿名投票，設定何時開票、能不能改票，以及各身分組的一票抵幾票",
+  "zh-tw/docs/commands": "## [指令總覽](https://yeecord.com/zh-tw/docs/commands)\n查機器龍的指令、需要的伺服器權限，以及哪些功能可以在私訊裡用",
+  "zh-cn/docs/whats-new": "## [机器龙新版指南](https://yeecord.com/zh-cn/docs/whats-new)\n查看旧命令在新版中的用法，了解哪些设置会保留，以及还没结束的投票和抽奖会怎么处理",
+  "zh-cn/docs/faq": "## [常见问题](https://yeecord.com/zh-cn/docs/faq)\n找不到机器龙的命令、升级后设置变了，或是欢迎消息和新成员身份组没发出去，可以在这里排查",
+  "zh-cn/docs/commands/poll": "## [投票](https://yeecord.com/zh-cn/docs/commands/poll)\n在 Discord 发起单选、多选或匿名投票，设置何时开票、能不能改票，以及各身份组的一票算几票",
+  "zh-cn/docs/commands": "## [命令总览](https://yeecord.com/zh-cn/docs/commands)\n查找机器龙的命令、所需的服务器权限，以及哪些功能可以在私信里用"
+}
