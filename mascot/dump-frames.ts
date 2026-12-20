@@ -112,7 +112,9 @@ Object.assign(globalThis, {
 });
 
 const poses = {
-  idle: [0, 15, 30, 45, 60, 75, 90, 105, 120, 135, 150, 165, 180, 240, 244, 249],
+  idle: [
+    0, 15, 30, 45, 60, 75, 90, 105, 120, 135, 150, 165, 180, 240, 244, 249,
+  ],
   happy: [0, 3, 6, 10, 13, 16, 20, 24, 28, 32, 38, 43, 48, 58, 70, 82],
   stretch: [0, 3, 5, 8, 12, 18, 24, 30, 44, 56, 76, 96, 110, 130, 150, 162],
   run: [0, 3, 6, 9, 12, 15, 18, 21, 24, 27, 30, 33, 36, 39, 42, 48],
@@ -121,17 +123,24 @@ const poses = {
   dead: [0, 1, 2, 3, 4, 5, 6, 9, 12, 18, 24, 25, 27, 29, 31, 34],
 };
 
-const width = VIEW.width * 2, height = (VIEW.height + 60) * 2;
+const width = VIEW.width * 2,
+  height = (VIEW.height + 60) * 2;
 const [output = "out", before] = process.argv.slice(2);
 const compare = join(output, "../compare");
 const highlights: Record<string, number[]> = {
-  idle: [0, 90], happy: [6, 16], stretch: [12, 44], run: [6, 18],
-  jump: [8, 20], duck: [2, 12, 26], dead: [5, 18, 29],
+  idle: [0, 90],
+  happy: [6, 16],
+  stretch: [12, 44],
+  run: [6, 18],
+  jump: [8, 20],
+  duck: [2, 12, 26],
+  dead: [5, 18, 29],
 };
 const keyframes: string[] = [];
 
 function tile(index: number, name: string, frame: number, svg: string) {
-  const x = (index % 4) * VIEW.width, y = Math.floor(index / 4) * (VIEW.height + 60);
+  const x = (index % 4) * VIEW.width,
+    y = Math.floor(index / 4) * (VIEW.height + 60);
 
   return `<g transform="translate(${x} ${y})">
     <text x="16" y="36" font-size="24" font-family="monospace" fill="#354356">${name} · ${frame}f</text>
@@ -166,8 +175,16 @@ function sheet(file: string, tiles: string[]) {
 mkdirSync(output, { recursive: true });
 for (const [name, frames] of Object.entries(poses)) {
   const ctx = new Recorder();
-  const canvas = Object.assign(new EventTarget(), { clientWidth: VIEW.width, clientHeight: VIEW.height, getContext: () => ctx });
-  const player: MascotPlayer = Reflect.construct(MascotPlayer, [canvas, rig, VIEW]);
+  const canvas = Object.assign(new EventTarget(), {
+    clientWidth: VIEW.width,
+    clientHeight: VIEW.height,
+    getContext: () => ctx,
+  });
+  const player: MascotPlayer = Reflect.construct(MascotPlayer, [
+    canvas,
+    rig,
+    VIEW,
+  ]);
   const tiles: string[] = [];
 
   if (["jump", "duck", "dead"].includes(name)) {

@@ -9,10 +9,10 @@ export function jsonLd(data: object): HeadTag {
   return {
     tag: "script",
     attrs: { type: "application/ld+json" },
-    children: JSON.stringify({ "@context": "https://schema.org", ...data }).replaceAll(
-      "<",
-      "\\u003c",
-    ),
+    children: JSON.stringify({
+      "@context": "https://schema.org",
+      ...data,
+    }).replaceAll("<", "\\u003c"),
   };
 }
 

@@ -1,5 +1,11 @@
 import type { BaseLayoutProps } from "fumadocs-ui/layouts/shared";
-import { BookIcon, DownloadIcon, LayoutListIcon, PaletteIcon, SlidersHorizontalIcon } from "lucide-react";
+import {
+  BookIcon,
+  DownloadIcon,
+  LayoutListIcon,
+  PaletteIcon,
+  SlidersHorizontalIcon,
+} from "lucide-react";
 import { Lockup } from "~/components/Lockup";
 import { contentPath, staticPath, type Locale } from "~/i18n";
 import { translator } from "~/i18n/translate";

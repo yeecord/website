@@ -76,7 +76,11 @@ function OverrideRow({
   );
 }
 
-export function CommandPermissionsDemo({ locale = "zh-tw" }: { locale?: Locale }) {
+export function CommandPermissionsDemo({
+  locale = "zh-tw",
+}: {
+  locale?: Locale;
+}) {
   const t = localized(T, locale);
   const [step, setStep, pressing] = useLoop(t.steps.length);
 

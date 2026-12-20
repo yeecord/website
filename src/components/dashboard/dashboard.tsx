@@ -50,7 +50,12 @@ import {
   EmptyTitle,
 } from "~/components/ui/empty";
 import { Separator } from "~/components/ui/separator";
-import { Sheet, SheetContent, SheetHeader, SheetTitle } from "~/components/ui/sheet";
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+} from "~/components/ui/sheet";
 import {
   Sidebar,
   SidebarContent,
@@ -150,7 +155,9 @@ export function Dashboard({ locale }: { locale: Locale }) {
     setSlug(param("page"));
 
     try {
-      const token = new URLSearchParams(window.location.hash.slice(1)).get("token");
+      const token = new URLSearchParams(window.location.hash.slice(1)).get(
+        "token",
+      );
 
       if (token) {
         // The link from Discord works once, so it leaves the address bar and history at once.
@@ -174,7 +181,10 @@ export function Dashboard({ locale }: { locale: Locale }) {
         setView(
           !listed.ok && listed.code === "session_missing"
             ? { state: "signed-out", linkExpired: refusal !== null }
-            : { state: "unreachable", requestId: listed.ok ? null : listed.requestId },
+            : {
+                state: "unreachable",
+                requestId: listed.ok ? null : listed.requestId,
+              },
         );
         return;
       }
@@ -202,9 +212,17 @@ export function Dashboard({ locale }: { locale: Locale }) {
 
       const linkConflict = refusal === "session_conflict";
 
-      setView({ state: "signed-in", guilds, guild, panel: { state: "loading" }, linkConflict });
+      setView({
+        state: "signed-in",
+        guilds,
+        guild,
+        panel: { state: "loading" },
+        linkConflict,
+      });
 
-      const read = await get<List<GuildFeature>>(`/v1/guilds/${guild.id}/features`);
+      const read = await get<List<GuildFeature>>(
+        `/v1/guilds/${guild.id}/features`,
+      );
 
       if (!current()) {
         return;
@@ -225,7 +243,11 @@ export function Dashboard({ locale }: { locale: Locale }) {
             ? { state: "ready", features: read.body.data.filter(isFeature) }
             : read.ok
               ? { state: "refused", code: "internal_error" }
-              : { state: "refused", code: read.code, requestId: read.requestId },
+              : {
+                  state: "refused",
+                  code: read.code,
+                  requestId: read.requestId,
+                },
       });
     } catch {
       if (current()) {
@@ -278,7 +300,12 @@ export function Dashboard({ locale }: { locale: Locale }) {
   };
 
   const go = (target: string | null) => (event: MouseEvent<HTMLElement>) => {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.button === 1) {
+    if (
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.button === 1
+    ) {
       return;
     }
 
@@ -320,7 +347,10 @@ export function Dashboard({ locale }: { locale: Locale }) {
             title={t("沒有可以管理的伺服器")}
             body={t("這裡只列出你能管理、而且機器龍也在的伺服器。")}
           >
-            <a href={staticPath(locale, "/install")} className={buttonVariants()}>
+            <a
+              href={staticPath(locale, "/install")}
+              className={buttonVariants()}
+            >
               {t("安裝機器人")}
             </a>
           </Notice>
@@ -340,7 +370,12 @@ export function Dashboard({ locale }: { locale: Locale }) {
           onLogout={logout}
           logoutFailed={view.logoutFailed}
           switcher={
-            <GuildSwitcher t={t} guilds={view.guilds} current={view.guild} onOpen={open} />
+            <GuildSwitcher
+              t={t}
+              guilds={view.guilds}
+              current={view.guild}
+              onOpen={open}
+            />
           }
           nav={
             view.panel.state === "ready" ? (
@@ -349,13 +384,22 @@ export function Dashboard({ locale }: { locale: Locale }) {
           }
           loading={view.panel.state === "loading"}
           title={
-            view.panel.state === "ready" ? <PageTitle t={t} page={page} go={go} /> : null
+            view.panel.state === "ready" ? (
+              <PageTitle t={t} page={page} go={go} />
+            ) : null
           }
           panel={
             view.panel.state === "ready" && pageState
               ? {
                   title: t(pageState.page.label),
-                  body: <FeaturePanel key={`${view.guild?.id}/${pageState.page.slug}`} t={t} locale={locale} state={pageState} />,
+                  body: (
+                    <FeaturePanel
+                      key={`${view.guild?.id}/${pageState.page.slug}`}
+                      t={t}
+                      locale={locale}
+                      state={pageState}
+                    />
+                  ),
                   close: () => visit(null),
                 }
               : undefined
@@ -365,24 +409,34 @@ export function Dashboard({ locale }: { locale: Locale }) {
             <Alert>
               <CircleAlert className="text-destructive" />
               <AlertDescription>
-                {t("這個連結屬於另一個 Discord 帳號，所以沒有打開。要用它的話，先登出再按一次連結。")}
+                {t(
+                  "這個連結屬於另一個 Discord 帳號，所以沒有打開。要用它的話，先登出再按一次連結。",
+                )}
               </AlertDescription>
             </Alert>
           )}
-          {view.panel.state === "refused" && !isGuildRefusal(view.panel.code) && (
-            <Unreachable t={t} retry={load} requestId={view.panel.requestId} />
-          )}
-          {view.panel.state === "refused" && isGuildRefusal(view.panel.code) && (
-            <Notice
-              icon={<ShieldOff />}
-              title={
-                view.panel.code === "missing_manage_guild"
-                  ? t("你已經不能管理這個伺服器")
-                  : t("清單裡沒有這個伺服器")
-              }
-              body={t("清單只列出你能管理、而且機器龍也在的伺服器。重新登入會更新清單。")}
-            />
-          )}
+          {view.panel.state === "refused" &&
+            !isGuildRefusal(view.panel.code) && (
+              <Unreachable
+                t={t}
+                retry={load}
+                requestId={view.panel.requestId}
+              />
+            )}
+          {view.panel.state === "refused" &&
+            isGuildRefusal(view.panel.code) && (
+              <Notice
+                icon={<ShieldOff />}
+                title={
+                  view.panel.code === "missing_manage_guild"
+                    ? t("你已經不能管理這個伺服器")
+                    : t("清單裡沒有這個伺服器")
+                }
+                body={t(
+                  "清單只列出你能管理、而且機器龍也在的伺服器。重新登入會更新清單。",
+                )}
+              />
+            )}
           {view.panel.state === "ready" && view.guild && (
             <Overview
               key={view.guild.id}
@@ -434,7 +488,10 @@ function Shell({
     <SidebarProvider>
       <Sidebar>
         <SidebarHeader>
-          <a href={home} className="flex items-center gap-2.5 rounded-md px-2 py-1.5">
+          <a
+            href={home}
+            className="flex items-center gap-2.5 rounded-md px-2 py-1.5"
+          >
             <Lockup />
           </a>
           {switcher ?? <SidebarMenuSkeleton showIcon />}
@@ -492,11 +549,17 @@ function Shell({
       <SidebarInset className="flex-row">
         <div className="flex min-w-0 flex-1 flex-col">
           <header className="flex h-12 shrink-0 items-center gap-2 px-4 lg:px-6">
-            <SidebarTrigger className="-ml-1 md:hidden" aria-label={t("所有功能")} />
+            <SidebarTrigger
+              className="-ml-1 md:hidden"
+              aria-label={t("所有功能")}
+            />
             <Separator orientation="vertical" className="mr-1 h-4 md:hidden" />
             {title}
           </header>
-          <section aria-live="polite" className="flex flex-1 flex-col px-4 pt-2 pb-16 lg:px-6">
+          <section
+            aria-live="polite"
+            className="flex flex-1 flex-col px-4 pt-2 pb-16 lg:px-6"
+          >
             <div className="motion-stagger mx-auto flex w-full max-w-3xl flex-col gap-6">
               {loading ? <PanelSkeleton /> : children}
             </div>
@@ -508,7 +571,15 @@ function Shell({
   );
 }
 
-function PageTitle({ t, page, go }: { t: Translate; page: FeaturePage | undefined; go: Go }) {
+function PageTitle({
+  t,
+  page,
+  go,
+}: {
+  t: Translate;
+  page: FeaturePage | undefined;
+  go: Go;
+}) {
   return (
     <div className="flex min-w-0 flex-1 items-center gap-3">
       <h2 className="sr-only">{t(page?.label ?? "總覽")}</h2>
@@ -517,7 +588,9 @@ function PageTitle({ t, page, go }: { t: Translate; page: FeaturePage | undefine
           {page ? (
             <>
               <BreadcrumbItem className="max-sm:hidden">
-                <BreadcrumbLink render={<a href={pageHref(null)} onClick={go(null)} />}>
+                <BreadcrumbLink
+                  render={<a href={pageHref(null)} onClick={go(null)} />}
+                >
                   {t("總覽")}
                 </BreadcrumbLink>
               </BreadcrumbItem>
@@ -592,7 +665,11 @@ function GuildSwitcher({
                 }}
               >
                 {guilds.map((guild) => (
-                  <DropdownMenuRadioItem key={guild.id} value={guild.id} closeOnClick>
+                  <DropdownMenuRadioItem
+                    key={guild.id}
+                    value={guild.id}
+                    closeOnClick
+                  >
                     <GuildIcon guild={guild} />
                     <span className="truncate">{guild.name}</span>
                   </DropdownMenuRadioItem>
@@ -657,7 +734,9 @@ function PageNav({
               <span>{t("總覽")}</span>
             </SidebarMenuButton>
             {failing > 0 && (
-              <SidebarMenuBadge className="text-destructive">{failing}</SidebarMenuBadge>
+              <SidebarMenuBadge className="text-destructive">
+                {failing}
+              </SidebarMenuBadge>
             )}
           </SidebarMenuItem>
         </SidebarMenu>
@@ -668,14 +747,22 @@ function PageNav({
           <SidebarMenu>
             {group.pages.map((page) => {
               const failing =
-                states.find((state) => state.page === page)?.status === "failing";
+                states.find((state) => state.page === page)?.status ===
+                "failing";
 
               return (
                 <SidebarMenuItem key={page.slug}>
                   <SidebarMenuButton
                     isActive={page === current}
-                    className={cn(failing && "text-destructive hover:text-destructive")}
-                    render={<a href={pageHref(page.slug)} onClick={visit(page.slug)} />}
+                    className={cn(
+                      failing && "text-destructive hover:text-destructive",
+                    )}
+                    render={
+                      <a
+                        href={pageHref(page.slug)}
+                        onClick={visit(page.slug)}
+                      />
+                    }
                   >
                     <span>{t(page.label)}</span>
                     {failing && <span className="sr-only">{t("要處理")}</span>}
@@ -707,14 +794,18 @@ function Overview({
 }) {
   const describe = describer(t, locale);
   const failing = states.filter((state) => state.status === "failing");
-  const enabled = states.filter((state) => state.status !== "not_configured").length;
+  const enabled = states.filter(
+    (state) => state.status !== "not_configured",
+  ).length;
 
   return (
     <>
       <div className="flex flex-col gap-0.5">
         <h1 className="font-semibold text-2xl tracking-tight">{guild.name}</h1>
         <p className="text-muted-foreground text-sm">
-          {enabled > 0 ? fill(t("已啟用 {count} 項功能"), { count: enabled }) : t("還沒啟用任何功能")}
+          {enabled > 0
+            ? fill(t("已啟用 {count} 項功能"), { count: enabled })
+            : t("還沒啟用任何功能")}
         </p>
       </div>
       {failing.map((state) => (
@@ -728,13 +819,20 @@ function Overview({
         </a>
       ))}
       {groups.map((group) => (
-        <section key={group.label} aria-label={t(group.label)} className="flex flex-col gap-2">
+        <section
+          key={group.label}
+          aria-label={t(group.label)}
+          className="flex flex-col gap-2"
+        >
           <h2 className="font-semibold text-sm">{t(group.label)}</h2>
           <div className="flex flex-col rounded-xl border bg-card p-1">
             {group.pages.map((page) => {
               const state = states.find((state) => state.page === page);
               const status = state?.status ?? "not_configured";
-              const value = state?.feature && status !== "not_configured" ? describe.value(state.feature) : undefined;
+              const value =
+                state?.feature && status !== "not_configured"
+                  ? describe.value(state.feature)
+                  : undefined;
 
               return (
                 <a
@@ -748,12 +846,18 @@ function Overview({
                   <span
                     className={cn(
                       "truncate max-sm:hidden",
-                      value ? "text-muted-foreground" : "text-muted-foreground/70",
+                      value
+                        ? "text-muted-foreground"
+                        : "text-muted-foreground/70",
                     )}
                   >
                     {value ?? t(page.blurb)}
                   </span>
-                  <StatusText t={t} status={status} className="justify-self-end" />
+                  <StatusText
+                    t={t}
+                    status={status}
+                    className="justify-self-end"
+                  />
                 </a>
               );
             })}
@@ -781,17 +885,28 @@ function Problem({
 }
 
 /** One feature's settings, or how to set it up, shown in the side panel. */
-function FeaturePanel({ t, locale, state }: { t: Translate; locale: Locale; state: PageState }) {
+function FeaturePanel({
+  t,
+  locale,
+  state,
+}: {
+  t: Translate;
+  locale: Locale;
+  state: PageState;
+}) {
   const describe = describer(t, locale);
   const { feature, status, command, page } = state;
-  const settings = feature && status !== "not_configured" ? describe.settings(feature) : [];
+  const settings =
+    feature && status !== "not_configured" ? describe.settings(feature) : [];
 
   if (status === "not_configured") {
     return (
       <div className="flex flex-col gap-3 text-sm leading-relaxed">
         <p>{t(page.blurb)}</p>
         <p className="text-muted-foreground">
-          {fill(t("在 Discord 用 {command} 開始設定"), { command: <Command name={command} /> })}
+          {fill(t("在 Discord 用 {command} 開始設定"), {
+            command: <Command name={command} />,
+          })}
         </p>
       </div>
     );
@@ -799,7 +914,9 @@ function FeaturePanel({ t, locale, state }: { t: Translate; locale: Locale; stat
 
   return (
     <div className="flex flex-col gap-4 text-sm">
-      {status === "failing" && <Problem t={t} describe={describe} state={state} />}
+      {status === "failing" && (
+        <Problem t={t} describe={describe} state={state} />
+      )}
       {feature && (
         <div className="rounded-xl border bg-card p-4">
           {settings.length > 0 ? (
@@ -817,7 +934,9 @@ function FeaturePanel({ t, locale, state }: { t: Translate; locale: Locale; stat
         </div>
       )}
       <p className="text-muted-foreground leading-relaxed">
-        {fill(t("在 Discord 用 {command} 修改設定"), { command: <Command name={command} /> })}
+        {fill(t("在 Discord 用 {command} 修改設定"), {
+          command: <Command name={command} />,
+        })}
       </p>
     </div>
   );
@@ -847,11 +966,18 @@ function SidePanel({ t, panel }: { t: Translate; panel: Docked }) {
     >
       <header className="flex h-12 shrink-0 items-center gap-2 pr-2 pl-5">
         <h2 className="min-w-0 flex-1 truncate font-semibold">{panel.title}</h2>
-        <Button variant="ghost" size="icon-sm" aria-label={t("關閉")} onClick={panel.close}>
+        <Button
+          variant="ghost"
+          size="icon-sm"
+          aria-label={t("關閉")}
+          onClick={panel.close}
+        >
           <X />
         </Button>
       </header>
-      <div className="min-h-0 flex-1 overflow-y-auto px-5 pt-1 pb-6">{panel.body}</div>
+      <div className="min-h-0 flex-1 overflow-y-auto px-5 pt-1 pb-6">
+        {panel.body}
+      </div>
     </aside>
   );
 }
@@ -883,14 +1009,19 @@ function Unreachable({
   requestId?: string | null;
 }) {
   return (
-    <Notice icon={<ServerOff />} title={t("暫時連不上機器龍")} body={t("稍後再重新整理一次。")}>
+    <Notice
+      icon={<ServerOff />}
+      title={t("暫時連不上機器龍")}
+      body={t("稍後再重新整理一次。")}
+    >
       <Button variant="outline" onClick={retry}>
         <RotateCw />
         {t("再試一次")}
       </Button>
       {requestId && (
         <p className="text-muted-foreground text-xs">
-          {t("回報問題時附上")} <code className="select-all font-mono">{requestId}</code>
+          {t("回報問題時附上")}{" "}
+          <code className="select-all font-mono">{requestId}</code>
         </p>
       )}
     </Notice>
