@@ -14,7 +14,11 @@ export function InstallPage({ locale }: { locale: Locale }) {
     <HomeLayout {...baseOptions(locale)}>
       <main className="overflow-x-clip">
         <div className="relative mx-auto w-full max-w-4xl px-4 pt-12 pb-24">
-          <Cloud kind="wide" width={150} className="top-6 left-[1%] max-sm:w-20" />
+          <Cloud
+            kind="wide"
+            width={150}
+            className="top-6 left-[1%] max-sm:w-20"
+          />
           <Cloud
             kind="wide"
             width={190}
@@ -53,11 +57,7 @@ export function InstallPage({ locale }: { locale: Locale }) {
           <InstallPicker locale={locale} />
         </div>
         <GroundBand className="h-28">
-          <Plant
-            kind="sapling"
-            height={48}
-            className="top-6 left-[10%]"
-          />
+          <Plant kind="sapling" height={48} className="top-6 left-[10%]" />
           <Plant
             kind="bush"
             height={38}

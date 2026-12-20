@@ -1,7 +1,8 @@
 import { HomePage } from "~/home/page";
+import { defaultLocale } from "~/i18n";
 
 export default function Home() {
-  return <HomePage locale="zh-tw" />;
+  return <HomePage locale={defaultLocale} />;
 }
 
 export function getConfig() {

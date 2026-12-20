@@ -72,7 +72,8 @@ export function BranchReplay() {
     <figure className="not-prose @container my-6 rounded-2xl border bg-card px-3 py-4 text-sm text-card-foreground tabular-nums sm:p-6">
       <figcaption className="sr-only">
         新分支從 {history.split} 到 {monthLabel(months[months.length - 1].date)}
-        的每月 commit 數和里程碑，共 {formatter.format(history.commits)} 次 commit
+        的每月 commit 數和里程碑，共 {formatter.format(history.commits)} 次
+        commit
       </figcaption>
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs @xs:text-sm">
         <div aria-hidden="true">

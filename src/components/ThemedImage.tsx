@@ -11,7 +11,11 @@ export function ThemedImage({
   return (
     <>
       <img src={light} {...props} className={cn("dark:hidden", className)} />
-      <img src={dark} {...props} className={cn("hidden dark:block", className)} />
+      <img
+        src={dark}
+        {...props}
+        className={cn("hidden dark:block", className)}
+      />
     </>
   );
 }

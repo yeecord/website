@@ -52,7 +52,8 @@ function Scene({
         flexDirection: "column",
         width: "100%",
         height: "100%",
-        backgroundImage: "linear-gradient(180deg, #0d1524, #101a26 60%, #13201a)",
+        backgroundImage:
+          "linear-gradient(180deg, #0d1524, #101a26 60%, #13201a)",
         color: "white",
         overflow: "hidden",
         position: "relative",

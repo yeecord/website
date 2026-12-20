@@ -1,5 +1,6 @@
 import type { HeadTag } from "fumapress";
-import { blogAuthors, canonicalUrl, domain } from "~/config";
+import { blogAuthors, canonicalUrl } from "~/config";
+import { jsonLd, organization } from "~/schema-org";
 
 type PostData = {
   title: string;
@@ -16,7 +17,6 @@ export function blogPostHead(url: string, data: PostData): HeadTag[] {
   const authors = data.authors.flatMap((author) => blogAuthors[author] ?? []);
   // https://developers.google.com/search/docs/appearance/structured-data/article
   const posting = {
-    "@context": "https://schema.org",
     "@type": "BlogPosting",
     headline: data.title,
     description: data.description,
@@ -28,25 +28,20 @@ export function blogPostHead(url: string, data: PostData): HeadTag[] {
       name: author.name,
       url: author.url,
     })),
-    publisher: {
-      "@type": "Organization",
-      name: "Yeecord",
-      logo: { "@type": "ImageObject", url: `${domain}/icon.png` },
-    },
+    publisher: organization,
     keywords: data.tags,
   };
 
   return [
     { tag: "meta", attrs: { property: "og:type", content: "article" } },
-    { tag: "meta", attrs: { property: "article:published_time", content: published } },
-    ...(data.tags ?? []).map(
-      (tag): HeadTag => ({ tag: "meta", attrs: { property: "article:tag", content: tag } }),
-    ),
     {
-      tag: "script",
-      attrs: { type: "application/ld+json" },
-      // `<` escaped so no field can close the script element.
-      children: JSON.stringify(posting).replaceAll("<", "\\u003c"),
+      tag: "meta",
+      attrs: { property: "article:published_time", content: published },
     },
+    ...(data.tags ?? []).map((tag): HeadTag => ({
+      tag: "meta",
+      attrs: { property: "article:tag", content: tag },
+    })),
+    jsonLd(posting),
   ];
 }

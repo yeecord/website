@@ -15,7 +15,10 @@ export function LoginPage({ locale }: { locale: Locale }) {
     <main className="grid min-h-svh lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
       <div className="flex flex-col px-6 py-8 sm:px-12">
         <div className="flex items-center justify-between gap-4">
-          <a href={staticPath(locale)} className={`flex items-center gap-2.5 ${link}`}>
+          <a
+            href={staticPath(locale)}
+            className={`flex items-center gap-2.5 ${link}`}
+          >
             <Lockup />
           </a>
           <PreferencesMenu
@@ -34,7 +37,10 @@ export function LoginPage({ locale }: { locale: Locale }) {
           </div>
         </div>
         <nav className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
-          <a href={staticPath(locale)} className={`inline-flex items-center gap-1.5 ${link}`}>
+          <a
+            href={staticPath(locale)}
+            className={`inline-flex items-center gap-1.5 ${link}`}
+          >
             <ArrowLeft className="size-4" aria-hidden />
             {t("回到官網")}
           </a>
@@ -46,7 +52,11 @@ export function LoginPage({ locale }: { locale: Locale }) {
           </a>
         </nav>
       </div>
-      <div aria-hidden inert className="flex items-center justify-center bg-sidebar p-12 max-lg:hidden">
+      <div
+        aria-hidden
+        inert
+        className="flex items-center justify-center bg-sidebar p-12 max-lg:hidden"
+      >
         <LoginPreview locale={locale} />
       </div>
     </main>

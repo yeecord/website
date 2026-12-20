@@ -46,15 +46,24 @@ export function PreferencesMenu({
 
     const { pathname, search } = window.location;
     const [, first = "", ...rest] = pathname.split("/");
-    const page = localeCodes.some((code) => code === first) ? `/${rest.join("/")}` : pathname;
+    const page = localeCodes.some((code) => code === first)
+      ? `/${rest.join("/")}`
+      : pathname;
 
-    window.location.assign(`${staticPath(next, page === "/" ? "" : page)}${search}`);
+    window.location.assign(
+      `${staticPath(next, page === "/" ? "" : page)}${search}`,
+    );
   };
 
   return (
     <DropdownMenu>
       <DropdownMenuTrigger render={trigger} />
-      <DropdownMenuContent side={side} align="end" sideOffset={6} className="min-w-48">
+      <DropdownMenuContent
+        side={side}
+        align="end"
+        sideOffset={6}
+        className="min-w-48"
+      >
         <DropdownMenuGroup>
           <DropdownMenuLabel>{t("主題")}</DropdownMenuLabel>
           <DropdownMenuRadioGroup value={theme} onValueChange={setTheme}>

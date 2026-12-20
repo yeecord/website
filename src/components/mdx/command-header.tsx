@@ -33,7 +33,15 @@ const labels = {
   },
 };
 
-function Row({ icon, label, items }: { icon: ReactNode; label: string; items: string[] }) {
+function Row({
+  icon,
+  label,
+  items,
+}: {
+  icon: ReactNode;
+  label: string;
+  items: string[];
+}) {
   return (
     <div className="flex flex-wrap items-center gap-2 px-4 py-2.5">
       <span className="flex w-28 shrink-0 items-center gap-2 text-fd-muted-foreground [&_svg]:size-4">
@@ -55,7 +63,8 @@ function Row({ icon, label, items }: { icon: ReactNode; label: string; items: st
 }
 
 export function createCommandHeader(locale: Locale, slug?: string) {
-  const t = locale in labels ? labels[locale as keyof typeof labels] : labels["zh-tw"];
+  const t =
+    locale in labels ? labels[locale as keyof typeof labels] : labels["zh-tw"];
 
   return function CommandHeader({
     name = slug,

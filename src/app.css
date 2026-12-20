@@ -3,10 +3,14 @@
 /* Hallmark · dropped the hand-built demo server and the owners' quotes · each hour now shows the docs' own demo of one feature, which tracks the bot's real replies */
 /* waive 48, 7a, 22, 24b in the .discord-* rules · they copy Discord's own colours and spacing so the demos read as Discord */
 @import "tailwindcss";
+
 @import "tw-animate-css";
 @import "fumadocs-ui/css/neutral.css";
 @import "fumadocs-ui/css/preset.css";
 @import "fumapress/css/preset.css";
+
+/* 視窗不高的筆電（1366×768、1536×864）把首屏縮到一個畫面內 */
+@custom-variant short (@media (max-height: 880px));
 
 @theme {
   --color-discord-blurple: #5865f2;
@@ -99,8 +103,8 @@
   font-display: swap;
   unicode-range:
     U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
-    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
-    U+2212, U+2215, U+FEFF, U+FFFD;
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
 }
 
 @font-face {
@@ -111,8 +115,8 @@
   font-display: swap;
   unicode-range:
     U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
-    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
-    U+2212, U+2215, U+FEFF, U+FFFD;
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
 }
 
 @font-face {
@@ -123,8 +127,8 @@
   font-display: swap;
   unicode-range:
     U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
-    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
-    U+2212, U+2215, U+FEFF, U+FFFD;
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
 }
 
 @font-face {
@@ -135,8 +139,8 @@
   font-display: swap;
   unicode-range:
     U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
-    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
-    U+2212, U+2215, U+FEFF, U+FFFD;
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
 }
 
 /* Discord 設定裡的「深色」主題（CSS 叫 darker）的色票，數值量自 Discord 網頁版，
@@ -146,7 +150,8 @@
     "Yeecord Sans", "PingFang TC", "Microsoft JhengHei", "微軟正黑體",
     "Noto Sans TC", "Noto Sans CJK TC", "Helvetica Neue", Arial, sans-serif;
   --font-discord-mono:
-    "gg mono", "Source Code Pro", Consolas, Menlo, Monaco, "Courier New", monospace;
+    "gg mono", "Source Code Pro", Consolas, Menlo, Monaco, "Courier New",
+    monospace;
   --color-discord-bg: #1a1a1e;
   --color-discord-embed: #121214;
   --color-discord-chip: #202024;
@@ -641,7 +646,6 @@ button.discord-button:active:not([aria-disabled="true"]),
       opacity: 0.25;
     }
   }
-
 }
 
 .prose {
@@ -659,7 +663,9 @@ button.discord-button:active:not([aria-disabled="true"]),
   padding: --spacing(3) --spacing(6);
   font-weight: var(--font-weight-bold);
   cursor: pointer;
-  transition: transform 0.1s ease-out, box-shadow 0.1s ease-out;
+  transition:
+    transform 0.1s ease-out,
+    box-shadow 0.1s ease-out;
 }
 
 @media (width < 40rem) {
@@ -686,7 +692,11 @@ button.discord-button:active:not([aria-disabled="true"]),
   );
   color: var(--color-fd-foreground);
   box-shadow: 0 4px 0
-    color-mix(in oklab, var(--color-fd-foreground) 28%, var(--color-fd-background));
+    color-mix(
+      in oklab,
+      var(--color-fd-foreground) 28%,
+      var(--color-fd-background)
+    );
 }
 
 .btn-chunky:focus-visible,
@@ -700,7 +710,6 @@ button.discord-button:active:not([aria-disabled="true"]),
   transform: translateY(4px);
   box-shadow: 0 0 0 transparent;
 }
-
 
 #nd-home-layout li > a {
   @apply mx-0;
@@ -745,5 +754,403 @@ button.discord-button:active:not([aria-disabled="true"]),
     .motion-stagger > * {
       animation-name: motion-fade;
     }
+  }
+}
+
+/* 首頁「機器龍的一天」：天色、太陽、月亮、山丘和跑步的恐龍都跟著整段的捲動走，不用 JS。
+   各天色斷點對齊固定舞台與夜晚章節的比例，讓每個時段永遠落在正確的天色上；
+   不支援捲動動畫的瀏覽器隱藏固定的天空，改由整段背景從早上漸層到晚上 */
+.day-journey {
+  background: linear-gradient(
+    var(--color-day-morning-bottom),
+    var(--color-day-noon-bottom) 28%,
+    var(--color-day-dusk-bottom) 58%,
+    var(--color-day-night-top) 74%
+  );
+}
+
+.dark .day-journey {
+  background: linear-gradient(
+    var(--color-day-dim-morning-bottom),
+    var(--color-day-dim-noon-bottom) 28%,
+    var(--color-day-dim-dusk-bottom) 58%,
+    var(--color-day-night-top) 74%
+  );
+}
+
+.day-sky {
+  display: none;
+  --village-w: 11rem;
+
+  @media (width >= 40rem) {
+    --village-w: 24rem;
+  }
+}
+
+/* 寬螢幕固定舞台內的文案與示範卡片切換：只動 transform、opacity、filter，
+   並用 2px blur 銜接狀態轉換。標題區保留在輔助樹裡讓螢幕閱讀器與 SEO 讀得到，
+   互動示範卡片則在非作用中時加上 visibility: hidden，避免鍵盤焦點落到隱藏按鈕或卡片互疊露底 */
+@media (min-width: 48rem) and (prefers-reduced-motion: no-preference) {
+  .hour-panel-copy {
+    transition:
+      opacity 240ms var(--ease-out),
+      transform 280ms var(--ease-out),
+      filter 240ms var(--ease-out);
+  }
+
+  .hour-panel-demo {
+    transition:
+      opacity 240ms var(--ease-out),
+      transform 280ms var(--ease-out),
+      filter 240ms var(--ease-out),
+      visibility 0s linear 240ms;
+  }
+
+  .hour-panel[data-state="active"] {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0px);
+    pointer-events: auto;
+  }
+
+  .hour-panel-demo[data-state="active"] {
+    visibility: visible;
+    transition:
+      opacity 240ms var(--ease-out),
+      transform 280ms var(--ease-out),
+      filter 240ms var(--ease-out),
+      visibility 0s linear 0s;
+  }
+
+  .hour-panel[data-state="past"] {
+    opacity: 0;
+    transform: translateY(-14px) scale(0.975);
+    filter: blur(2px);
+    pointer-events: none;
+  }
+
+  .hour-panel[data-state="future"] {
+    opacity: 0;
+    transform: translateY(14px) scale(0.975);
+    filter: blur(2px);
+    pointer-events: none;
+  }
+
+  .hour-panel-demo[data-state="past"],
+  .hour-panel-demo[data-state="future"] {
+    visibility: hidden;
+  }
+}
+
+@supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
+  .day-journey,
+  .dark .day-journey {
+    background: none;
+    view-timeline: --day block;
+  }
+
+  .day-sky {
+    display: block;
+  }
+
+  .day-sky [data-sky] {
+    animation: auto linear both;
+    animation-timeline: --day;
+    animation-range: contain 0% contain 100%;
+  }
+
+  .day-sky [data-sky="noon"] {
+    animation-name: day-noon;
+  }
+
+  .day-sky [data-sky="dusk"] {
+    animation-name: day-dusk;
+  }
+
+  .day-sky [data-sky="night"] {
+    animation-name: day-night;
+  }
+
+  .day-sky [data-sky="shade"] {
+    animation-name: day-shade;
+  }
+
+  .day-sky [data-sky="sun"] {
+    animation-name: day-sun;
+  }
+
+  .day-sky [data-sky="moon"] {
+    animation-name: day-moon;
+  }
+
+  .day-sky [data-sky="stars-late"] {
+    animation-name: day-stars-late;
+  }
+
+  .day-sky [data-sky="hills"] {
+    animation-name: day-hills;
+  }
+
+  .day-sky [data-sky="dino"] {
+    animation-name: day-dino;
+  }
+
+  .day-sky [data-sky="dino-run"] {
+    animation-name: day-dino-run;
+  }
+
+  .day-sky [data-sky="dino-home"] {
+    animation-name: day-dino-home;
+  }
+
+  .day-sky [data-sky="village"] {
+    animation-name: day-village;
+  }
+
+  .day-sky [data-sky="window"] {
+    animation-name: day-window;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .day-sky
+      :is(
+        [data-sky="sun"],
+        [data-sky="moon"],
+        [data-sky="hills"],
+        [data-sky="dino"]
+      ) {
+      animation: none;
+    }
+
+    .day-sky [data-sky="sun"] {
+      translate: 70vw 0;
+    }
+
+    .day-sky [data-sky="dino"] {
+      translate: 12vw 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .day-journey [data-dawn-opener] {
+      animation: dawn-enter auto linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 40%;
+    }
+  }
+
+  /* 窄螢幕不使用固定舞台，改以細緻的捲動位移與縮放帶出各時段示範 */
+  @media (prefers-reduced-motion: no-preference) and (width < 48rem) {
+    .day-journey :is([data-mobile-card], [data-night-stage]) {
+      animation: mobile-card-enter auto linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 36%;
+    }
+  }
+}
+
+/* 天色斷點對齊新版章節比例（785svh）：07–10 早晨、12–15 正午、18 黃昏、21 固定戰鬥與村莊結尾夜晚 */
+@keyframes day-noon {
+  0%,
+  16% {
+    opacity: 0;
+  }
+  26%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes day-dusk {
+  0%,
+  38% {
+    opacity: 0;
+  }
+  43%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes day-night {
+  0%,
+  52% {
+    opacity: 0;
+  }
+  62%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes day-shade {
+  0%,
+  38% {
+    filter: brightness(1);
+  }
+  62%,
+  100% {
+    filter: brightness(0.45);
+  }
+}
+
+/* 太陽沿著拋物線從左邊升起，正午在頂點，傍晚在 18:00 末段落下 */
+@keyframes day-sun {
+  0% {
+    translate: -6vw 4vh;
+    opacity: 1;
+  }
+  15% {
+    translate: 18vw -2vh;
+  }
+  30% {
+    translate: 44vw -5vh;
+  }
+  45% {
+    translate: 74vw 1vh;
+    opacity: 1;
+  }
+  55%,
+  100% {
+    translate: 94vw 10vh;
+    opacity: 0;
+  }
+}
+
+/* 入夜時月亮隨捲動緩緩升起就位 */
+@keyframes day-moon {
+  0%,
+  54% {
+    translate: 0 28px;
+    opacity: 0;
+  }
+  66%,
+  100% {
+    translate: 0 0;
+    opacity: 1;
+  }
+}
+
+@keyframes day-stars-late {
+  0%,
+  80% {
+    opacity: 0;
+  }
+  96%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes day-hills {
+  to {
+    translate: -33% 0;
+  }
+}
+
+/* 跑步的恐龍在進入結尾村莊前跑完退場，把畫面交給趴著睡覺的恐龍 */
+@keyframes day-dino {
+  0% {
+    translate: -14vw 0;
+  }
+  86%,
+  100% {
+    translate: calc(96vw - var(--village-w) - 100%) 0;
+  }
+}
+
+@keyframes day-dino-run {
+  0%,
+  85% {
+    opacity: 1;
+  }
+  87%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes day-dino-home {
+  0%,
+  85% {
+    opacity: 0;
+  }
+  87%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes day-village {
+  0%,
+  58% {
+    opacity: 0;
+    translate: 0 16px;
+  }
+  68%,
+  100% {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes day-window {
+  0%,
+  78% {
+    opacity: 0;
+  }
+  86%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes dawn-enter {
+  from {
+    opacity: 0.25;
+    transform: translateY(18px);
+  }
+}
+
+@keyframes mobile-card-enter {
+  from {
+    opacity: 0.35;
+    transform: translateY(22px) scale(0.98);
+  }
+}
+
+/* 首頁標題逐字從下方切入，副標和按鈕接在後面出現 */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-rise {
+    animation: hero-rise 720ms cubic-bezier(0.23, 1, 0.32, 1) both;
+    animation-delay: calc(var(--i) * 45ms + 80ms);
+  }
+
+  .hero-follow {
+    animation: hero-follow 560ms cubic-bezier(0.23, 1, 0.32, 1) both;
+    animation-delay: 620ms;
+  }
+
+  .hero-follow + .hero-follow {
+    animation-delay: 720ms;
+  }
+}
+
+@keyframes hero-rise {
+  from {
+    transform: translateY(110%);
+  }
+}
+
+@keyframes hero-follow {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@keyframes server-marquee {
+  to {
+    transform: translateX(-100%);
   }
 }

@@ -3,6 +3,7 @@ import type { FC } from "react";
 import { BrandingPage } from "~/branding/page";
 import { embedLink, embedRoute } from "~/component-embed";
 import { canonicalUrl, domain } from "~/config";
+import { homeGraph, jsonLd } from "~/schema-org";
 import { DashboardPage } from "~/dashboard/page";
 import { HomePage } from "~/home/page";
 import {
@@ -21,20 +22,23 @@ const pages = [
   {
     path: "/",
     component: HomePage,
-    title: "Yeecord - 萬中選一的 Discord 機器人",
-    description: "YEE 式機器龍用全中文介面提供抽獎、身分組和動態語音，已有 35 萬個伺服器安裝",
+    title: "YEE 式機器龍｜Discord 管理與小遊戲機器人",
+    description:
+      "YEE 式機器龍是免費的 Discord 機器人，身分組選單、動態語音、歡迎訊息、抽獎和投票幫你管好伺服器，還能和群友組隊打鳶妖冒險。已有 35 萬個伺服器安裝。",
   },
   {
     path: "/install",
     component: InstallPage,
     title: "安裝 YEE 式機器龍",
-    description: "權限自己勾，勾多少拿多少。也可以裝到自己的帳號上，私訊和任何伺服器都能用。",
+    description:
+      "權限自己勾，勾多少拿多少。也可以裝到自己的帳號上，私訊和任何伺服器都能用。",
   },
   {
     path: "/branding",
     component: BrandingPage,
     title: "YEE 式機器龍品牌素材",
-    description: "下載 YEE 式機器龍的頭像、字標和角色圖，也看看配色、各環境的版本和使用規範。",
+    description:
+      "下載 YEE 式機器龍的頭像、字標和角色圖，也看看配色、各環境的版本和使用規範。",
   },
   {
     path: "/dashboard",
@@ -90,19 +94,33 @@ export function staticPageHead(path: string): HeadTag[] | undefined {
     { tag: "title", children: title },
     { tag: "meta", attrs: { name: "description", content: description } },
     { tag: "meta", attrs: { property: "og:title", content: title } },
-    { tag: "meta", attrs: { property: "og:description", content: description } },
+    {
+      tag: "meta",
+      attrs: { property: "og:description", content: description },
+    },
     { tag: "meta", attrs: { property: "og:image", content: siteImage } },
     { tag: "link", attrs: { rel: "canonical", href: canonical } },
     { tag: "meta", attrs: { property: "og:url", content: canonical } },
     ...localeCodes.map((code): HeadTag => ({
       tag: "link",
-      attrs: { rel: "alternate", hreflang: locales[code].hreflang, href: href(code) },
+      attrs: {
+        rel: "alternate",
+        hreflang: locales[code].hreflang,
+        href: href(code),
+      },
     })),
     {
       tag: "link",
-      attrs: { rel: "alternate", hreflang: "x-default", href: href(defaultLocale) },
+      attrs: {
+        rel: "alternate",
+        hreflang: "x-default",
+        href: href(defaultLocale),
+      },
     },
     embedLink(staticPath(locale, page.path === "/" ? "" : page.path)),
+    ...(page.path === "/"
+      ? [jsonLd(homeGraph(locale, canonical, description))]
+      : []),
   ];
 }
 
@@ -113,11 +131,22 @@ export function staticPageHead(path: string): HeadTag[] | undefined {
 export function localizedPagesPlugin<C extends WakuAppShape>(): WakuPlugin<C> {
   return {
     name: "localized-pages",
-    // Read by core's head and sitemap, so these pages carry `noindex` and stay out of the sitemap.
+    // Read by core's head and sitemap: `noindex` pages stay out of both, and the
+    // default language's prefixed copy leaves the sitemap to its bare canonical path.
     transformPage(_data, env) {
-      const page = env.path ? pageAt(env.path)?.page : undefined;
+      const found = env.path ? pageAt(env.path) : undefined;
 
-      return page && "noindex" in page ? { noindex: page.noindex } : undefined;
+      if (!found) {
+        return;
+      }
+
+      if ("noindex" in found.page) {
+        return { noindex: found.page.noindex };
+      }
+
+      if (found.locale === defaultLocale && env.path !== found.page.path) {
+        return { sitemap: false };
+      }
     },
     routes({ createApi }) {
       for (const locale of localeCodes) {
