@@ -1,16 +1,20 @@
 ---
 title: 电台
-seoTitle: Discord lo-fi 音乐电台 - YEE 式机器龙
-description: 在语音频道和朋友一起听 lo-fi hip-hop，查看曲名和播放进度。
+seoTitle: Discord lo-fi 与爵士电台 - YEE 式机器龙
+description: 在语音频道和朋友一起听 lo-fi hip-hop 或爵士乐，查看曲名和播放进度。
 ---
 
-先加入语音频道，再用 <Cmd name="lofi" />。机器龙会加入频道，大家就能一起听 lo-fi hip-hop。
+先加入语音频道。想听 lo-fi hip-hop 就用 <Cmd name="lofi" />，想听爵士乐就用 <Cmd name="jazz" />。机器龙会到你所在的频道播放。
 
 <CommandHeader name="lofi" bot={["连接", "说话"]} />
 
 <SlashCommand name="lofi" description="在你所在的语音频道播低保真电台" />
 
-频道里的每个人都能看到播放卡片。连接时会显示“连接中…”。听到音乐后，点“更新”就能看到曲名、播放进度和下一首。
+<SlashCommand name="jazz" description="在你所在的语音频道播爵士电台" />
+
+想换台时，直接输入另一个电台的命令，或用 <Cmd name="radio" /> 选台。机器龙会留在同一个语音频道。如果那个电台还没有曲目，原来的音乐会继续播。
+
+频道里的每个人都能看到播放卡片。一开始会显示“准备播放…”。听到音乐后，点“更新”就能看到曲名、播放进度和下一首。
 
 ## 控制电台
 
@@ -43,4 +47,4 @@ description: 在语音频道和朋友一起听 lo-fi hip-hop，查看曲名和�
 
 ## 曲目从哪里来
 
-Yeecord 用 AI 生成整首音乐，试听后挑选曲目加入轮播。大家听的是同一份节目，不能点歌。
+Yeecord 用 AI 生成整首音乐，筛选后加入各台的轮播。同一个电台的听众听到的是同一份节目，不能点歌。
