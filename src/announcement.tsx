@@ -14,7 +14,7 @@ function Announcement({ locale }: { locale: Locale }) {
         href={contentPath(locale, "/blog/new-yeecord")}
         className="inline-flex items-center gap-1.5 underline-offset-4 hover:underline"
       >
-        {t("YEE 式機器龍整個重寫了，看看改了什麼")}
+        {t("機器龍要改版了，原本的設定會保留嗎？")}
         <ArrowRightIcon className="size-3.5" />
       </Link>
     </Banner>

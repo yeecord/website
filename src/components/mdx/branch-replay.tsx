@@ -93,7 +93,7 @@ export function BranchReplay() {
           className="hidden min-h-11 items-center gap-1.5 rounded-xl border bg-background px-2 font-medium shadow-xs transition-transform duration-150 ease-discord-out hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:scale-97 @xs:px-3 motion-safe:inline-flex"
         >
           <Play aria-hidden="true" className="size-4 fill-current" />
-          重播這三年半
+          重播開發歷程
         </button>
       </div>
       <div className="mt-4 mb-12 flex h-28 items-end gap-px sm:gap-1">

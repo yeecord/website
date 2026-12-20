@@ -328,6 +328,6 @@ export const en = {
   鳶妖冒險: "The Kite adventure",
   "大家都上線了，輸入 /冒險 出海。一個人迎擊鳶妖的俯衝，兩個人一起拆牠的羽甲。":
     "Everyone is online. Type /adventure to set sail. Alone, you meet the Kite's dive head-on. With a friend, you tear off its plumage together.",
-  "YEE 式機器龍整個重寫了，看看改了什麼":
-    "Yeecord has been rewritten. See what changed",
+  "機器龍要改版了，原本的設定會保留嗎？":
+    "Will my server settings carry over to the new Yeecord?",
 } satisfies Record<keyof typeof zhCn, string>;
