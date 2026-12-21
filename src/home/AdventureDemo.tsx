@@ -82,13 +82,11 @@ export function AdventureMessage({
             )}
           />
         </div>
-        <DiscordText>
-          <small>
-            {lastBreak && !interrupted
-              ? t("小龍已出招 ・ 阿海還在想")
-              : t("小龍還在想 ・ 阿海還在想")}
-          </small>
-        </DiscordText>
+        {lastBreak && (
+          <DiscordText>
+            <small>{t("小龍已出招 ・ 等阿海出招")}</small>
+          </DiscordText>
+        )}
         {interrupted ? (
           <DiscordRow>
             <DiscordButton>{t("趁暈猛攻")}</DiscordButton>

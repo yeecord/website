@@ -301,8 +301,7 @@ export const en = {
   小龍: "Xiaolong",
   "第 1 回合，赤尾鳶有兩層羽甲，準備俯衝小龍，傷害 55 點":
     "Turn 1. The Redtail Kite still has two layers of plumage and is about to dive at Xiaolong for 55 damage.",
-  "小龍還在想 ・ 阿海還在想": "Xiaolong is thinking ・ Ahai is thinking",
-  "小龍已出招 ・ 阿海還在想": "Xiaolong is ready ・ Ahai is thinking",
+  "小龍已出招 ・ 等阿海出招": "Xiaolong is ready ・ Waiting for Ahai",
   擋下俯衝: "Block the Dive",
   "破甲 0/2": "Break 0/2",
   攻擊: "Attack",
