@@ -1,0 +1,250 @@
+{
+  "zh-tw/docs/commands/auto-channels": {
+    "preview": "## [動態語音頻道](https://yeecord.com/zh-tw/docs/commands/auto-channels)\n有人進語音大廳，機器龍就會幫他開一間房，最後一個人離開後自動刪除",
+    "samples": [
+      "/auto-channels /動態語音頻道",
+      "/動態語音頻道 安裝 頻道 #語音大廳",
+      "/動態語音頻道 保留 頻道 #練團室",
+      "/動態語音頻道 列表",
+      "/動態語音頻道 解除安裝 頻道 #語音大廳",
+      "每個伺服器最多設 2 個大廳"
+    ]
+  },
+  "zh-tw/docs/commands/auto-role": {
+    "preview": "## [新成員身分組](https://yeecord.com/zh-tw/docs/commands/auto-role)\n讓機器龍在新成員加入時自動發身分組，一次最多發 2 個",
+    "samples": [
+      "/auto-role /新成員身分組",
+      "/新成員身分組",
+      "原本就在伺服器裡的人不會補發"
+    ]
+  },
+  "zh-tw/docs/commands/bot-fight": {
+    "preview": "## [機器人防禦](https://yeecord.com/zh-tw/docs/commands/bot-fight)\n用圖片過濾和陷阱頻道防詐騙，查誰被禁言或封鎖，誤封時也能解除",
+    "samples": [
+      "/bot-fight /機器人防禦",
+      "/機器人防禦 設定",
+      "/機器人防禦 詐騙過濾 啟用 True",
+      "/機器人防禦 豁免身分組",
+      "/機器人防禦 陷阱頻道 頻道 #不要在這裡發言",
+      "/機器人防禦 開關 啟用 False",
+      "/機器人防禦 紀錄頻道 頻道 #防禦紀錄",
+      "/機器人防禦 審核日誌",
+      "一選好頻道就會生效"
+    ]
+  },
+  "zh-tw/docs/commands/clear": {
+    "preview": "## [大量刪除訊息](https://yeecord.com/zh-tw/docs/commands/clear)\n一次最多刪 1,000 則，可以指定成員、關鍵字，或只刪有連結的訊息",
+    "samples": [
+      "/clear /大量刪除訊息",
+      "/大量刪除訊息 新增任務 數量 20 使用者 @小明",
+      "假如小明其實只貼了 18 則廣告"
+    ]
+  },
+  "zh-tw/docs/commands/form": {
+    "preview": "## [表單](https://yeecord.com/zh-tw/docs/commands/form)\n用表單受理檢舉、入社申請或客服問題，每筆回覆都有自己的私人討論串",
+    "samples": [
+      "/form /表單",
+      "/表單 建立",
+      "/表單 發佈 表單 檢舉玩家 頻道 #檢舉區",
+      "/表單 逐字稿 申請 檢舉玩家 #0042",
+      "/表單 刪除",
+      "機器龍會撤下舊面板"
+    ]
+  },
+  "zh-tw/docs/commands/giveaway": {
+    "preview": "## [抽獎](https://yeecord.com/zh-tw/docs/commands/giveaway)\n辦一場限時抽獎，設定誰能參加、什麼時候開獎，得獎者棄權也能補抽",
+    "samples": [
+      "/giveaway /抽獎",
+      "/抽獎 建立 獲獎人數 3 標題 Nitro 抽獎 結束時間 7d",
+      "/抽獎 結束抽獎 抽獎活動 Nitro 抽獎",
+      "原本的得獎者都會留在名單上"
+    ]
+  },
+  "zh-tw/docs/commands/lock-channel": {
+    "preview": "## [鎖定語音頻道](https://yeecord.com/zh-tw/docs/commands/lock-channel)\n替語音或舞台頻道設密碼，換密碼後也能收回先前開放的權限",
+    "samples": [
+      "/lock-channel /鎖定頻道",
+      "/鎖定頻道 設定 頻道 #幹部頻道 密碼 ••••••",
+      "/鎖定頻道 加入 頻道 #幹部頻道 密碼 ••••••",
+      "換密碼不會自動收回先前給的權限"
+    ]
+  },
+  "zh-tw/docs/commands/lol": {
+    "preview": "## [英雄聯盟](https://yeecord.com/zh-tw/docs/commands/lol)\n查台港澳伺服器的牌位和戰績，挑一場比賽分享給朋友",
+    "samples": [
+      "/lol /英雄聯盟",
+      "/英雄聯盟 綁定 玩家名稱 Kane#TW1",
+      "目前只能查台港澳伺服器的玩家"
+    ]
+  },
+  "zh-tw/docs/commands/member-notification": {
+    "preview": "## [成員通知](https://yeecord.com/zh-tw/docs/commands/member-notification)\n設定歡迎訊息和離開通知，在頻道裡跟新成員打聲招呼",
+    "samples": [
+      "/member-notification /成員通知",
+      "/成員通知",
+      "對方不會收到標註通知"
+    ]
+  },
+  "zh-tw/docs/commands/role-menu": {
+    "preview": "## [身分組選單](https://yeecord.com/zh-tw/docs/commands/role-menu)\n讓成員自己領取或取消身分組，也能限制每人只能選一個",
+    "samples": [
+      "/role-menu /建立身分組選單",
+      "/建立身分組選單",
+      "最多 3,500 字"
+    ]
+  },
+  "zh-tw/docs/templates": {
+    "preview": "## [範本](https://yeecord.com/zh-tw/docs/templates)\n在歡迎訊息裡標註新成員、顯示人數，或用房主的暱稱替語音頻道取名",
+    "samples": ["每個範本最多 50 個變數"]
+  },
+  "zh-cn/docs/commands/auto-channels": {
+    "preview": "## [动态语音频道](https://yeecord.com/zh-cn/docs/commands/auto-channels)\n有人进入语音大厅，机器龙就会帮他开一个房间，最后一个人离开后自动删除",
+    "samples": [
+      "/auto-channels /動態語音頻道",
+      "/動態語音頻道 安装 频道 #语音大厅",
+      "/動態語音頻道 保留 频道 #开黑频道",
+      "/動態語音頻道 列表",
+      "/動態語音頻道 卸载 频道 #语音大厅",
+      "每个服务器最多设 2 个大厅"
+    ]
+  },
+  "zh-cn/docs/commands/auto-role": {
+    "preview": "## [新成员身份组](https://yeecord.com/zh-cn/docs/commands/auto-role)\n新成员加入时，机器龙会自动发放身份组，一次最多发 2 个",
+    "samples": [
+      "/auto-role /新成员身份组",
+      "/新成员身份组",
+      "原来就在服务器里的人不会补发"
+    ]
+  },
+  "zh-cn/docs/commands/bot-fight": {
+    "preview": "## [机器人防御](https://yeecord.com/zh-cn/docs/commands/bot-fight)\n设置诈骗图片过滤和陷阱频道，查看封禁、禁言记录，处理误封",
+    "samples": [
+      "/bot-fight /机器人防御",
+      "/机器人防御 设置",
+      "/机器人防御 诈骗过滤 启用 True",
+      "/机器人防御 豁免身份组",
+      "/机器人防御 陷阱频道 频道 #不要在这里发言",
+      "/机器人防御 开关 启用 False",
+      "/机器人防御 记录频道 频道 #防御记录",
+      "/机器人防御 审核日志",
+      "选好频道就会生效"
+    ]
+  },
+  "zh-cn/docs/commands/clear": {
+    "preview": "## [大量删除消息](https://yeecord.com/zh-cn/docs/commands/clear)\n一次最多删 1,000 条，可以指定成员、关键词，或只删有链接的消息",
+    "samples": [
+      "/clear /大量删除消息",
+      "/大量删除消息 新增任务 数量 20 用户 @小明",
+      "假如小明其实只发了 18 条广告"
+    ]
+  },
+  "zh-cn/docs/commands/form": {
+    "preview": "## [表单](https://yeecord.com/zh-cn/docs/commands/form)\n在 Discord 收集举报、入社申请或客服问题，让成员和管理员在私密子区里沟通",
+    "samples": [
+      "/form /表单",
+      "/表单 创建",
+      "/表单 发布 表单 举报玩家 频道 #举报区",
+      "/表单 逐字稿 申请 举报玩家 #0042",
+      "/表单 删除",
+      "机器龙会撤下旧面板"
+    ]
+  },
+  "zh-cn/docs/commands/giveaway": {
+    "preview": "## [抽奖](https://yeecord.com/zh-cn/docs/commands/giveaway)\n办一场限时抽奖，设置谁能参加、什么时候开奖，中奖者弃权也能补抽",
+    "samples": [
+      "/giveaway /抽奖",
+      "/抽奖 创建 获奖人数 3 标题 Nitro 抽奖 结束时间 7d",
+      "/抽奖 结束抽奖 抽奖活动 Nitro 抽奖",
+      "原来的中奖者都会留在名单上"
+    ]
+  },
+  "zh-cn/docs/commands/lock-channel": {
+    "preview": "## [锁定语音频道](https://yeecord.com/zh-cn/docs/commands/lock-channel)\n给语音或舞台频道设置密码，改密码后也能收回之前授予的权限",
+    "samples": [
+      "/lock-channel /锁定频道",
+      "/锁定频道 设置 频道 #干部频道 密码 ••••••",
+      "/锁定频道 加入 频道 #干部频道 密码 ••••••",
+      "改密码不会自动收回之前授予的权限"
+    ]
+  },
+  "zh-cn/docs/commands/lol": {
+    "preview": "## [英雄联盟](https://yeecord.com/zh-cn/docs/commands/lol)\n查台港澳服务器的段位和战绩，挑一场对局分享给朋友",
+    "samples": [
+      "/lol /英雄联盟",
+      "/英雄联盟 绑定 玩家名称 Kane#TW1",
+      "目前只能查台港澳服务器的玩家"
+    ]
+  },
+  "zh-cn/docs/commands/member-notification": {
+    "preview": "## [成员通知](https://yeecord.com/zh-cn/docs/commands/member-notification)\n设置欢迎消息和离开通知，在频道里和新成员打声招呼",
+    "samples": [
+      "/member-notification /成员通知",
+      "/成员通知",
+      "对方不会收到提醒"
+    ]
+  },
+  "zh-cn/docs/commands/role-menu": {
+    "preview": "## [身份组菜单](https://yeecord.com/zh-cn/docs/commands/role-menu)\n让成员自己领取或取消身份组，也能限制每人只能选一个",
+    "samples": [
+      "/role-menu /创建身份组菜单",
+      "/创建身份组菜单",
+      "最多 3,500 字"
+    ]
+  },
+  "zh-cn/docs/templates": {
+    "preview": "## [模板](https://yeecord.com/zh-cn/docs/templates)\n在欢迎消息里提及新成员、显示人数，或用房主的昵称给语音频道取名",
+    "samples": ["每个模板最多 50 个变量"]
+  },
+  "en/docs/commands/auto-channels": {
+    "preview": "## [動態語音頻道](https://yeecord.com/en/docs/commands/auto-channels)\n有人進語音大廳，機器龍就會幫他開一間房，最後一個人離開後自動刪除",
+    "samples": [
+      "/auto-channels setup channel #語音大廳",
+      "/auto-channels keep channel #練團室",
+      "/auto-channels list",
+      "/auto-channels remove channel #語音大廳"
+    ]
+  },
+  "en/docs/commands/bot-fight": {
+    "preview": "## [機器人防禦](https://yeecord.com/en/docs/commands/bot-fight)\n用圖片過濾和陷阱頻道防詐騙，查誰被禁言或封鎖，誤封時也能解除",
+    "samples": [
+      "/bot-fight settings",
+      "/bot-fight scam-filter enabled True",
+      "/bot-fight exempt-roles",
+      "/bot-fight trap-channel channel #不要在這裡發言",
+      "/bot-fight enable enabled False",
+      "/bot-fight log-channel channel #防禦紀錄",
+      "/bot-fight audit-log"
+    ]
+  },
+  "en/docs/commands/clear": {
+    "preview": "## [大量刪除訊息](https://yeecord.com/en/docs/commands/clear)\n一次最多刪 1,000 則，可以指定成員、關鍵字，或只刪有連結的訊息",
+    "samples": ["/clear add amount 20 user @小明"]
+  },
+  "en/docs/commands/form": {
+    "preview": "## [表單](https://yeecord.com/en/docs/commands/form)\n用表單受理檢舉、入社申請或客服問題，每筆回覆都有自己的私人討論串",
+    "samples": [
+      "/form create",
+      "/form send form 檢舉玩家 channel #檢舉區",
+      "/form transcript submission 檢舉玩家 #0042",
+      "/form delete"
+    ]
+  },
+  "en/docs/commands/giveaway": {
+    "preview": "## [抽獎](https://yeecord.com/en/docs/commands/giveaway)\n辦一場限時抽獎，設定誰能參加、什麼時候開獎，得獎者棄權也能補抽",
+    "samples": [
+      "/giveaway create amount_of_winners 3 title Nitro 抽獎 end_in 7d",
+      "/giveaway end giveaway Nitro 抽獎"
+    ]
+  },
+  "en/docs/commands/lock-channel": {
+    "preview": "## [鎖定語音頻道](https://yeecord.com/en/docs/commands/lock-channel)\n替語音或舞台頻道設密碼，換密碼後也能收回先前開放的權限",
+    "samples": [
+      "/lock-channel setup channel #幹部頻道 password ••••••",
+      "/lock-channel join channel #幹部頻道 password ••••••"
+    ]
+  },
+  "en/docs/commands/lol": {
+    "preview": "## [英雄聯盟](https://yeecord.com/en/docs/commands/lol)\n查台港澳伺服器的牌位和戰績，挑一場比賽分享給朋友",
+    "samples": ["/lol link name Kane#TW1"]
+  }
+}

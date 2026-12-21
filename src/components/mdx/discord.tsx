@@ -70,7 +70,7 @@ export function SlashCommand({
 }) {
   return (
     <div className="not-prose my-4 overflow-hidden rounded-lg border border-discord-hairline bg-discord-popover font-discord text-sm">
-      <div className="flex items-baseline gap-2.5 px-4 py-2">
+      <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1 px-4 py-2">
         <span className="font-semibold text-discord-strong">
           {commandName(name.split(" ")[0] ?? name, locale)}
         </span>
@@ -84,21 +84,30 @@ export function SlashCommand({
           <span className="font-semibold text-discord-strong">
             /{commandName(name, locale)}
           </span>
-          {options.map((option) => (
-            <span
-              key={option.name}
-              className={cn(
-                option.value
-                  ? "rounded border border-discord-border bg-discord-chip px-2 py-0.5 text-discord-text"
-                  : "text-discord-placeholder",
-              )}
-            >
-              {option.value ??
-                `${optionName(name, option.name, locale)}${option.required ? "" : "?"}`}
-            </span>
-          ))}
+          {options.map((option) => {
+            const label = optionName(name, option.name, locale);
+
+            return option.value === undefined ? (
+              <span key={option.name} className="text-discord-placeholder">
+                {label}
+                {!option.required && "?"}
+              </span>
+            ) : (
+              <span
+                key={option.name}
+                className="inline-flex max-w-full items-stretch overflow-hidden rounded border border-discord-border text-discord-text"
+              >
+                <span className="flex items-center bg-discord-chip px-1.5 py-0.5 wrap-anywhere">
+                  {label}
+                </span>
+                <span className="px-1.5 py-0.5 wrap-anywhere">
+                  {option.value}
+                </span>
+              </span>
+            );
+          })}
         </span>
-        <span className="ms-auto flex shrink-0 items-center gap-3 text-discord-icon">
+        <span className="ms-auto hidden shrink-0 items-center gap-3 text-discord-icon sm:flex">
           <Gift className="size-5" />
           <SmilePlus className="size-5" />
         </span>

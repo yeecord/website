@@ -63,8 +63,7 @@ function Row({
 }
 
 export function createCommandHeader(locale: Locale, slug?: string) {
-  const t =
-    locale in labels ? labels[locale as keyof typeof labels] : labels["zh-tw"];
+  const t = locale === "zh-cn" ? labels["zh-cn"] : labels["zh-tw"];
 
   return function CommandHeader({
     name = slug,
@@ -82,11 +81,11 @@ export function createCommandHeader(locale: Locale, slug?: string) {
     return (
       <div className="not-prose my-4 divide-y rounded-xl border bg-fd-card text-sm">
         {name && display !== name ? (
-          <div className="flex items-baseline gap-2.5 px-4 py-3">
+          <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1 px-4 py-3">
             <code className="font-semibold text-base text-fd-foreground">
               /{name}
             </code>
-            <span className="text-fd-muted-foreground">{display}</span>
+            <code className="text-fd-muted-foreground">/{display}</code>
           </div>
         ) : null}
         <Row
