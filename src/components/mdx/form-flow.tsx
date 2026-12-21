@@ -20,11 +20,12 @@ import {
 import {
   ClickHint,
   chatCopy,
+  type DemoProps,
   FlowFrame,
   HintedButton,
   MessageEnter,
   Scene,
-  useLoop,
+  useFlow,
 } from "~/components/mdx/flow";
 import type { Locale } from "~/i18n";
 import { localized } from "~/i18n/translate";
@@ -32,15 +33,18 @@ import { localized } from "~/i18n/translate";
 const T = {
   "zh-tw": {
     flow: {
-      steps: ["按下按鈕", "填寫表單", "私人討論串"],
+      steps: ["我要檢舉", "填寫表單", "私人討論串"],
       channel: "檢舉區",
       panelTitle: "📋 檢舉玩家",
       panelNote: "濫用、外掛檢舉專用",
       cta: "我要檢舉",
       modalTitle: "檢舉玩家",
       answers: [
-        { question: "被檢舉人是誰？", answer: "BadGuy#1234" },
-        { question: "發生什麼事？", answer: "在語音頻道開外掛還嗆人……" },
+        { question: "被檢舉人是誰？", answer: "@玩家甲" },
+        {
+          question: "發生什麼事？",
+          answer: "第三局有人開外掛，這裡有比賽錄影",
+        },
       ],
       cancel: "取消",
       submit: "送出",
@@ -53,7 +57,7 @@ const T = {
       close: "結案",
       submitted: "已送出",
       submittedNote: "後續回覆會出現在 {channel}",
-      caption: "成員只要按按鈕、填完送出，剩下的機器龍包辦",
+      caption: "送出後，管理員可以在私人討論串裡詢問細節",
     },
     builder: {
       steps: ["建立表單", "加題目", "發佈面板"],
@@ -73,23 +77,21 @@ const T = {
       publish: "發佈",
       add: "新增題目",
       adjust: "調整題目",
-      remove: "刪除題目",
       settings: "設定",
-      disable: "停用",
-      caption: "整個過程都在同一張管理卡上，卡片原地更新",
+      caption: "要刪除題目或停用表單，請打開「⋯」選單",
     },
   },
   "zh-cn": {
     flow: {
-      steps: ["按下按钮", "填写表单", "私密子区"],
+      steps: ["我要举报", "填写表单", "私密子区"],
       channel: "举报区",
       panelTitle: "📋 举报玩家",
       panelNote: "滥用、外挂举报专用",
       cta: "我要举报",
       modalTitle: "举报玩家",
       answers: [
-        { question: "被举报人是谁？", answer: "BadGuy#1234" },
-        { question: "发生什么事？", answer: "在语音频道开外挂还骂人……" },
+        { question: "被举报人是谁？", answer: "@玩家甲" },
+        { question: "发生什么事？", answer: "第三局有人开外挂，我有比赛录像" },
       ],
       cancel: "取消",
       submit: "提交",
@@ -102,7 +104,7 @@ const T = {
       close: "结案",
       submitted: "已提交",
       submittedNote: "后续回复会出现在 {channel}",
-      caption: "成员只要按按钮、填完提交，剩下的机器龙包办",
+      caption: "提交后，管理员可以在私密子区里询问细节",
     },
     builder: {
       steps: ["创建表单", "加题目", "发布面板"],
@@ -113,7 +115,7 @@ const T = {
       notified: "新申请会通知 {roles}",
       staff: "@管理组",
       empty: "还没有题目",
-      emptyNote: "没有题目时，按钮会直接打开私人讨论串",
+      emptyNote: "没有题目时，点击按钮就会打开私密子区",
       questions: [
         "1. 被举报人是谁？（短答，必填）",
         "2. 发生什么事？（段落，必填）",
@@ -122,29 +124,21 @@ const T = {
       publish: "发布",
       add: "新增题目",
       adjust: "调整题目",
-      remove: "删除题目",
       settings: "设置",
-      disable: "停用",
-      caption: "整个过程都在同一张管理卡上，卡片原地更新",
+      caption: "要删除题目或停用表单，请打开“⋯”菜单",
     },
   },
 } satisfies Partial<Record<Locale, unknown>>;
 
-export function FormFlowDemo({ locale = "zh-tw" }: { locale?: Locale }) {
+export function FormFlowDemo({ locale = "zh-tw", time }: DemoProps) {
   const t = localized(T, locale).flow;
-  const chat = chatCopy(locale);
-  const [step, setStep, pressing] = useLoop(t.steps.length, 3600);
+  const chat = chatCopy(locale, time);
+  const flow = useFlow(locale, t.steps, 3600);
+  const { step } = flow;
   const thread = <Mention>{t.thread}</Mention>;
 
   return (
-    <FlowFrame
-      labels={t.steps}
-      step={step}
-      onPick={setStep}
-      pressing={pressing}
-      caption={t.caption}
-      minHeightClass="min-h-[30rem]"
-    >
+    <FlowFrame {...flow} caption={t.caption} minHeightClass="min-h-[30rem]">
       <AnimatePresence mode="wait">
         {step === 0 && (
           <Scene id={0}>
@@ -171,7 +165,7 @@ export function FormFlowDemo({ locale = "zh-tw" }: { locale?: Locale }) {
               cancel={t.cancel}
               submit={t.submit}
               className="mx-auto"
-              submitPressed={pressing}
+              submitPressed={flow.pressing}
               submitHint={<ClickHint className="-right-1 -bottom-1" />}
             >
               <DiscordTextFields
@@ -219,6 +213,7 @@ export function FormFlowDemo({ locale = "zh-tw" }: { locale?: Locale }) {
               <DiscordRow>
                 <DiscordButton variant="primary">{t.claim}</DiscordButton>
                 <DiscordButton>{t.close}</DiscordButton>
+                <DiscordButton>⋯</DiscordButton>
               </DiscordRow>
             </DiscordMessage>
             <MessageEnter delay={0.2} className="mt-4">
@@ -246,17 +241,11 @@ export function FormFlowDemo({ locale = "zh-tw" }: { locale?: Locale }) {
 export function FormBuilderDemo({ locale = "zh-tw" }: { locale?: Locale }) {
   const t = localized(T, locale).builder;
   const chat = chatCopy(locale);
-  const [step, setStep, pressing] = useLoop(t.steps.length, 3600);
+  const flow = useFlow(locale, t.steps, 3600);
+  const { step } = flow;
 
   return (
-    <FlowFrame
-      labels={t.steps}
-      step={step}
-      onPick={setStep}
-      pressing={pressing}
-      caption={t.caption}
-      minHeightClass=""
-    >
+    <FlowFrame {...flow} caption={t.caption} minHeightClass="">
       <DiscordMessage time={chat.time} ephemeral={chat.ephemeral}>
         <ManageCard step={step} copy={t} />
       </DiscordMessage>
@@ -280,8 +269,8 @@ function ManageCard({
     { label: t.publish, primary: step === 1 },
     { label: t.add, primary: empty },
     { label: t.adjust, disabled: empty },
-    { label: t.remove, disabled: empty },
     { label: t.settings },
+    { label: "⋯" },
   ];
 
   return (
@@ -344,9 +333,6 @@ function ManageCard({
             </DiscordButton>
           );
         })}
-      </DiscordRow>
-      <DiscordRow>
-        <DiscordButton>{t.disable}</DiscordButton>
       </DiscordRow>
     </DiscordContainer>
   );

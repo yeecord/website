@@ -2,54 +2,50 @@ import type { zhCn } from "./zh-cn";
 
 export const en = {
   "安裝 YEE 式機器龍": "Install Yeecord",
-  "權限自己勾，勾多少拿多少。也可以裝到自己的帳號上，私訊和任何伺服器都能用。":
-    "Tick the permissions you want and it gets exactly those. You can also install it on your own account and use it in DMs and any server.",
+  "把機器龍加進 Discord 伺服器，或裝到自己的帳號，在私訊裡和朋友投票":
+    "Add Yeecord to your Discord server or install it on your account to run polls in DMs.",
   "YEE 式機器龍": "Yeecord",
   快來把我: "Take me ",
   帶回家: "home",
   "！": "!",
-  "權限自己勾，勾多少拿多少。不放心的先不給，之後隨時能補。":
-    "Tick the permissions you want and it gets exactly those. Leave out anything you are unsure about and add it later.",
   裝進伺服器: "Add to a server",
   裝到我的帳號: "Add to my account",
   必要權限: "Required permissions",
-  一定要帶: "always included",
-  "看得到頻道、說得了話。少了這些，機器龍進來也只能當雕像。":
-    "See channels and speak in them. Without these the dinosaur just stands there.",
+  權限清單: "Permissions",
+  只選必要權限: "Required only",
+  全選: "Select all",
+  所選功能需要的權限: "For selected features",
   檢視頻道: "View Channels",
   傳送訊息: "Send Messages",
   閱讀歷史訊息: "Read Message History",
   附加檔案: "Attach Files",
   動態語音頻道: "Dynamic voice channels",
-  "有人進語音就開一間專屬房間，人走了自動收。":
-    "Joining the lobby opens a room of their own, and it disappears once everyone leaves.",
+  "有人進大廳就開一間語音房，沒人時自動關閉":
+    "Open a voice channel when someone joins the lobby and close it when everyone leaves.",
   管理頻道: "Manage Channels",
   連接: "Connect",
   移動成員: "Move Members",
   身分組: "Roles",
-  "新成員進來自動發，或讓成員自己按按鈕領。":
-    "Hand them out on join, or let members pick their own from a button.",
+  "自動發給新成員，或讓大家自己選":
+    "Assign roles when members join or let them choose their own.",
   管理身分組: "Manage Roles",
   訊息管理: "Message clean-up",
-  "洗版訊息一次清掉，最多一千則。":
-    "Clear a flood of messages in one go, up to a thousand of them.",
+  "一次最多刪 1,000 則，可指定成員":
+    "Delete up to 1,000 messages, optionally from one member.",
   管理訊息: "Manage Messages",
-  私人頻道: "Private channels",
-  "成員按一顆按鈕，就能私下找管理員，結案後自動封存。":
-    "One button opens a private thread with the staff, archived automatically once it is closed.",
+  讓管理員在私人討論串裡回覆每份表單:
+    "Open a private thread for staff to reply to each submission.",
   建立私人討論串: "Create Private Threads",
   在討論串中傳送訊息: "Send Messages in Threads",
   管理討論串: "Manage Threads",
   機器人防禦: "Bot defence",
-  "廣告機器人一發言就封鎖，詐騙圖片自動攔下。":
-    "Advertising bots are banned the moment they post, and scam images are caught on the way in.",
+  "設陷阱頻道擋廣告，或過濾詐騙圖片":
+    "Set up a trap channel for spam bots or filter scam images.",
   封鎖成員: "Ban Members",
   禁言成員: "Timeout Members",
-  "跟著你走，不用進伺服器": "It follows you, no server needed",
-  "裝在自己的 Discord 帳號上，私訊、群組、任何伺服器都能叫出機器龍。發起投票、查個人卡片，走到哪用到哪。":
-    "Install it on your own Discord account and call it up in DMs, group chats and any server. Start a poll or pull up a profile card, wherever you happen to be.",
-  "這個模式碰不到伺服器設定，所以一個權限都不用給。":
-    "This mode never touches server settings, so it asks for no permissions at all.",
+  在私訊裡辦投票: "Run polls in DMs",
+  "跟朋友喬不定晚餐吃什麼？直接在群組私訊裡投票，不用請伺服器管理員幫忙":
+    "Can’t agree on dinner? Run a poll in a group DM without asking a server admin.",
   帶我回家: "Take me home",
   安裝到我的帳號: "Add to my account",
   "YEE 式機器龍｜Discord 管理與小遊戲機器人":
@@ -65,11 +61,11 @@ export const en = {
   看使用教學: "Read the docs",
   "APEX Taiwan、VALORANT Taiwan 等": "APEX Taiwan, VALORANT Taiwan and",
   個伺服器都在用: "other servers use it",
-  進來參觀一下: "Come have a look",
-  "用指令打開歡迎訊息、身分組或抽獎的設定卡，再選項目、填資料，不用記一串參數":
-    "Open the settings card for welcome messages, roles or giveaways with a command. Then choose the options and fill in the details, without memorizing a long parameter list.",
+  "早上有新朋友報到，晚上約好一起打遊戲，來看看這一天大家都用機器龍做了什麼":
+    "New members join in the morning, and everyone meets up for a game at night. See how they use Yeecord along the way.",
   抽獎區: "giveaways",
-  "辦抽獎，一條指令的事": "Running a giveaway takes one command",
+  "選好獎品、名額和時間，讓機器龍準時開獎":
+    "Pick a prize, the number of winners and a draw time. Yeecord handles the draw.",
   語音頻道: "Voice channels",
   YEE式機器龍: "Yeecord",
   "今天 21:30": "Today at 9:30 PM",
@@ -300,8 +296,8 @@ export const en = {
   機器龍的一天: "A day with the dinosaur",
   表單: "Forms",
   投票: "Polls",
-  "最多 18 個選項，可以匿名，結果能匯出":
-    "Up to 18 options, anonymous if you like, with results you can export.",
+  "晚餐吃什麼？讓大家投票決定，最多列 18 個選項":
+    "What’s for dinner? Put up to 18 options to a vote.",
   小龍: "Xiaolong",
   "第 1 回合，赤尾鳶有兩層羽甲，準備俯衝小龍，傷害 55 點":
     "Turn 1. The Redtail Kite still has two layers of plumage and is about to dive at Xiaolong for 55 damage.",

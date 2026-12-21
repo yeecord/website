@@ -3,7 +3,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { Check, GripVertical, X } from "lucide-react";
 import { DiscordSurface } from "~/components/mdx/discord";
-import { useLoop } from "~/components/mdx/flow";
+import { useAutoplay, useLoop } from "~/components/mdx/flow";
 import type { Locale } from "~/i18n";
 import { localized } from "~/i18n/translate";
 import { cn } from "~/utils/cn";
@@ -13,39 +13,44 @@ const T = {
     roles: ["管理員", "幹部", "活動通知", "遊戲玩家"],
     bot: "YEE式機器龍",
     rolesTitle: "伺服器設定 → 身分組",
-    dragHint: "把我拖到要給的身分組上面",
-    dragDone: "這樣就對了！",
-    rolesCaption: "機器龍只能給予排在自己「下面」的身分組",
+    dragHint: "往上拖到「活動通知」上方",
+    dragDone: "現在可以發「活動通知」",
+    rolesCaption: "機器龍只能發排在自己下方的身分組",
     permissionTitle: "頻道設定 → 權限 → @everyone",
     permissions: [
       { name: "檢視頻道", enabled: true },
-      { name: "發送訊息", enabled: false },
+      { name: "傳送訊息", enabled: false },
     ],
-    permissionCaption:
-      "「檢視頻道」開、「發送訊息」關，就是一個大家看得到但只有管理員能發言的頻道",
+    permissionCaption: "再加上「幹部」身分組，允許他們傳送訊息",
   },
   "zh-cn": {
     roles: ["管理员", "干部", "活动通知", "游戏玩家"],
     bot: "YEE式機器龍",
     rolesTitle: "服务器设置 → 身份组",
-    dragHint: "把我拖到要给的身份组上面",
-    dragDone: "这样就对了！",
-    rolesCaption: "机器龙只能给予排在自己「下面」的身份组",
+    dragHint: "拖到“活动通知”上方",
+    dragDone: "现在可以发“活动通知”",
+    rolesCaption: "机器龙只能发排在自己下方的身份组",
     permissionTitle: "频道设置 → 权限 → @everyone",
     permissions: [
       { name: "查看频道", enabled: true },
       { name: "发送消息", enabled: false },
     ],
-    permissionCaption:
-      "「查看频道」开、「发送消息」关，就是一个大家看得到但只有管理员能发言的频道",
+    permissionCaption: "再加上“干部”身份组，允许他们发送消息",
   },
 } satisfies Partial<Record<Locale, unknown>>;
 
 const roleColors = ["#e67e22", "#3498db", "#2ecc71", "#9b59b6"];
 
+function useIllustration(steps: number, interval: number) {
+  const allowMotion = useAutoplay();
+  const [step] = useLoop(steps, interval, allowMotion);
+
+  return allowMotion ? step : steps - 1;
+}
+
 export function RoleOrderDemo({ locale = "zh-tw" }: { locale?: Locale }) {
   const t = localized(T, locale);
-  const [step] = useLoop(2, 2200);
+  const step = useIllustration(2, 2200);
   const roles = t.roles.map((name, i) => ({ name, color: roleColors[i] }));
   const botRole = { name: t.bot, color: "var(--color-discord-blurple)" };
   const list =
@@ -108,7 +113,7 @@ export function ChannelPermissionDemo({
 }) {
   const t = localized(T, locale);
   const rows = permissions ?? t.permissions;
-  const [step] = useLoop(rows.length + 1, 1800);
+  const step = useIllustration(rows.length + 1, 1800);
 
   return (
     <DiscordSurface className="text-sm">

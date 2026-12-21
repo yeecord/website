@@ -1,4 +1,36 @@
 {
+  "zh-cn/docs/commands/radio": {
+    "preview": "## [音乐电台](https://yeecord.com/zh-cn/docs/commands/radio)\n想和朋友一起听 lo-fi、钢琴或爵士乐？三个电台都能在语音频道和舞台频道收听",
+    "samples": [
+      "/radio /电台",
+      "/lofi",
+      "/piano",
+      "/jazz",
+      "刷新 /nowplaying",
+      "暂停 /pause",
+      "继续 /resume",
+      "离开 /disconnect",
+      "等待舞台主持人邀请机器龙发言",
+      "请求在舞台说话",
+      "不能指定歌曲"
+    ]
+  },
+  "zh-tw/docs/commands/radio": {
+    "preview": "## [音樂電台](https://yeecord.com/zh-tw/docs/commands/radio)\n想跟朋友一起聽 lo-fi、鋼琴或爵士樂？三台都能在語音頻道和舞台頻道收聽",
+    "samples": [
+      "/radio /電台",
+      "/lofi",
+      "/piano",
+      "/jazz",
+      "重新整理 /nowplaying",
+      "暫停 /pause",
+      "繼續 /resume",
+      "離開 /disconnect",
+      "等待舞台主持人邀請機器龍發言",
+      "請求在舞台說話",
+      "不能指定歌曲"
+    ]
+  },
   "zh-tw/docs/commands/auto-channels": {
     "preview": "## [動態語音頻道](https://yeecord.com/zh-tw/docs/commands/auto-channels)\n有人進語音大廳，機器龍就會幫他開一間房，最後一個人離開後自動刪除",
     "samples": [

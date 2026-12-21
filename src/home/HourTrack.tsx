@@ -1,9 +1,10 @@
 "use client";
 
 import clsx from "clsx";
+import { useMediaQuery } from "fumadocs-core/utils/use-media-query";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { type ReactNode, useEffect, useRef, useState } from "react";
-import { EASE_OUT } from "~/components/mdx/flow";
+import { DemoActive, EASE_OUT } from "~/components/mdx/flow";
 
 type Tone = "light" | "dark";
 
@@ -13,6 +14,7 @@ type Hour = {
   sentence: string;
   tone: Tone;
   demo: ReactNode;
+  guide: ReactNode;
 };
 
 type HourTrackProps = {
@@ -27,7 +29,7 @@ const tones: Record<
   {
     heading: string;
     body: string;
-    time: string;
+    surface: string;
     railTrack: string;
     railFill: string;
     pillActive: string;
@@ -38,7 +40,8 @@ const tones: Record<
   light: {
     heading: "text-day-ink dark:text-white",
     body: "text-day-ink/75 dark:text-white/75",
-    time: "text-day-time-light dark:text-day-time-dark",
+    surface:
+      "max-md:bg-day-noon-bottom/95 motion-reduce:bg-day-noon-bottom/95 dark:max-md:bg-day-dim-noon-top/95 dark:motion-reduce:bg-day-dim-noon-top/95",
     railTrack: "bg-day-ink/15 dark:bg-white/15",
     railFill: "bg-day-ink dark:bg-white",
     pillActive: "bg-day-ink/12 text-day-ink dark:bg-white/15 dark:text-white",
@@ -49,7 +52,7 @@ const tones: Record<
   dark: {
     heading: "text-white",
     body: "text-white/75",
-    time: "text-day-time-dark",
+    surface: "max-md:bg-day-night-top/95 motion-reduce:bg-day-night-top/95",
     railTrack: "bg-white/20",
     railFill: "bg-white",
     pillActive: "bg-white/18 text-white",
@@ -85,9 +88,15 @@ export function HourTrack({
   const trackRef = useRef<HTMLDivElement | null>(null);
   const progressRef = useRef<HTMLSpanElement | null>(null);
   const reduce = useReducedMotion();
+  const sticky = useMediaQuery(
+    "(min-width: 48rem) and (prefers-reduced-motion: no-preference)",
+  );
 
   useEffect(() => {
-    const wide = matchMedia("(min-width: 48rem)");
+    if (!sticky) {
+      return;
+    }
+
     let frame = 0;
 
     const update = () => {
@@ -95,7 +104,7 @@ export function HourTrack({
 
       const track = trackRef.current;
 
-      if (!track || !wide.matches || reduce) {
+      if (!track) {
         return;
       }
 
@@ -134,7 +143,7 @@ export function HourTrack({
       removeEventListener("scroll", schedule);
       removeEventListener("resize", schedule);
     };
-  }, [hours.length, reduce]);
+  }, [hours.length, sticky]);
 
   const current = hours[active.index] ?? hours[0];
   const palette = tones[current.tone];
@@ -210,7 +219,7 @@ export function HourTrack({
             </p>
           </div>
 
-          {hours.map(({ time, title, sentence, tone, demo }, i) => {
+          {hours.map(({ time, title, sentence, tone, demo, guide }, i) => {
             const state =
               i === active.index
                 ? "active"
@@ -221,23 +230,26 @@ export function HourTrack({
             return (
               <section
                 key={time}
-                className="grid grid-cols-1 gap-6 py-12 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:items-center md:gap-12 md:py-16 motion-safe:md:contents"
+                className="grid grid-cols-1 py-12 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:items-center md:gap-12 md:py-16 motion-safe:md:contents"
               >
                 <header
                   data-state={state}
-                  className="hour-panel hour-panel-copy flex flex-col gap-3 motion-safe:md:col-start-1 motion-safe:md:row-start-3 motion-safe:md:gap-4"
+                  className={clsx(
+                    "hour-panel hour-panel-copy grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 rounded-2xl border border-black/10 p-4 max-md:rounded-b-none max-md:border-b-0 max-md:pb-2 dark:border-white/10 motion-safe:md:col-start-1 motion-safe:md:row-start-3 motion-safe:md:flex motion-safe:md:flex-col motion-safe:md:items-start motion-safe:md:gap-4 motion-safe:md:border-none motion-safe:md:p-0",
+                    tones[tone].surface,
+                  )}
                 >
                   <p
                     className={clsx(
-                      "font-bold text-5xl tabular-nums tracking-tight sm:text-6xl motion-safe:md:hidden",
-                      tones[tone].time,
+                      "col-start-2 row-start-1 font-semibold text-xl tabular-nums tracking-tight motion-safe:md:hidden",
+                      tones[tone].body,
                     )}
                   >
                     {time}
                   </p>
                   <h2
                     className={clsx(
-                      "text-balance font-bold text-3xl leading-[1.12] tracking-tight [overflow-wrap:break-word] sm:text-4xl lg:text-5xl",
+                      "col-start-1 row-start-1 text-balance font-bold text-2xl leading-[1.12] tracking-tight [overflow-wrap:break-word] sm:text-3xl motion-safe:md:text-4xl motion-safe:lg:text-5xl",
                       tones[tone].heading,
                     )}
                   >
@@ -245,20 +257,30 @@ export function HourTrack({
                   </h2>
                   <p
                     className={clsx(
-                      "max-w-md text-pretty text-base sm:text-lg lg:text-xl",
+                      "col-span-full max-w-md text-pretty text-base sm:text-lg lg:text-xl",
                       tones[tone].body,
                     )}
                   >
                     {sentence}
                   </p>
+                  <div
+                    className={clsx(
+                      tones[tone].heading,
+                      "col-span-full",
+                      state !== "active" && "motion-safe:md:invisible",
+                    )}
+                  >
+                    {guide}
+                  </div>
                 </header>
 
                 <div
                   data-state={state}
-                  data-mobile-card
-                  className="hour-panel hour-panel-demo min-w-0 rounded-xl shadow-2xl shadow-black/30 motion-safe:md:col-start-2 motion-safe:md:row-start-1 motion-safe:md:row-span-5 [&>*]:my-0"
+                  className="hour-panel hour-panel-demo min-w-0 rounded-xl shadow-2xl shadow-black/30 max-md:rounded-t-none max-md:[&>*]:rounded-t-none motion-safe:md:col-start-2 motion-safe:md:row-start-1 motion-safe:md:row-span-5 [&>*]:my-0"
                 >
-                  {demo}
+                  <DemoActive value={!sticky || state === "active"}>
+                    {demo}
+                  </DemoActive>
                 </div>
               </section>
             );
@@ -269,10 +291,11 @@ export function HourTrack({
             className="hidden motion-safe:md:col-start-1 motion-safe:md:row-start-4 motion-safe:md:mt-7 motion-safe:md:flex motion-safe:md:flex-col motion-safe:md:gap-2.5"
           >
             <div className="flex items-center gap-1">
-              {hours.map(({ time }, i) => (
+              {hours.map(({ time, title }, i) => (
                 <button
                   key={time}
                   type="button"
+                  aria-label={`${time} ${title}`}
                   aria-current={i === active.index ? "step" : undefined}
                   onClick={() => jumpToHour(i)}
                   className={clsx(

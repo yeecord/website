@@ -52,8 +52,6 @@
   --color-scene-shadow: rgb(0 0 0 / 0.25);
   --color-day-grass-dim: #16291d;
   /* 時刻數字用實色，太陽經過時躲在數字後面，不會透出來 */
-  --color-day-time-light: #c9cdd6;
-  --color-day-time-dark: #3f4656;
   /* Tailwind 內建的 ease-out、ease-in-out 太軟，換成比較有力的曲線，全站的 ease-out 都跟著用 */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
@@ -1006,9 +1004,8 @@ button.discord-button:active:not([aria-disabled="true"]),
     }
   }
 
-  /* 窄螢幕不使用固定舞台，改以細緻的捲動位移與縮放帶出各時段示範 */
   @media (prefers-reduced-motion: no-preference) and (width < 48rem) {
-    .day-journey :is([data-mobile-card], [data-night-stage]) {
+    .day-journey [data-night-stage] {
       animation: mobile-card-enter auto linear both;
       animation-timeline: view();
       animation-range: entry 0% cover 36%;

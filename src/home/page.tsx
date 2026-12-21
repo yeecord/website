@@ -1,3 +1,5 @@
+import Link from "fumadocs-core/link";
+import { ArrowRight } from "lucide-react";
 import { HomeLayout } from "fumadocs-ui/layouts/home";
 import type { ComponentType } from "react";
 import {
@@ -6,13 +8,14 @@ import {
   PollFlowDemo,
   RoleMenuDemo,
 } from "~/components/mdx/feature-flows";
+import type { DemoProps } from "~/components/mdx/flow";
 import { FormFlowDemo } from "~/components/mdx/form-flow";
 import { Community } from "~/home/Community";
 import { DayJourney } from "~/home/DayJourney";
 import { Hero } from "~/home/Hero";
 import { HourTrack } from "~/home/HourTrack";
 import { NightChapter } from "~/home/NightChapter";
-import type { Locale } from "~/i18n";
+import { contentPath, type Locale } from "~/i18n";
 import { type Phrase, translator } from "~/i18n/translate";
 import { baseOptions } from "~/layout-config";
 
@@ -20,8 +23,9 @@ type HourSpec = {
   time: string;
   title: Phrase;
   sentence: Phrase;
+  guide: string;
   tone: "light" | "dark";
-  Demo: ComponentType<{ locale: Locale }>;
+  Demo: ComponentType<DemoProps>;
 };
 
 /* 白天的五個時段是伺服器管理功能，示範直接共用說明文件裡的互動元件 */
@@ -29,36 +33,41 @@ const dayHours: HourSpec[] = [
   {
     time: "07:00",
     title: "身分組",
-    sentence: "新成員進來自動發，或讓成員自己按按鈕領。",
+    sentence: "自動發給新成員，或讓大家自己選",
     tone: "light",
+    guide: "role-menu",
     Demo: RoleMenuDemo,
   },
   {
     time: "10:00",
     title: "表單",
-    sentence: "成員按一顆按鈕，就能私下找管理員，結案後自動封存。",
+    sentence: "讓管理員在私人討論串裡回覆每份表單",
     tone: "light",
+    guide: "form",
     Demo: FormFlowDemo,
   },
   {
     time: "12:00",
     title: "抽獎",
-    sentence: "辦抽獎，一條指令的事",
+    sentence: "選好獎品、名額和時間，讓機器龍準時開獎",
     tone: "light",
+    guide: "giveaway",
     Demo: GiveawayFlowDemo,
   },
   {
     time: "15:00",
     title: "投票",
-    sentence: "最多 18 個選項，可以匿名，結果能匯出",
+    sentence: "晚餐吃什麼？讓大家投票決定，最多列 18 個選項",
     tone: "light",
+    guide: "poll",
     Demo: PollFlowDemo,
   },
   {
     time: "18:00",
     title: "動態語音頻道",
-    sentence: "有人進語音就開一間專屬房間，人走了自動收。",
+    sentence: "有人進大廳就開一間語音房，沒人時自動關閉",
     tone: "dark",
+    guide: "auto-channels",
     Demo: AutoChannelsDemo,
   },
 ];
@@ -79,23 +88,35 @@ export function HomePage({ locale }: { locale: Locale }) {
             className="mx-auto flex min-h-[45svh] w-full max-w-[1120px] flex-col justify-end gap-3 px-4 pt-24 pb-8 md:min-h-[55svh] md:px-6 md:pt-32 md:pb-14"
           >
             <h2 className="font-bold text-4xl text-day-ink tracking-tight sm:text-6xl dark:text-white">
-              {t("進來參觀一下")}
+              {t("機器龍的一天")}
             </h2>
             <p className="max-w-xl text-pretty text-day-ink/75 text-lg sm:text-xl dark:text-white/75">
               {t(
-                "用指令打開歡迎訊息、身分組或抽獎的設定卡，再選項目、填資料，不用記一串參數",
+                "早上有新朋友報到，晚上約好一起打遊戲，來看看這一天大家都用機器龍做了什麼",
               )}
             </p>
           </div>
           <HourTrack
             label={t("機器龍的一天")}
-            hours={dayHours.map(({ time, title, sentence, tone, Demo }) => ({
-              time,
-              tone,
-              title: t(title),
-              sentence: t(sentence),
-              demo: <Demo locale={locale} />,
-            }))}
+            hours={dayHours.map(
+              ({ time, title, sentence, tone, guide, Demo }) => ({
+                time,
+                tone,
+                title: t(title),
+                sentence: t(sentence),
+                guide: (
+                  <Link
+                    href={contentPath(locale, `/docs/commands/${guide}`)}
+                    className="inline-flex min-h-10 w-fit items-center gap-1.5 text-sm font-semibold underline-offset-4 hover:underline"
+                  >
+                    <span className="sr-only">{t(title)} </span>
+                    {t("看使用教學")}{" "}
+                    <ArrowRight className="size-4" aria-hidden />
+                  </Link>
+                ),
+                demo: <Demo locale={locale} time={time} />,
+              }),
+            )}
             nightTime={NIGHT_TIME}
             nightTargetId={NIGHT_CHAPTER_ID}
           />

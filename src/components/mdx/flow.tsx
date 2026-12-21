@@ -1,12 +1,19 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
-import { MousePointer2 } from "lucide-react";
+import { useMediaQuery } from "fumadocs-core/utils/use-media-query";
+import { MousePointer2, Pause, Play } from "lucide-react";
+import {
+  motion,
+  useInView,
+  usePageInView,
+  useReducedMotion,
+} from "motion/react";
 import {
   createContext,
   type ReactNode,
   useContext,
   useEffect,
+  useRef,
   useState,
 } from "react";
 import {
@@ -25,26 +32,27 @@ export const EASE_OUT = [0.23, 1, 0.32, 1] as const;
 
 const CHAT = {
   "zh-tw": {
-    time: "今天 21:30",
+    today: "今天",
     used: "使用了",
     ephemeral: { note: "只有你看得到這則訊息", dismiss: "關閉訊息" },
     modalWarning: "這份表單會送給 {app}，請不要分享密碼或其他敏感資訊。",
   },
   "zh-cn": {
-    time: "今天 21:30",
+    today: "今天",
     used: "使用了",
     ephemeral: { note: "只有你能看到这条消息", dismiss: "关闭消息" },
     modalWarning: "这份表单会提交给 {app}，请不要分享密码或其他敏感信息。",
   },
 } satisfies Partial<Record<Locale, unknown>>;
 
-/// The chat chrome every demo message shares: its time, the reply line, the ephemeral note
-/// and the modal's submit warning.
-export function chatCopy(locale: Locale) {
+export type DemoProps = { locale?: Locale; time?: string };
+
+export function chatCopy(locale: Locale, time = "21:30") {
   const chat = localized(CHAT, locale);
 
   return {
     ...chat,
+    time: `${chat.today} ${time}`,
     command: (user: string, path: string) => ({
       user,
       name: commandName(path, locale),
@@ -62,14 +70,21 @@ export function chatCopy(locale: Locale) {
 /** How long before a step ends the hinted button shows as pressed. */
 const PRESS_LEAD = 360;
 
-/// Cycles `steps` every `interval` ms; `pressing` turns on just before each advance.
-export function useLoop(steps: number, interval = 3200) {
+export const DemoActive = createContext(true);
+
+export function useLoop(steps: number, interval = 3200, playing = true) {
+  const active = useContext(DemoActive);
+  const pageVisible = usePageInView();
+  const running = playing && active && pageVisible;
   const [step, setStep] = useState(0);
   const [pressing, setPressing] = useState(false);
 
-  // setTimeout keyed on step so picking a dot restarts the full interval
   useEffect(() => {
     setPressing(false);
+
+    if (!running) {
+      return;
+    }
 
     const press = setTimeout(
       () => setPressing(true),
@@ -83,10 +98,54 @@ export function useLoop(steps: number, interval = 3200) {
       clearTimeout(press);
       clearTimeout(advance);
     };
-  }, [step, steps, interval]);
+  }, [step, steps, interval, running]);
 
-  return [step, setStep, pressing] as const;
+  return [step, setStep, running && pressing] as const;
 }
+
+const controls = {
+  "zh-tw": { play: "播放示範", pause: "暫停示範" },
+  "zh-cn": { play: "播放演示", pause: "暂停演示" },
+  en: { play: "Play demo", pause: "Pause demo" },
+};
+
+export function useAutoplay() {
+  return useMediaQuery("(prefers-reduced-motion: no-preference)") === true;
+}
+
+export function useFlow(locale: Locale, labels: string[], interval?: number) {
+  const t = localized(controls, locale);
+  const ref = useRef<HTMLDivElement>(null);
+  const visible = useInView(ref);
+  const autoplay = useAutoplay();
+  const [override, setPlaying] = useState<boolean>();
+  const playing = override ?? autoplay;
+  const [step, setStep, pressing] = useLoop(
+    labels.length,
+    interval,
+    visible && playing,
+  );
+
+  function onPick(index: number) {
+    setPlaying(false);
+    setStep(index);
+  }
+
+  return {
+    labels,
+    step,
+    onPick,
+    pressing,
+    playback: {
+      ref,
+      playing,
+      label: playing ? t.pause : t.play,
+      toggle: () => setPlaying(!playing),
+    },
+  };
+}
+
+type Playback = ReturnType<typeof useFlow>["playback"];
 
 const PressingContext = createContext(false);
 
@@ -99,28 +158,48 @@ export function StepDots({
   labels,
   step,
   onPick,
+  playback,
 }: {
   labels: string[];
   step: number;
   onPick: (index: number) => void;
+  playback?: Playback;
 }) {
   return (
-    <div className="mb-3 flex flex-wrap items-center gap-1.5">
-      {labels.map((title, index) => (
+    <div className="mb-3 flex items-start gap-1.5">
+      <div className="flex flex-1 flex-wrap items-center gap-1.5">
+        {labels.map((title, index) => (
+          <button
+            key={title}
+            type="button"
+            onClick={() => onPick(index)}
+            aria-current={index === step ? "step" : undefined}
+            className={cn(
+              "min-h-8 cursor-pointer rounded-full px-2.5 py-1 text-xs transition-colors duration-150",
+              index === step
+                ? "bg-discord-blurple text-white"
+                : "bg-discord-embed text-discord-muted hover:text-discord-text",
+            )}
+          >
+            {index + 1}. {title}
+          </button>
+        ))}
+      </div>
+      {playback && (
         <button
-          key={title}
           type="button"
-          onClick={() => onPick(index)}
-          className={cn(
-            "rounded-full px-2.5 py-1 text-xs transition-colors duration-200",
-            index === step
-              ? "bg-discord-blurple text-white"
-              : "bg-discord-embed text-discord-muted hover:text-discord-text",
-          )}
+          onClick={playback.toggle}
+          aria-label={playback.label}
+          title={playback.label}
+          className="grid size-8 shrink-0 cursor-pointer place-items-center rounded-full bg-discord-embed text-discord-muted hover:text-discord-text"
         >
-          {index + 1}. {title}
+          {playback.playing ? (
+            <Pause className="size-4" aria-hidden />
+          ) : (
+            <Play className="size-4" aria-hidden />
+          )}
         </button>
-      ))}
+      )}
     </div>
   );
 }
@@ -219,6 +298,7 @@ export function FlowFrame({
   step,
   onPick,
   pressing = false,
+  playback,
   caption,
   children,
   minHeightClass = "min-h-44",
@@ -226,6 +306,7 @@ export function FlowFrame({
   labels: string[];
   step: number;
   onPick: (index: number) => void;
+  playback?: Playback;
   pressing?: boolean;
   caption: string;
   children: ReactNode;
@@ -233,9 +314,16 @@ export function FlowFrame({
 }) {
   return (
     <DiscordSurface className="text-sm">
-      <StepDots labels={labels} step={step} onPick={onPick} />
+      <StepDots
+        labels={labels}
+        step={step}
+        onPick={onPick}
+        playback={playback}
+      />
       <PressingContext.Provider value={pressing}>
-        <div className={minHeightClass}>{children}</div>
+        <div ref={playback?.ref} className={minHeightClass}>
+          {children}
+        </div>
       </PressingContext.Provider>
       <p className="mt-3 text-xs text-discord-muted">{caption}</p>
     </DiscordSurface>

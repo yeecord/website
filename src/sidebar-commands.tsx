@@ -9,6 +9,7 @@ const sidebarCommands = new Set([
   "giveaway",
   "auto-channels",
   "lock-channel",
+  "radio",
   "member-notification",
   "clear",
   "bot-fight",
