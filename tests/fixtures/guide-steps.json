@@ -150,13 +150,24 @@
   "zh-tw/docs/templates": ["範例會顯示你的名字", "展開「Discord 帳號」"],
   "zh-tw/docs/commands/giveaway": [
     "開獎前都能按「重新參加」",
-    "按「退出抽獎」"
+    "按「退出抽獎」",
+    "「我有參加嗎？」",
+    "按「現在抽獎」才會開獎",
+    "按「得獎名單」",
+    "原本的得獎者都會留在名單上"
   ],
   "zh-tw/docs/commands/role-menu": [
     "選錯了就按「復原」",
     "直接在原本的選單改選"
   ],
   "zh-cn/docs/templates": ["示例会显示你的名字", "展开“Discord 账号”"],
-  "zh-cn/docs/commands/giveaway": ["开奖前都能点“重新参加”", "点“退出抽奖”"],
+  "zh-cn/docs/commands/giveaway": [
+    "开奖前都能点“重新参加”",
+    "点“退出抽奖”",
+    "“我参加了吗？”",
+    "点“现在抽奖”才会开奖",
+    "点“中奖名单”",
+    "原来的中奖者都会留在名单上"
+  ],
   "zh-cn/docs/commands/role-menu": ["选错了就点“撤销”", "直接在原菜单里改选"]
 }

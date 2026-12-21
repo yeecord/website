@@ -2,13 +2,14 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import { Lock, Volume2, X } from "lucide-react";
-import { useRef, useState } from "react";
+import { type ReactNode, useRef, useState } from "react";
 import {
   AppEmoji,
   DiscordButton,
   DiscordContainer,
   DiscordMessage,
   DiscordRow,
+  DiscordSection,
   DiscordStatus,
   DiscordText,
   Interpolate,
@@ -16,6 +17,7 @@ import {
   Spoiler,
   Timestamp,
 } from "~/components/mdx/discord";
+import { DiscordActions } from "~/components/mdx/discord-actions";
 import {
   chatCopy,
   type DemoProps,
@@ -79,10 +81,39 @@ const T = {
       creator: "團長",
       title: "Nitro 抽獎",
       channel: "抽獎區",
-      rules: "抽出 3 位得獎者 · 抽獎會在 {date} ({time}) 結束",
+      actions: "抽獎選單",
+      mine: "我有參加嗎？",
+      open: "你還沒參加「{title}」",
+      check: "我有中獎嗎？",
+      absent: "你沒有參加「{title}」",
+      missed: "你有參加「{title}」，這次沒抽中",
+      prize: "你抽中了「{title}」！",
+      end: "現在開獎",
+      deadline: "開獎",
+      draw: "現在抽獎",
+      question: "抽出「{title}」的得獎者？",
+      warning: "目前 {count} 人參加，抽出後不能撤回",
+      scheduled: "原定 {time} 結束",
+      cancel: "取消",
+      bonus: "補抽 1 位",
+      askBonus: "要為「{title}」補抽 1 位嗎？",
+      keep: "原本的 {count} 位得主都會保留",
+      resend: "重新發送",
+      moved: "這個抽獎已移到新的訊息",
+      view: "查看抽獎",
+      roster: "得獎名單",
+      total: "{count} 位得主",
+      count: "{count} 人參加",
+      me: "@你",
+      entrant: "@社員",
+      back: "上一頁",
+      next: "下一頁",
+      bonusNotice: "恭喜 {winner} 在補抽時抽中「{title}」",
+      host: "由 {creator} 發起",
       date: "10月26日 21:30",
+      early: "剛剛",
       relative: "7 天後",
-      entries: "目前 {count} 人參加",
+      entries: "3 個名額",
       join: "參加抽獎",
       joined: "已參加「{title}」",
       joinedNote: "{count} 人參加，{time} 在 {channel} 抽出 3 位",
@@ -155,10 +186,39 @@ const T = {
       creator: "团长",
       title: "Nitro 抽奖",
       channel: "抽奖区",
-      rules: "抽出 3 位得奖者 · 抽奖会在 {date} ({time}) 结束",
+      actions: "抽奖菜单",
+      mine: "我参加了吗？",
+      open: "你还没参加“{title}”",
+      check: "我中奖了吗？",
+      absent: "你没有参加“{title}”",
+      missed: "你参加了“{title}”，这次没抽中",
+      prize: "你抽中了“{title}”！",
+      end: "现在开奖",
+      deadline: "开奖",
+      draw: "现在抽奖",
+      question: "抽出“{title}”的中奖者？",
+      warning: "目前 {count} 人参加，抽出后不能撤回",
+      scheduled: "原定 {time} 结束",
+      cancel: "取消",
+      bonus: "补抽 1 位",
+      askBonus: "要为“{title}”补抽 1 位吗？",
+      keep: "原来的 {count} 位得主都会保留",
+      resend: "重新发送",
+      moved: "这个抽奖已移到新消息",
+      view: "查看抽奖",
+      roster: "中奖名单",
+      total: "{count} 位中奖者",
+      count: "{count} 人参加",
+      me: "@你",
+      entrant: "@社员",
+      back: "上一页",
+      next: "下一页",
+      bonusNotice: "恭喜 {winner} 在补抽时抽中“{title}”",
+      host: "由 {creator} 发起",
       date: "10月26日 21:30",
+      early: "刚刚",
       relative: "7 天后",
-      entries: "目前 {count} 人参加",
+      entries: "3 个名额",
       join: "参加抽奖",
       joined: "已参加“{title}”",
       joinedNote: "{count} 人参加，{time} 在 {channel} 抽出 3 位",
@@ -466,152 +526,440 @@ export function RoleMenuDemo({ locale = "zh-tw", time }: DemoProps) {
   );
 }
 
+function GiveawayRow({ children }: { children: ReactNode }) {
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+      {children}
+    </div>
+  );
+}
+
+function GiveawayNames({
+  names,
+  separator,
+}: {
+  names: string[];
+  separator: string;
+}) {
+  return names.flatMap((winner, index) => [
+    index > 0 ? separator : null,
+    <span className="whitespace-nowrap" key={winner}>
+      <Mention>{winner}</Mention>
+    </span>,
+  ]);
+}
+
+type GiveawayReceipt =
+  "joined" | "already" | "left" | "open" | "check" | "ask" | "add" | "roster";
+
 export function GiveawayFlowDemo({ locale = "zh-tw", time }: DemoProps) {
   const t = localized(T, locale).giveaway;
   const chat = chatCopy(locale, time);
-  const [step, setStep] = useState(0);
+  const [draw, setDraw] = useState<"open" | "early" | "scheduled">("open");
   const [entered, setEntered] = useState(false);
-  const { receipt, setReceipt, show, dismiss } = useReceipt<
-    "joined" | "already" | "left"
-  >();
+  const [extra, setExtra] = useState(0);
+  const [sentAgain, setSentAgain] = useState(false);
+  const [page, setPage] = useState(0);
+  const { receipt, setReceipt, show, restoreFocus, dismiss } =
+    useReceipt<GiveawayReceipt>();
   const count = entered ? 49 : 48;
+  const ended = draw !== "open";
+  const drawnAt = draw === "early" ? t.early : t.date;
   const relative = <Timestamp>{t.relative}</Timestamp>;
   const channel = <Mention>#{t.channel}</Mention>;
-  const winners = t.winners.flatMap((winner, index) => [
-    index > 0 ? t.separator : null,
-    <Mention key={winner}>{winner}</Mention>,
-  ]);
+  const creator = (
+    <span className="whitespace-nowrap">
+      <Mention>@{t.creator}</Mention>
+    </span>
+  );
+  const winners = [
+    ...t.winners,
+    ...Array.from({ length: extra }, (_, index) =>
+      entered && index === 0 ? t.me : t.entrant + " " + (index + 4),
+    ),
+  ];
+  const names = <GiveawayNames names={t.winners} separator={t.separator} />;
+  const latest = winners.at(-1);
+  const total = (
+    <Interpolate text={t.total} values={{ count: winners.length }} />
+  );
+  const pageSize = 12;
+  const pages = Math.ceil(winners.length / pageSize);
+  const visible = winners.slice(page * pageSize, (page + 1) * pageSize);
+  const onList = winners.includes(t.me);
+  const report = (
+    <DiscordText className="text-pretty">
+      <p>
+        {onList ? <AppEmoji name="party_popper" /> : null}{" "}
+        <Interpolate
+          text={onList ? t.prize : entered ? t.missed : t.absent}
+          values={{ title: t.title }}
+        />
+      </p>
+    </DiscordText>
+  );
+
+  function pick(next: typeof draw) {
+    if (next === draw) {
+      return;
+    }
+    setReceipt(null);
+    setDraw(next);
+    setExtra(0);
+    setSentAgain(false);
+  }
+
+  function join(button: HTMLButtonElement) {
+    show(button, entered ? "already" : "joined");
+    setEntered(true);
+  }
+
+  const actions = (
+    <DiscordActions
+      label={t.actions}
+      actions={
+        ended
+          ? [
+              {
+                label: t.check,
+                emoji: "eyes",
+                onPick: (button) => show(button, "check"),
+              },
+              ...(winners.length < count
+                ? [
+                    {
+                      label: t.bonus,
+                      emoji: "dice",
+                      onPick: (button: HTMLButtonElement) =>
+                        show(button, "add"),
+                    },
+                  ]
+                : []),
+              {
+                label: t.resend,
+                emoji: "send",
+                onPick: () => {
+                  setSentAgain(true);
+                  setReceipt(null);
+                },
+              },
+            ]
+          : [
+              {
+                label: t.mine,
+                emoji: "clipboard",
+                onPick: (button) => show(button, entered ? "already" : "open"),
+              },
+              {
+                label: t.end,
+                emoji: "stop",
+                danger: true,
+                onPick: (button) => show(button, "ask"),
+              },
+            ]
+      }
+    />
+  );
+
+  const card = useRef<HTMLDivElement>(null);
+  const buttonClass = "min-w-0! max-w-full text-nowrap px-2! sm:px-3!";
+  const enter = (
+    <DiscordButton
+      className={buttonClass}
+      variant="primary"
+      emoji="party_popper"
+      onClick={(event) => {
+        if (receipt === "open") {
+          restoreFocus();
+          setEntered(true);
+          setReceipt("joined");
+        } else {
+          join(event.currentTarget);
+        }
+      }}
+    >
+      {t.join}
+    </DiscordButton>
+  );
+  const outcome = (
+    <DiscordText className="text-pretty [word-break:keep-all]">
+      <p>
+        <AppEmoji name="party_popper" />{" "}
+        {extra ? (
+          total
+        ) : (
+          <Interpolate text={t.won} values={{ winners: names }} />
+        )}
+      </p>
+      <small>
+        <Interpolate
+          text={t.ended}
+          values={{
+            count,
+            time: (
+              <span className="whitespace-nowrap">
+                <Timestamp>{drawnAt}</Timestamp>
+              </span>
+            ),
+          }}
+        />
+      </small>
+    </DiscordText>
+  );
+
+  function reply() {
+    switch (receipt) {
+      case "check":
+        return report;
+      case "open":
+        return (
+          <GiveawayRow>
+            <DiscordText className="text-pretty">
+              <Interpolate text={t.open} values={{ title: t.title }} />
+            </DiscordText>
+            {enter}
+          </GiveawayRow>
+        );
+      case "left":
+      case "joined":
+      case "already":
+        return (
+          <>
+            <DiscordStatus
+              emoji={receipt === "already" ? "info" : "check"}
+              title={
+                <Interpolate text={t[receipt]} values={{ title: t.title }} />
+              }
+              notes={
+                entered
+                  ? [
+                      <Interpolate
+                        key="note"
+                        text={
+                          receipt === "already" ? t.alreadyNote : t.joinedNote
+                        }
+                        values={{ count, time: relative, channel }}
+                      />,
+                    ]
+                  : []
+              }
+            />
+            <DiscordRow>
+              <DiscordButton
+                variant={entered ? "secondary" : "primary"}
+                onClick={() => {
+                  setReceipt(entered ? "left" : "joined");
+                  setEntered(!entered);
+                }}
+              >
+                {entered ? t.leave : t.rejoin}
+              </DiscordButton>
+            </DiscordRow>
+          </>
+        );
+      case "ask":
+      case "add": {
+        const bonus = receipt === "add";
+
+        return (
+          <>
+            <DiscordText>
+              <p>
+                <Interpolate
+                  text={bonus ? t.askBonus : t.question}
+                  values={{ title: t.title }}
+                />
+              </p>
+              <small>
+                <Interpolate
+                  text={bonus ? t.keep : t.warning}
+                  values={{ count: bonus ? winners.length : count }}
+                />
+              </small>
+              {bonus ? null : (
+                <small>
+                  <Interpolate text={t.scheduled} values={{ time: relative }} />
+                </small>
+              )}
+            </DiscordText>
+            <DiscordRow>
+              <DiscordButton
+                variant={bonus ? "primary" : "danger"}
+                onClick={() => {
+                  dismiss();
+                  if (bonus) {
+                    setExtra(extra + 1);
+                  } else {
+                    pick("early");
+                  }
+                }}
+              >
+                {bonus ? t.bonus : t.draw}
+              </DiscordButton>
+              <DiscordButton onClick={dismiss}>{t.cancel}</DiscordButton>
+            </DiscordRow>
+          </>
+        );
+      }
+      case "roster":
+        return (
+          <>
+            {report}
+            <DiscordContainer accent>
+              <DiscordText>
+                <strong>{total}</strong>
+                {visible.map((winner, index) =>
+                  index % 3 === 0 ? (
+                    <p key={winner}>
+                      <GiveawayNames
+                        names={visible.slice(index, index + 3)}
+                        separator={t.separator}
+                      />
+                    </p>
+                  ) : null,
+                )}
+              </DiscordText>
+              {pages > 1 ? (
+                <DiscordRow>
+                  <DiscordButton
+                    disabled={page === 0}
+                    onClick={() => setPage(page - 1)}
+                  >
+                    {t.back}
+                  </DiscordButton>
+                  <DiscordButton disabled>
+                    {page + 1} / {pages}
+                  </DiscordButton>
+                  <DiscordButton
+                    disabled={page === pages - 1}
+                    onClick={() => setPage(page + 1)}
+                  >
+                    {t.next}
+                  </DiscordButton>
+                </DiscordRow>
+              ) : null}
+            </DiscordContainer>
+          </>
+        );
+      default:
+        return null;
+    }
+  }
 
   return (
     <InteractiveDemo label={t.label}>
       <StepDots
         labels={t.steps}
-        step={step}
-        onPick={(next) => {
-          if (next !== step) {
-            setReceipt(null);
-            setStep(next);
-          }
-        }}
+        step={ended ? 1 : 0}
+        onPick={(index) => pick(index === 0 ? "open" : "scheduled")}
       />
-      <DiscordMessage
-        time={chat.time}
-        command={chat.command(t.creator, "giveaway create")}
-      >
-        <DiscordContainer accent>
-          <DiscordText>
-            <h2>{t.title}</h2>
-          </DiscordText>
-          {step === 1 ? (
-            <>
+      {sentAgain ? (
+        <DiscordMessage
+          time={chat.time}
+          command={chat.command(t.creator, "giveaway create")}
+        >
+          <DiscordContainer accent>
+            <DiscordText>
+              <h2>{t.title}</h2>
+              <p>{t.moved}</p>
+            </DiscordText>
+            <DiscordRow>
+              <DiscordButton
+                variant="link"
+                onClick={() => card.current?.querySelector("button")?.focus()}
+              >
+                {t.view}
+              </DiscordButton>
+            </DiscordRow>
+          </DiscordContainer>
+        </DiscordMessage>
+      ) : null}
+      <div ref={card} className={sentAgain ? "mt-4" : undefined}>
+        <DiscordMessage
+          time={chat.time}
+          command={
+            sentAgain ? undefined : chat.command(t.creator, "giveaway create")
+          }
+        >
+          <DiscordContainer
+            accent
+            className="w-[22rem] max-w-full gap-3 p-3 sm:p-4"
+          >
+            <DiscordSection accessory={actions}>
               <DiscordText>
-                <p>
-                  <AppEmoji name="party_popper" />{" "}
-                  <Interpolate text={t.won} values={{ winners }} />
-                </p>
+                <h2 className="text-lg! sm:text-xl!">{t.title}</h2>
+                {ended ? null : (
+                  <small>
+                    <span className="whitespace-nowrap">
+                      {relative} {t.deadline}
+                    </span>{" "}
+                    · {creator}
+                  </small>
+                )}
               </DiscordText>
-              <DiscordText>
-                <small>
-                  <Interpolate
-                    text={t.ended}
-                    values={{
-                      count,
-                      time: <Timestamp>{t.date}</Timestamp>,
+            </DiscordSection>
+            {ended ? (
+              extra ? (
+                <GiveawayRow>
+                  {outcome}
+                  <DiscordButton
+                    className={buttonClass}
+                    onClick={(event) => {
+                      setPage(0);
+                      show(event.currentTarget, "roster");
                     }}
-                  />
-                </small>
-              </DiscordText>
-            </>
-          ) : (
-            <>
-              <DiscordText>
-                <small>
-                  <Interpolate
-                    text={t.rules}
-                    values={{
-                      date: <Timestamp>{t.date}</Timestamp>,
-                      time: relative,
-                    }}
-                  />
-                </small>
-              </DiscordText>
-              <DiscordText>
-                <small>
-                  <Interpolate text={t.entries} values={{ count }} />
-                </small>
-              </DiscordText>
-              <DiscordRow>
-                <DiscordButton
-                  variant="primary"
-                  emoji="party_popper"
-                  onClick={(event) => {
-                    show(event.currentTarget, entered ? "already" : "joined");
-                    setEntered(true);
-                  }}
-                >
-                  {t.join}
-                </DiscordButton>
-              </DiscordRow>
-            </>
-          )}
-        </DiscordContainer>
-      </DiscordMessage>
+                  >
+                    {t.roster}
+                  </DiscordButton>
+                </GiveawayRow>
+              ) : (
+                outcome
+              )
+            ) : (
+              <GiveawayRow>
+                <DiscordText className="text-sm! tabular-nums">
+                  <span className="whitespace-nowrap">{t.entries}</span> ·{" "}
+                  <span className="whitespace-nowrap">
+                    <Interpolate text={t.count} values={{ count }} />
+                  </span>
+                </DiscordText>
+                {enter}
+              </GiveawayRow>
+            )}
+          </DiscordContainer>
+        </DiscordMessage>
+      </div>
       <div aria-live="polite" aria-atomic="true">
-        {step === 0 && receipt ? (
+        {receipt ? (
           <div className="mt-4">
             <DiscordMessage
               time={chat.time}
               ephemeral={{ ...chat.ephemeral, onDismiss: dismiss }}
             >
-              <DiscordStatus
-                emoji={receipt === "already" ? "info" : "check"}
-                title={
-                  <Interpolate text={t[receipt]} values={{ title: t.title }} />
-                }
-                notes={
-                  entered
-                    ? [
-                        <Interpolate
-                          key="note"
-                          text={
-                            receipt === "already" ? t.alreadyNote : t.joinedNote
-                          }
-                          values={{ count, time: relative, channel }}
-                        />,
-                      ]
-                    : []
-                }
-              />
-              <DiscordRow>
-                <DiscordButton
-                  variant={entered ? "secondary" : "primary"}
-                  onClick={() => {
-                    setReceipt(entered ? "left" : "joined");
-                    setEntered(!entered);
-                  }}
-                >
-                  {entered ? t.leave : t.rejoin}
-                </DiscordButton>
-              </DiscordRow>
+              {reply()}
             </DiscordMessage>
           </div>
         ) : null}
       </div>
-      {step === 1 ? (
-        <MessageEnter key="announced" className="mt-4">
-          <DiscordMessage time={t.date}>
-            <DiscordText>
+      {ended ? (
+        <MessageEnter key={extra} className="mt-4">
+          <DiscordMessage time={drawnAt}>
+            <DiscordText className="text-pretty [word-break:keep-all]">
               <p>
                 <AppEmoji name="party_popper" />{" "}
                 <Interpolate
-                  text={t.announcement}
-                  values={{ winners, title: t.title }}
+                  text={extra ? t.bonusNotice : t.announcement}
+                  values={{
+                    winners: names,
+                    title: t.title,
+                    winner: latest ? <Mention>{latest}</Mention> : null,
+                  }}
                 />
               </p>
               <small>
                 <Interpolate
-                  text={t.announcementNote}
-                  values={{ count, creator: <Mention>@{t.creator}</Mention> }}
+                  text={extra ? t.host : t.announcementNote}
+                  values={{ count, creator }}
                 />
               </small>
             </DiscordText>
