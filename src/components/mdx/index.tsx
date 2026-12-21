@@ -31,6 +31,7 @@ import {
 import {
   AdventureBoardingDemo,
   AdventureBreakDemo,
+  PracticeTurn,
 } from "~/components/mdx/adventure-flows";
 import { CommandPermissionsDemo } from "~/components/mdx/command-permissions-flow";
 import {
@@ -61,6 +62,7 @@ export const mdxComponents = {
   Adsense,
   AdventureBoardingDemo,
   AdventureBreakDemo,
+  PracticeTurn,
   AutoChannelsDemo,
   BattleCardAnatomy,
   BranchReplay,
@@ -102,6 +104,7 @@ export function localeMdxComponents(locale: Locale) {
   return {
     AdventureBoardingDemo: () => <AdventureBoardingDemo locale={locale} />,
     AdventureBreakDemo: () => <AdventureBreakDemo locale={locale} />,
+    PracticeTurn: () => <PracticeTurn locale={locale} />,
     AutoChannelsDemo: () => <AutoChannelsDemo locale={locale} />,
     BattleCardAnatomy: () => <BattleCardAnatomy locale={locale} />,
     Callout: (props: ComponentProps<typeof defaultMdxComponents.Callout>) => {

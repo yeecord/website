@@ -5,6 +5,7 @@ import { useState } from "react";
 import {
   AppEmoji,
   DiscordButton,
+  DiscordChat,
   DiscordContainer,
   DiscordMessage,
   DiscordRow,
@@ -35,6 +36,20 @@ const T = {
       tide: "今天風平浪靜",
       board: "上船",
       solo: "一個人出發",
+      practice: "先練一場",
+      destination: "#練習戰",
+    },
+    practice: {
+      title: "練習戰・濃霧",
+      attack: "攻擊",
+      defend: "防禦",
+      counter: "迎擊",
+      undo: "退回一招",
+      opening: "赤尾鳶準備俯衝，這一下會扣 55 點血",
+      health: "你剩",
+      energy: "格能量",
+      boss: "赤尾鳶剩",
+      hp: "點血",
     },
     breaking: {
       caption: "兩個人在同一次俯衝都按破甲，才能中斷並拆掉一層羽甲",
@@ -52,12 +67,88 @@ const T = {
       tide: "今天风平浪静",
       board: "上船",
       solo: "一个人出发",
+      practice: "先练一场",
+      destination: "#练习战",
+    },
+    practice: {
+      title: "练习战・浓雾",
+      attack: "攻击",
+      defend: "防御",
+      counter: "迎击",
+      undo: "撤回一步",
+      opening: "赤尾鸢准备俯冲，这一下会扣 55 点血",
+      health: "你还剩",
+      energy: "格能量",
+      boss: "赤尾鸢还剩",
+      hp: "点血",
     },
     breaking: {
       caption: "两个人在同一次俯冲都按破甲，才能打断并拆掉一层羽甲",
     },
   },
 } satisfies Partial<Record<Locale, unknown>>;
+
+// The opening in yeecord's rpg_practice fixture, with the same tide and opponent.
+const outcomes = {
+  opening: { health: 90, energy: 1, boss: 75 },
+  attack: { health: 35, energy: 2, boss: 63 },
+  defend: { health: 85, energy: 2, boss: 75 },
+  counter: { health: 85, energy: 0, boss: 53 },
+};
+
+const choices: (keyof Omit<typeof outcomes, "opening">)[] = [
+  "attack",
+  "defend",
+  "counter",
+];
+
+export function PracticeTurn({ locale = "zh-tw" }: { locale?: Locale }) {
+  const t = localized(T, locale).practice;
+  const [move, setMove] = useState<keyof typeof outcomes>("opening");
+  const result = outcomes[move];
+
+  return (
+    <DiscordChat>
+      <DiscordMessage time={chatCopy(locale).time}>
+        <DiscordContainer accent>
+          <DiscordText>
+            <h2>
+              <AppEmoji name="play" /> {t.title}
+            </h2>
+          </DiscordText>
+          <div role="status" aria-atomic="true" className="tabular-nums">
+            <DiscordText>
+              {move === "opening" ? t.opening : <strong>{t[move]}</strong>}
+              <br />
+              {t.health} {result.health} {t.hp} · {result.energy} {t.energy}
+              <br />
+              {t.boss} {result.boss} {t.hp}
+            </DiscordText>
+          </div>
+          <DiscordRow>
+            {choices.map((action) => (
+              <DiscordButton
+                key={action}
+                variant={action === move ? "primary" : "secondary"}
+                onClick={() => setMove(action)}
+              >
+                {t[action]}
+              </DiscordButton>
+            ))}
+          </DiscordRow>
+          <DiscordRow>
+            <DiscordButton
+              disabled={move === "opening"}
+              onClick={() => setMove("opening")}
+            >
+              {t.undo}
+            </DiscordButton>
+          </DiscordRow>
+        </DiscordContainer>
+      </DiscordMessage>
+    </DiscordChat>
+  );
+}
 
 /** Start the first turn when the invited player boards. */
 export function AdventureBoardingDemo({
@@ -103,6 +194,11 @@ export function AdventureBoardingDemo({
                     {t.boarding.board}
                   </HintedButton>
                   <DiscordButton>{t.boarding.solo}</DiscordButton>
+                  <a href={t.boarding.destination}>
+                    <DiscordButton emoji="play">
+                      {t.boarding.practice}
+                    </DiscordButton>
+                  </a>
                 </DiscordRow>
               </DiscordContainer>
             </DiscordMessage>
