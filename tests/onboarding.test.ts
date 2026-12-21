@@ -57,3 +57,17 @@ for (const [site, expected] of Object.entries(sites)) {
     }
   });
 }
+
+const instructions: Record<string, string[]> = JSON.parse(
+  readFileSync("tests/fixtures/first-steps.json", "utf8"),
+);
+
+for (const [path, lines] of Object.entries(instructions)) {
+  test("First steps at " + path, () => {
+    const guide = readFileSync(`dist/public/${path}.md`, "utf8");
+
+    for (const line of lines) {
+      ok(guide.includes(line), line);
+    }
+  });
+}
