@@ -24,20 +24,20 @@ index: true
 
 ## 服务器管理
 
-下表列出你使用命令时需要的权限，点击命令名称可以查看机器龙本身需要哪些权限
+表格列出的是你使用命令时需要的权限，点击命令名称就能查看设置步骤
 
 | 命令 | 说明 | 你需要的权限 |
 | ---- | ---- | -------- |
 | [<Cmd name="auto-channels" />](./auto-channels.mdx) | 动态语音频道 | 管理频道 |
 | [<Cmd name="lock-channel" />](./lock-channel.mdx) | 给语音频道设置密码 | 管理频道 |
-| <Cmd name="afk-channel" /> | 设置 AFK 语音频道 | 管理服务器 |
-| [<Cmd name="clear" />](./clear.mdx) | 用 <Cmd name="clear add" /> 指定要删除的消息数量 | 管理消息 |
+| [<Cmd name="afk-channel" />](./utility.mdx#待命频道) | 指定机器龙平时待在哪个语音频道 | 管理服务器 |
+| [<Cmd name="clear" />](./clear.mdx) | 批量删除消息 | 管理消息 |
 | [<Cmd name="bot-fight" />](./bot-fight.mdx) | 防范广告和诈骗账号 | 封禁成员、管理消息 |
 | [<Cmd name="auto-role" />](./auto-role.mdx) | 自动为新成员分配指定的身份组 | 管理身份组 |
 | [<Cmd name="role-menu" />](./role-menu.mdx) | 让成员自己选择身份组 | 管理身份组 |
 | [<Cmd name="member-notification" />](./member-notification.mdx) | 成员加入／退出通知 | 管理服务器 |
 | [<Cmd name="form" />](./form.mdx) | 表单与回报系统 | 管理频道 |
-| <Cmd name="language" /> | 设置机器龙在这个服务器使用的语言，也支持粤语 | 管理服务器 |
+| [<Cmd name="language" />](./utility.mdx#语言) | 设置机器龙在这个服务器使用的语言，也支持粤语 | 管理服务器 |
 | [<Cmd name="settings" />](./utility.mdx#服务器设置) | 查看已启用的功能和机器龙缺少的权限 | 管理服务器 |
 
 ## 活动
@@ -51,9 +51,9 @@ index: true
 
 | 命令 | 说明 | 到处可用 |
 | ---- | ---- | -------- |
-| <Cmd name="1a2b" /> | 1A2B 猜数字小游戏 | ✅ |
+| [<Cmd name="1a2b" />](./utility.mdx#娱乐) | 1A2B 猜数字小游戏 | ✅ |
 | [<Cmd name="lol" />](./lol.mdx) | 英雄联盟战绩查询 | |
-| <Cmd name="minecraft" /> | 查询 Minecraft 玩家／服务器 | ✅ |
+| [<Cmd name="minecraft" />](./utility.mdx#查询) | 查询 Minecraft 玩家／服务器 | ✅ |
 
 ## 实用工具
 
@@ -61,22 +61,22 @@ index: true
 
 | 命令 | 说明 | 到处可用 |
 | ---- | ---- | -------- |
-| <Cmd name="status" /> | 机器人状态 | ✅ |
-| <Cmd name="guild" /> | 服务器信息 | |
-| <Cmd name="avatar" /> | 查看自己或其他成员的头像 | ✅ |
-| <Cmd name="banner" /> | 获取用户横幅 | ✅ |
-| <Cmd name="quote" /> | 把消息做成名言图片 | |
-| <Cmd name="pick" /> | 帮你选一个答案 | ✅ |
-| <Cmd name="random" /> | 随机抽数字或语音频道成员 | ✅ |
-| <Cmd name="bullshit" /> | 道歉文、情书生成器 | ✅ |
-| <Cmd name="feedback" /> | 反馈问题或提供建议 | ✅ |
-| <Cmd name="delete-data" /> | 移除账号绑定、游戏和旧版数据 | ✅ |
-| <Cmd name="help" /> | 查询命令和旧功能的替代用法 | ✅ |
+| [<Cmd name="status" />](./utility.mdx#查询) | 机器人状态 | ✅ |
+| [<Cmd name="guild" />](./utility.mdx#查询) | 服务器信息 | |
+| [<Cmd name="avatar" />](./utility.mdx#查询) | 查看自己或其他成员的头像 | ✅ |
+| [<Cmd name="banner" />](./utility.mdx#查询) | 获取用户横幅 | ✅ |
+| [<Cmd name="quote" />](./utility.mdx#图片卡片) | 把消息做成名言图片 | |
+| [<Cmd name="pick" />](./utility.mdx#娱乐) | 帮你选一个答案 | ✅ |
+| [<Cmd name="random" />](./utility.mdx#娱乐) | 抽数字或从语音频道抽人 | 仅限抽数字 |
+| [<Cmd name="bullshit" />](./utility.mdx#娱乐) | 道歉文、情书生成器 | ✅ |
+| [<Cmd name="feedback" />](./utility.mdx#反馈问题) | 反馈问题或提供建议 | ✅ |
+| [<Cmd name="delete-data" />](./utility.mdx#删除数据) | 移除账号绑定、游戏和旧版数据 | ✅ |
+| [<Cmd name="help" />](./utility.mdx#帮助) | 查询命令和旧功能的替代用法 | ✅ |
 
 ## 图片与趣味
 
 | 命令 | 说明 | 到处可用 |
 | ---- | ---- | -------- |
-| <Cmd name="fortune" /> | 获取今天的签诗卡片 | ✅ |
-| <Cmd name="compat" /> | 生成两人的相性卡片 | ✅ |
-| <Cmd name="fake" /> | 把文字做成新闻、聊天室、搜索或奖状风格的图片 | ✅ |
+| [<Cmd name="fortune" />](./utility.mdx#图片卡片) | 获取今天的签诗卡片 | ✅ |
+| [<Cmd name="compat" />](./utility.mdx#图片卡片) | 生成两人的相性卡片 | ✅ |
+| [<Cmd name="fake" />](./utility.mdx#图片卡片) | 把文字做成新闻、聊天室、搜索或奖状风格的图片 | ✅ |
