@@ -40,6 +40,7 @@ import {
   staticPageHead,
 } from "./src/localized-pages-plugin";
 import { blogPostHead } from "./src/blog/head";
+import { announcementPlugin } from "./src/announcement";
 import { blogListingsPlugin } from "./src/blog/listings-plugin";
 import { docsPageHead } from "./src/docs-head";
 import { componentEmbedPlugin } from "./src/component-embed";
@@ -152,6 +153,7 @@ export const app = createPress(
   localizedPagesPlugin(),
   ogPlugin(),
   componentEmbedPlugin(),
+  announcementPlugin(),
   blogPlugin({ source: "blog" }),
   blogListingsPlugin(),
 );

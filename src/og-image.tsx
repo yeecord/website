@@ -249,6 +249,7 @@ function PageText({
           margin: 0,
           lineClamp: 3,
           textOverflow: "ellipsis",
+          textWrap: "balance",
         }}
       >
         {title}

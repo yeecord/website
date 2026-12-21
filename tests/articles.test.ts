@@ -32,3 +32,17 @@ test("the article reserves space for ads in each language", () => {
     ok(html.includes(slot.replace("廣告", label)), locale);
   }
 });
+
+test("the rewrite timeline follows the published milestones", () => {
+  const page = readFileSync(
+    "dist/public/zh-tw/blog/new-yeecord/index.html",
+    "utf8",
+  );
+  const rows = page.matchAll(
+    /<time[^>]*>([0-9]{4}\.[0-9]{2})<\/time><span[^>]*>([^<]+)<\/span>/g,
+  );
+  const timeline = Array.from(rows, ([, date, title]) => `${date} ${title}`);
+  const expected = readFileSync("tests/fixtures/branch-history.txt", "utf8");
+
+  strictEqual(timeline.join("\n"), expected.trim());
+});

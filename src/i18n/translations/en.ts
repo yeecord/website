@@ -322,4 +322,6 @@ export const en = {
   "用 /冒險 揪朋友出海，趁赤尾鳶俯衝時一起按「破甲」，就能拆掉一層羽甲":
     "Invite a friend with /adventure. Both of you can press Break during the Redtail Kite’s dive to strip away a layer of armor.",
   再一下就中斷: "One more break interrupts",
+  "機器龍要改版了，原本的設定會保留嗎？":
+    "Will my server settings carry over to the new Yeecord?",
 } satisfies Record<keyof typeof zhCn, string>;

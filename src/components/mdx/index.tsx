@@ -3,6 +3,7 @@ import { ImageZoom } from "fumadocs-ui/components/image-zoom";
 import defaultMdxComponents from "fumadocs-ui/mdx";
 import type { ComponentProps, FC, ImgHTMLAttributes } from "react";
 import Adsense from "~/components/mdx/Adsense";
+import { BranchReplay } from "~/components/mdx/branch-replay";
 import {
   DiscordButton,
   DiscordChat,
@@ -62,6 +63,7 @@ export const mdxComponents = {
   AdventureBreakDemo,
   AutoChannelsDemo,
   BattleCardAnatomy,
+  BranchReplay,
   ChannelPermissionDemo,
   CommandPermissionsDemo,
   CoverCompare,

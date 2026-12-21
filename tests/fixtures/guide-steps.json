@@ -1,4 +1,12 @@
 {
+  "zh-tw/blog/new-yeecord": [
+    "[雨港](/zh-tw/docs/commands/adventure)",
+    "打 `/冒險` 就能揪朋友上船。看到赤尾鳶準備俯衝",
+    "[`/成就`](/zh-tw/docs/commands/adventure#成就)",
+    "[`/稱號`](/zh-tw/docs/commands/adventure#稱號)",
+    "[音樂電台](/zh-tw/docs/commands/radio)",
+    "打 `/電台` 就能選 lo-fi、鋼琴或爵士樂來聽"
+  ],
   "zh-tw/docs/faq": [
     "- **每個頻道都找不到機器龍的指令**　請管理員到[安裝頁](/install)選「裝進伺服器」，替原本的伺服器重新授權，不用先把機器龍踢出去",
     "可以，到[安裝頁](/install)選「裝到我的帳號」，授權後在私訊打 `/` 就能選指令",
