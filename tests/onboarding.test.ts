@@ -64,7 +64,14 @@ const instructions: Record<string, string[]> = JSON.parse(
 
 for (const [path, lines] of Object.entries(instructions)) {
   test("First steps at " + path, () => {
-    const guide = readFileSync(`dist/public/${path}.md`, "utf8");
+    const [page, hash] = path.split("#");
+    const guide = readFileSync(`dist/public/${page}.md`, "utf8");
+
+    if (hash) {
+      const html = readFileSync(`dist/public/${page}/index.html`, "utf8");
+
+      ok(html.includes(` id="${hash}"`), hash);
+    }
 
     for (const line of lines) {
       ok(guide.includes(line), line);
