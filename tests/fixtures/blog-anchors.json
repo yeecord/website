@@ -57,5 +57,26 @@
     "5-選擇正確的音樂機器人",
     "進階排解技巧",
     "如果是自己託管的機器人卡頓"
+  ],
+  "zh-tw/blog/top-chinese-discord-bot": [
+    "中文機器人的發展",
+    "如何找到中文的機器人",
+    "熱門的中文機器人",
+    "1-yee-式機器龍---集成大量實用功能",
+    "2-empressival---特戰玩家的最愛",
+    "3-avery---防詐騙連結",
+    "discord-機器人的未來"
+  ],
+  "zh-tw/blog/discord-permissions-you-need-to-know": [
+    "為什麼要使用-discord",
+    "什麼是-discord-身分組",
+    "炸群是什麼",
+    "最小權限原則",
+    "確切防範炸群的-3-個權限設定",
+    "管理-webhooks",
+    "提及everyonehere-和所有身分組",
+    "管理員",
+    "啟用-2fa",
+    "免費-discord-nitro"
   ]
 }

@@ -3,5 +3,7 @@
   "zh-tw/blog/how-to-invite-bot": "## [以前打 &p 就能點歌，現在怎麼用機器龍？](https://yeecord.com/zh-tw/blog/how-to-invite-bot)\n舊版的點歌和歌單都停用了。這篇保留當年的播放畫面，也說明現在怎麼把機器龍加進伺服器，或只裝在自己的 Discord 帳號上。",
   "zh-tw/blog/thats-why-i-gave-up-on-music": "## [所以我放棄了音樂？聊聊機器龍為什麼停用點歌](https://yeecord.com/zh-tw/blog/thats-why-i-gave-up-on-music)\n同一首歌，手機播得出來，機器龍卻不行。從你在 Discord 點歌到整個頻道聽見音樂，中間還得經過我們的主機。",
   "zh-tw/blog/discord-bot-troubleshooting": "## [Discord 機器人沒反應，先從哪裡查？](https://yeecord.com/zh-tw/blog/discord-bot-troubleshooting)\n邀請時找不到伺服器、打了指令沒反應，或是機器人進了語音頻道卻沒聲音，這幾種情況要查的地方都不一樣。",
-  "zh-tw/blog/fix-music-lag": "## [Discord 聽音樂斷斷續續，怎麼找出原因？](https://yeecord.com/zh-tw/blog/fix-music-lag)\n先問朋友有沒有聽到同一段音樂卡住，再決定要查自己的耳機和網路、語音頻道，還是機器人的主機。"
+  "zh-tw/blog/fix-music-lag": "## [Discord 聽音樂斷斷續續，怎麼找出原因？](https://yeecord.com/zh-tw/blog/fix-music-lag)\n先問朋友有沒有聽到同一段音樂卡住，再決定要查自己的耳機和網路、語音頻道，還是機器人的主機。",
+  "zh-tw/blog/top-chinese-discord-bot": "## [那三隻中文 Discord 機器人，後來怎麼了？](https://yeecord.com/zh-tw/blog/top-chinese-discord-bot)\n以前用機器龍放歌、用 Empressival 查特戰商店，還有 Avery 幫忙抓釣魚連結。幾年過去，機器龍停了點歌，Empressival 也收了。",
+  "zh-tw/blog/discord-permissions-you-need-to-know": "## [Discord 身分組權限，先查這三項](https://yeecord.com/zh-tw/blog/discord-permissions-you-need-to-know)\n已經把 @everyone 的權限關掉了，怎麼還有人能標註全體？從機器龍社群的身分組清單，看哪裡還要檢查。"
 }
