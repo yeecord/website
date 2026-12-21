@@ -289,8 +289,8 @@ export const en = {
   機器龍的一天: "A day with the dinosaur",
   表單: "Forms",
   投票: "Polls",
-  "晚餐吃什麼？讓大家投票決定，最多列 18 個選項":
-    "What’s for dinner? Put up to 18 options to a vote.",
+  "先投一票，改變心意就按另一個選項":
+    "Cast a vote, then pick another option to switch.",
   小龍: "Xiaolong",
   "第 1 回合，赤尾鳶有兩層羽甲，準備俯衝小龍，傷害 55 點":
     "Turn 1. The Redtail Kite still has two layers of plumage and is about to dive at Xiaolong for 55 damage.",

@@ -18,11 +18,6 @@ import {
   Timestamp,
 } from "~/components/mdx/discord";
 import {
-  DiscordModal,
-  DiscordTextFields,
-} from "~/components/mdx/discord-modal";
-import {
-  ClickHint,
   chatCopy,
   type DemoProps,
   FlowFrame,
@@ -32,7 +27,7 @@ import {
   StepDots,
   useFlow,
 } from "~/components/mdx/flow";
-import { PollCard } from "~/components/mdx/poll-card";
+import { type BallotAction, PollCard } from "~/components/mdx/poll-card";
 import type { Locale } from "~/i18n";
 import { localized } from "~/i18n/translate";
 import { cn } from "~/utils/cn";
@@ -100,29 +95,13 @@ const T = {
       announcementNote: "從 {count} 位參加者中抽出，由 {creator} 發起",
     },
     poll: {
-      steps: ["發起投票", "投票", "看票數"],
-      caption: "想等投票結束再公布票數，發起時可勾選「開票前保密」",
+      label: "試投一票",
       creator: "阿明",
-      modal: {
-        title: "建立投票",
-        fields: [
-          { label: "投票標題", value: "晚餐吃什麼？", required: true },
-          {
-            label: "選項",
-            description: "一行一個選項（2-18 個）",
-            value: "火鍋\n燒肉\n拉麵",
-            paragraph: true,
-            required: true,
-          },
-          {
-            label: "多久後結束（選填）",
-            description: "例如 30m、2h、3d，留空 = 手動結束",
-            value: "2h",
-          },
-        ],
-        cancel: "取消",
-        submit: "送出",
-      },
+      empty: "你還沒有投過票",
+      mine: "你投給了「{option}」",
+      moved: "已改投「{option}」",
+      from: "原本投給「{option}」",
+      withdrawn: "已收回投給「{option}」的票",
       question: "晚餐吃什麼？",
       startedAgo: "1 分鐘前",
       endsIn: "2 小時後",
@@ -192,29 +171,13 @@ const T = {
       announcementNote: "从 {count} 位参加者中抽出，由 {creator} 发起",
     },
     poll: {
-      steps: ["发起投票", "投票", "看票数"],
-      caption: "想等投票结束再公布票数，发起时可以勾选“开票前保密”",
+      label: "试投一票",
       creator: "阿明",
-      modal: {
-        title: "创建投票",
-        fields: [
-          { label: "投票标题", value: "晚餐吃什么？", required: true },
-          {
-            label: "选项",
-            description: "一行一个选项（2-18 个）",
-            value: "火锅\n烧肉\n拉面",
-            paragraph: true,
-            required: true,
-          },
-          {
-            label: "多久后结束（选填）",
-            description: "例如 30m、2h、3d，留空 = 手动结束",
-            value: "2h",
-          },
-        ],
-        cancel: "取消",
-        submit: "提交",
-      },
+      empty: "你还没有投过票",
+      mine: "你投给了“{option}”",
+      moved: "已改投“{option}”",
+      from: "原来投给了“{option}”",
+      withdrawn: "已收回投给“{option}”的票",
       question: "晚餐吃什么？",
       startedAgo: "1 分钟前",
       endsIn: "2 小时后",
@@ -655,73 +618,93 @@ export function GiveawayFlowDemo({ locale = "zh-tw", time }: DemoProps) {
   );
 }
 
-const pollVotes = [
-  [2, 2, 1],
-  [3, 2, 1],
-];
+const pollVotes = [2, 2, 1];
 
 export function PollFlowDemo({ locale = "zh-tw", time }: DemoProps) {
   const t = localized(T, locale).poll;
   const chat = chatCopy(locale, time);
-  const flow = useFlow(locale, t.steps, 3600);
-  const { step } = flow;
-  const votes = pollVotes[step === 2 ? 1 : 0];
+  const [choice, setChoice] = useState<number | null>(null);
+  const { receipt, setReceipt, show, dismiss } = useReceipt<{
+    title: string;
+    note?: string;
+    empty?: boolean;
+  }>();
+  const selected = choice === null ? undefined : t.options[choice];
+
+  function choose(button: HTMLButtonElement, action: BallotAction) {
+    if (action === "mine" || action === "withdraw" || action === choice) {
+      if (!selected) {
+        show(button, { title: t.empty, empty: true });
+        return;
+      }
+
+      if (action === "mine") {
+        show(button, { title: t.mine.replace("{option}", selected) });
+        return;
+      }
+
+      setChoice(null);
+      show(button, { title: t.withdrawn.replace("{option}", selected) });
+      return;
+    }
+
+    const next = t.options[action];
+
+    if (!next) {
+      return;
+    }
+
+    setChoice(action);
+    if (selected) {
+      show(button, {
+        title: t.moved.replace("{option}", next),
+        note: t.from.replace("{option}", selected),
+      });
+    } else {
+      setReceipt(null);
+    }
+  }
 
   return (
-    <FlowFrame {...flow} caption={t.caption} minHeightClass="min-h-[40rem]">
-      <AnimatePresence mode="wait">
-        {step === 0 && (
-          <Scene id={0}>
-            <DiscordModal
-              title={t.modal.title}
-              warning={chat.modalWarning}
-              cancel={t.modal.cancel}
-              submit={t.modal.submit}
-              className="mx-auto"
-              submitPressed={flow.pressing}
-              submitHint={<ClickHint className="-right-1 -bottom-1" />}
-            >
-              <DiscordTextFields fields={t.modal.fields} />
-            </DiscordModal>
-          </Scene>
-        )}
-        {step !== 0 && (
-          <Scene id={1}>
+    <DiscordSurface label={t.label} className="text-sm">
+      <DiscordMessage
+        time={chat.time}
+        command={chat.command(t.creator, "poll create")}
+      >
+        <PollCard
+          locale={locale}
+          title={t.question}
+          creator={t.creator}
+          startedAgo={t.startedAgo}
+          endsIn={t.endsIn}
+          options={t.options.map((name, index) => ({
+            name,
+            votes: (pollVotes[index] ?? 0) + Number(index === choice),
+          }))}
+          selected={choice}
+          onChoose={choose}
+        />
+      </DiscordMessage>
+      <div aria-live="polite" aria-atomic="true">
+        {receipt ? (
+          <div className="mt-4">
             <DiscordMessage
               time={chat.time}
-              command={chat.command(t.creator, "poll create")}
+              ephemeral={{ ...chat.ephemeral, onDismiss: dismiss }}
             >
-              <PollCard
-                locale={locale}
-                title={t.question}
-                creator={t.creator}
-                startedAgo={t.startedAgo}
-                endsIn={t.endsIn}
-                options={t.options.map((name, index) => ({
-                  name,
-                  votes: votes[index] ?? 0,
-                }))}
-                pressed={step === 1 && flow.pressing ? 0 : undefined}
-                hint={
-                  step === 1 ? (
-                    <ClickHint className="-right-1 -bottom-1" />
-                  ) : null
-                }
+              <DiscordStatus
+                emoji={receipt.empty ? "info" : "check"}
+                title={receipt.title}
+                notes={receipt.note ? [receipt.note] : []}
               />
             </DiscordMessage>
-            {step === 2 ? (
-              <MessageEnter className="mt-4">
-                <DiscordMessage time={chat.time} ephemeral={chat.ephemeral}>
-                  <DiscordStatus
-                    emoji="check"
-                    title={t.voted.replace("{option}", t.options[0] ?? "")}
-                  />
-                </DiscordMessage>
-              </MessageEnter>
-            ) : null}
-          </Scene>
-        )}
-      </AnimatePresence>
-    </FlowFrame>
+          </div>
+        ) : selected ? (
+          <span className="sr-only">
+            {t.voted.replace("{option}", selected)}
+          </span>
+        ) : null}
+      </div>
+    </DiscordSurface>
   );
 }

@@ -57,7 +57,7 @@ const dayHours: HourSpec[] = [
   {
     time: "15:00",
     title: "投票",
-    sentence: "晚餐吃什麼？讓大家投票決定，最多列 18 個選項",
+    sentence: "先投一票，改變心意就按另一個選項",
     tone: "light",
     guide: "poll",
     Demo: PollFlowDemo,
