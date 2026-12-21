@@ -1,0 +1,116 @@
+{
+  "": {
+    "demos": [
+      ["/zh-tw/docs/commands/role-menu", "身分組 看使用教學"],
+      ["/zh-tw/docs/commands/form", "表單 看使用教學"],
+      ["/zh-tw/docs/commands/giveaway", "抽獎 看使用教學"],
+      ["/zh-tw/docs/commands/poll", "投票 看使用教學"],
+      ["/zh-tw/docs/commands/auto-channels", "動態語音頻道 看使用教學"]
+    ],
+    "steps": [
+      "1. 點按鈕領取",
+      "2. 再點一次取消",
+      "1. 我要檢舉",
+      "2. 填寫表單",
+      "3. 私人討論串",
+      "1. 報名",
+      "2. 確認參加",
+      "3. 開獎",
+      "1. 發起投票",
+      "2. 投票",
+      "3. 看票數",
+      "1. 進入大廳",
+      "2. 開語音房",
+      "3. 離開房間"
+    ],
+    "choices": [
+      "裝進伺服器",
+      "裝到我的帳號",
+      "權限清單 14",
+      "只選必要權限",
+      "動態語音頻道 有人進大廳就開一間語音房，沒人時自動關閉 管理頻道 連接 移動成員",
+      "身分組 自動發給新成員，或讓大家自己選 管理身分組",
+      "訊息管理 一次最多刪 1,000 則，可指定成員 管理訊息",
+      "表單 讓管理員在私人討論串裡回覆每份表單 建立私人討論串 在討論串中傳送訊息 管理討論串",
+      "機器人防禦 設陷阱頻道擋廣告，或過濾詐騙圖片 封鎖成員 禁言成員 管理訊息"
+    ],
+    "authorization": "https://discord.com/oauth2/authorize?client_id=584213384409382953&scope=bot+applications.commands&permissions=1460575251476"
+  },
+  "/zh-cn": {
+    "demos": [
+      ["/zh-cn/docs/commands/role-menu", "身份组 看使用教程"],
+      ["/zh-cn/docs/commands/form", "表单 看使用教程"],
+      ["/zh-cn/docs/commands/giveaway", "抽奖 看使用教程"],
+      ["/zh-cn/docs/commands/poll", "投票 看使用教程"],
+      ["/zh-cn/docs/commands/auto-channels", "动态语音频道 看使用教程"]
+    ],
+    "steps": [
+      "1. 点按钮领取",
+      "2. 再点一次取消",
+      "1. 我要举报",
+      "2. 填写表单",
+      "3. 私密子区",
+      "1. 报名",
+      "2. 确认参加",
+      "3. 开奖",
+      "1. 发起投票",
+      "2. 投票",
+      "3. 看票数",
+      "1. 进入大厅",
+      "2. 开语音房",
+      "3. 离开房间"
+    ],
+    "choices": [
+      "装进服务器",
+      "装到我的账号",
+      "权限列表 14",
+      "仅选择必要权限",
+      "动态语音频道 有人进大厅就开一个语音房间，没人时自动关闭 管理频道 连接 移动成员",
+      "身份组 自动发给新成员，或让大家自己选 管理身份组",
+      "消息管理 一次最多删 1,000 条，可指定成员 管理消息",
+      "表单 让管理员在私密子区里回复每份表单 创建私密子区 在子区发送消息 管理子区",
+      "机器人防御 设置陷阱频道拦截广告，或过滤诈骗图片 封禁成员 禁言成员 管理消息"
+    ],
+    "authorization": "https://discord.com/oauth2/authorize?client_id=584213384409382953&scope=bot+applications.commands&permissions=1460575251476"
+  },
+  "/en": {
+    "demos": [
+      ["/en/docs/commands/role-menu", "Roles Read the docs"],
+      ["/en/docs/commands/form", "Forms Read the docs"],
+      ["/en/docs/commands/giveaway", "Giveaways Read the docs"],
+      ["/en/docs/commands/poll", "Polls Read the docs"],
+      [
+        "/en/docs/commands/auto-channels",
+        "Dynamic voice channels Read the docs"
+      ]
+    ],
+    "steps": [
+      "1. 點按鈕領取",
+      "2. 再點一次取消",
+      "1. 我要檢舉",
+      "2. 填寫表單",
+      "3. 私人討論串",
+      "1. 報名",
+      "2. 確認參加",
+      "3. 開獎",
+      "1. 發起投票",
+      "2. 投票",
+      "3. 看票數",
+      "1. 進入大廳",
+      "2. 開語音房",
+      "3. 離開房間"
+    ],
+    "choices": [
+      "Add to a server",
+      "Add to my account",
+      "Permissions 14",
+      "Required only",
+      "Dynamic voice channels Open a voice channel when someone joins the lobby and close it when everyone leaves. Manage Channels Connect Move Members",
+      "Roles Assign roles when members join or let them choose their own. Manage Roles",
+      "Message clean-up Delete up to 1,000 messages, optionally from one member. Manage Messages",
+      "Forms Open a private thread for staff to reply to each submission. Create Private Threads Send Messages in Threads Manage Threads",
+      "Bot defence Set up a trap channel for spam bots or filter scam images. Ban Members Timeout Members Manage Messages"
+    ],
+    "authorization": "https://discord.com/oauth2/authorize?client_id=584213384409382953&scope=bot+applications.commands&permissions=1460575251476"
+  }
+}

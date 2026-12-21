@@ -31,7 +31,7 @@ const pages = [
     component: InstallPage,
     title: "安裝 YEE 式機器龍",
     description:
-      "權限自己勾，勾多少拿多少。也可以裝到自己的帳號上，私訊和任何伺服器都能用。",
+      "把機器龍加進 Discord 伺服器，或裝到自己的帳號，在私訊裡和朋友投票",
   },
   {
     path: "/branding",
