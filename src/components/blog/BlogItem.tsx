@@ -34,7 +34,7 @@ export function BlogItem({ page }: { page: BlogPage }) {
         )}
       </div>
       <div className="flex flex-1 flex-col gap-2 rounded-b-lg border-x border-b p-4">
-        <p className="font-semibold">{page.data.title}</p>
+        <p className="text-balance font-semibold">{page.data.title}</p>
         <p className="truncate text-muted-foreground text-sm">
           {page.data.description}
         </p>

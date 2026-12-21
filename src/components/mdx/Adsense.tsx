@@ -1,46 +1,29 @@
 "use client";
-import clsx from "clsx";
-import { useEffect, useRef } from "react";
-import { useAdsScript } from "~/components/adsense";
-import { Callout } from "fumadocs-ui/components/callout";
 
-/**
- * Google Ads :)
- */
+import { useI18n } from "fumadocs-ui/contexts/i18n";
+import { useAdSlot } from "~/components/adsense";
+import { type Locale, toLocale } from "~/i18n/locales";
+
+const labels: Record<Locale, string> = {
+  "zh-tw": "廣告",
+  "zh-cn": "广告",
+  en: "Advertisement",
+};
+
 export function Adsense() {
-  const { failed } = useAdsScript();
-  const addedRef = useRef(false);
+  const { locale } = useI18n();
+  const { failed } = useAdSlot();
 
-  useEffect(() => {
-    if (addedRef.current) return;
-
-    try {
-      const win = window as unknown as { adsbygoogle: unknown[] };
-      win.adsbygoogle ??= [];
-      win.adsbygoogle.push({});
-
-      addedRef.current = true;
-    } catch (e) {
-      console.error(`[Adsense] ${(e as Error).message}`);
-    }
-  }, []);
-
-  if (failed)
-    return (
-      <Callout title="太無情了擋廣告" type="warn">
-        <p>關閉 AdBlocker 讓機器龍多活一天</p>
-      </Callout>
-    );
+  if (failed) {
+    return null;
+  }
 
   return (
-    <div>
-      <p className="my-2 text-center text-gray-400 text-sm">機器龍的精神食糧</p>
-      <div
-        className={clsx(
-          "relative min-h-[280px] overflow-hidden after:z-[-1] after:text-gray-500 after:content-['太無情了阿怎麼沒有顯示廣告']",
-          "after:-translate-x-1/2 after:-translate-y-1/2 after:absolute after:top-1/2 after:left-1/2 after:transform after:text-sm",
-        )}
-      >
+    <div className="not-prose my-6 has-[ins[data-ad-status=unfilled]]:hidden">
+      <p className="mb-2 text-center text-sm text-fd-muted-foreground">
+        {labels[toLocale(locale)]}
+      </p>
+      <div className="min-h-[280px]">
         <ins
           className="adsbygoogle"
           style={{ display: "block" }}

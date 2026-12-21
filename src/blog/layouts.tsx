@@ -133,7 +133,10 @@ export function BlogPostPage({
       itemType="http://schema.org/Article"
       itemScope
     >
-      <h1 className="mb-2 font-bold text-3xl leading-normal" itemProp="name">
+      <h1
+        className="mb-2 text-balance font-bold text-3xl leading-normal"
+        itemProp="name"
+      >
         {page.data.title}
       </h1>
       <div className="mt-3 mb-6 flex flex-row flex-wrap items-center gap-1">

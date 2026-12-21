@@ -652,6 +652,11 @@ button.discord-button:active:not([aria-disabled="true"]),
   --tw-prose-body: var(--color-fd-muted-foreground);
 }
 
+.prose > span[id]:empty {
+  display: block;
+  scroll-margin-top: --spacing(28);
+}
+
 /* Duolingo 式玩具按鈕：實色硬陰影，按下時往下沉 */
 .btn-chunky,
 .btn-chunky-secondary {
