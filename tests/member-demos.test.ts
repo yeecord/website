@@ -17,7 +17,7 @@ const examples: Record<string, Record<string, Example>> = JSON.parse(
 function checkDemo(path: string, expected: Example) {
   const source = readFileSync(path, "utf8").replaceAll("<!-- -->", "");
   const start = source.indexOf(loading.replace("{label}", expected.label));
-  const end = source.indexOf('aria-live="polite" aria-atomic="true"', start);
+  const end = source.indexOf("</fieldset>", start);
 
   ok(start >= 0 && end > start, expected.label);
 
@@ -52,5 +52,25 @@ for (const [locale, demos] of Object.entries(examples)) {
         );
       },
     );
+  }
+}
+
+const formDemos: Record<string, (Example & { home?: boolean })[]> = JSON.parse(
+  readFileSync("tests/fixtures/form-demos.json", "utf8"),
+);
+
+for (const [locale, demos] of Object.entries(formDemos)) {
+  for (const expected of demos) {
+    test(locale + " " + expected.label, () => {
+      if (expected.home) {
+        const root = locale === "zh-tw" ? "" : "/" + locale;
+
+        checkDemo("dist/public" + root + "/index.html", expected);
+      }
+      checkDemo(
+        "dist/public/" + locale + "/docs/commands/form/index.html",
+        expected,
+      );
+    });
   }
 }

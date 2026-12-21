@@ -27,7 +27,11 @@ import {
   StepDots,
   useFlow,
 } from "~/components/mdx/flow";
-import { type BallotAction, PollCard } from "~/components/mdx/poll-card";
+import {
+  type BallotAction,
+  PollCard,
+  PollDetails,
+} from "~/components/mdx/poll-card";
 import type { Locale } from "~/i18n";
 import { localized } from "~/i18n/translate";
 import { cn } from "~/utils/cn";
@@ -103,7 +107,7 @@ const T = {
       from: "原本投給「{option}」",
       withdrawn: "已收回投給「{option}」的票",
       question: "晚餐吃什麼？",
-      startedAgo: "1 分鐘前",
+      endDenied: "只有發起人或有「管理伺服器」權限的人可以結束投票",
       endsIn: "2 小時後",
       options: ["火鍋", "燒肉", "拉麵"],
       voted: "已投給「{option}」",
@@ -179,10 +183,10 @@ const T = {
       from: "原来投给了“{option}”",
       withdrawn: "已收回投给“{option}”的票",
       question: "晚餐吃什么？",
-      startedAgo: "1 分钟前",
+      endDenied: "只有发起人或有“管理服务器”权限的人可以结束投票",
       endsIn: "2 小时后",
       options: ["火锅", "烧肉", "拉面"],
-      voted: "已投给「{option}」",
+      voted: "已投给“{option}”",
     },
   },
 } satisfies Partial<Record<Locale, unknown>>;
@@ -618,20 +622,30 @@ export function GiveawayFlowDemo({ locale = "zh-tw", time }: DemoProps) {
   );
 }
 
-const pollVotes = [2, 2, 1];
+const pollVotes = [14, 8, 3];
 
 export function PollFlowDemo({ locale = "zh-tw", time }: DemoProps) {
   const t = localized(T, locale).poll;
   const chat = chatCopy(locale, time);
   const [choice, setChoice] = useState<number | null>(null);
-  const { receipt, setReceipt, show, dismiss } = useReceipt<{
-    title: string;
-    note?: string;
-    empty?: boolean;
-  }>();
+  const { receipt, setReceipt, show, dismiss } = useReceipt<
+    { title: string; note?: string; empty?: boolean } | { details: true }
+  >();
+  const options = t.options.map((name, index) => ({
+    name,
+    votes: (pollVotes[index] ?? 0) + Number(index === choice),
+  }));
   const selected = choice === null ? undefined : t.options[choice];
 
   function choose(button: HTMLButtonElement, action: BallotAction) {
+    if (action === "details") {
+      show(button, { details: true });
+      return;
+    }
+    if (action === "end") {
+      show(button, { title: t.endDenied, empty: true });
+      return;
+    }
     if (action === "mine" || action === "withdraw" || action === choice) {
       if (!selected) {
         show(button, { title: t.empty, empty: true });
@@ -675,12 +689,8 @@ export function PollFlowDemo({ locale = "zh-tw", time }: DemoProps) {
           locale={locale}
           title={t.question}
           creator={t.creator}
-          startedAgo={t.startedAgo}
           endsIn={t.endsIn}
-          options={t.options.map((name, index) => ({
-            name,
-            votes: (pollVotes[index] ?? 0) + Number(index === choice),
-          }))}
+          options={options}
           selected={choice}
           onChoose={choose}
         />
@@ -692,11 +702,15 @@ export function PollFlowDemo({ locale = "zh-tw", time }: DemoProps) {
               time={chat.time}
               ephemeral={{ ...chat.ephemeral, onDismiss: dismiss }}
             >
-              <DiscordStatus
-                emoji={receipt.empty ? "info" : "check"}
-                title={receipt.title}
-                notes={receipt.note ? [receipt.note] : []}
-              />
+              {"details" in receipt ? (
+                <PollDetails options={options} />
+              ) : (
+                <DiscordStatus
+                  emoji={receipt.empty ? "info" : "check"}
+                  title={receipt.title}
+                  notes={receipt.note ? [receipt.note] : []}
+                />
+              )}
             </DiscordMessage>
           </div>
         ) : selected ? (
