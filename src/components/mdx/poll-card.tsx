@@ -1,11 +1,9 @@
-import type { ReactNode } from "react";
+import type { MouseEvent } from "react";
 import {
   DiscordButton,
   DiscordContainer,
   DiscordRow,
-  DiscordSection,
   DiscordText,
-  Interpolate,
   Mention,
   Timestamp,
 } from "~/components/mdx/discord";
@@ -14,18 +12,16 @@ import { localized } from "~/i18n/translate";
 
 const T = {
   "zh-tw": {
-    started: "{votes}，由 {creator} 發起於 {time}",
-    endsAt: "投票會在 {time} 結束",
-    votes: "{count} 票",
-    vote: "投票",
-    reset: "重置我的投票",
+    deadline: "截止",
+    details: "票數明細",
+    mine: "我的選票",
+    reset: "收回我的票",
   },
   "zh-cn": {
-    started: "{votes}，由 {creator} 发起于 {time}",
-    endsAt: "投票会在 {time} 结束",
-    votes: "{count} 票",
-    vote: "投票",
-    reset: "重置我的投票",
+    deadline: "截止",
+    details: "票数明细",
+    mine: "我的选票",
+    reset: "收回我的票",
   },
 } satisfies Partial<Record<Locale, unknown>>;
 
@@ -36,7 +32,8 @@ export interface PollOption {
   votes: number;
 }
 
-/// The live poll card the bot posts: a header, each option with its tally and vote button, then the controls.
+export type BallotAction = number | "mine" | "withdraw";
+
 export function PollCard({
   locale,
   title,
@@ -44,8 +41,8 @@ export function PollCard({
   startedAgo,
   endsIn,
   options,
-  pressed,
-  hint,
+  selected,
+  onChoose,
 }: {
   locale: Locale;
   title: string;
@@ -53,64 +50,75 @@ export function PollCard({
   startedAgo: string;
   endsIn: string;
   options: PollOption[];
-  /** The option whose vote button shows as pressed. */
-  pressed?: number;
-  /** Drawn over the first option's vote button, such as the cursor of a demo. */
-  hint?: ReactNode;
+  selected?: number | null;
+  onChoose?: (button: HTMLButtonElement, action: BallotAction) => void;
 }) {
   const t = localized(T, locale);
   const total = options.reduce((sum, option) => sum + option.votes, 0);
-  const votes = (count: number) => t.votes.replace("{count}", String(count));
+
+  function choose(action: BallotAction) {
+    if (onChoose) {
+      return (event: MouseEvent<HTMLButtonElement>) =>
+        onChoose(event.currentTarget, action);
+    }
+  }
 
   return (
-    <DiscordContainer accent>
+    <DiscordContainer accent className="w-68 max-w-full">
       <DiscordText>
         <h2>{title}</h2>
         <small>
-          <Interpolate
-            text={t.started}
-            values={{
-              votes: votes(total),
-              creator: <Mention>@{creator}</Mention>,
-              time: <Timestamp>{startedAgo}</Timestamp>,
-            }}
-          />
+          {total} 票 · <Mention>@{creator}</Mention> ·{" "}
+          <Timestamp>{startedAgo}</Timestamp>
         </small>
         <small>
-          <Interpolate
-            text={t.endsAt}
-            values={{ time: <Timestamp>{endsIn}</Timestamp> }}
-          />
+          <Timestamp>{endsIn}</Timestamp>
+          {t.deadline}
         </small>
       </DiscordText>
-      {options.map((option, index) => (
-        <DiscordSection
-          key={option.name}
-          accessory={
-            <span className="relative inline-flex">
-              <DiscordButton pressed={pressed === index}>
-                {t.vote}
+      {Array.from({ length: Math.ceil(options.length / 2) }, (_, pair) => (
+        <DiscordRow key={pair}>
+          {options.slice(pair * 2, pair * 2 + 2).map((option, i) => {
+            const index = pair * 2 + i;
+
+            return (
+              <DiscordButton
+                key={option.name}
+                selected={onChoose ? selected === index : undefined}
+                onClick={choose(index)}
+              >
+                {option.name} · {option.votes} 票
               </DiscordButton>
-              {index === 0 ? hint : null}
-            </span>
-          }
-        >
-          <DiscordText>
-            <p>
-              <strong>{option.name}</strong>
-            </p>
-            <p>
-              <code>{meter(option.votes, total)}</code>{" "}
-              <span className="inline-block">
-                {votes(option.votes)} · {percent(option.votes, total)}
-              </span>
-            </p>
-          </DiscordText>
-        </DiscordSection>
+            );
+          })}
+        </DiscordRow>
       ))}
+      {total > 0 ? (
+        <details>
+          <summary className="cursor-pointer rounded-sm py-1 font-medium focus-visible:outline-2">
+            {t.details}
+          </summary>
+          <div className="mt-1 grid gap-1">
+            {options.map((option) => (
+              <div
+                className="flex flex-wrap items-baseline gap-x-2"
+                key={option.name}
+              >
+                <strong>{option.name}</strong>
+                <code>{meter(option.votes, total)}</code>
+                <span className="tabular-nums">
+                  {option.votes} 票 · {percent(option.votes, total)}
+                </span>
+              </div>
+            ))}
+          </div>
+        </details>
+      ) : null}
       <DiscordRow>
-        <DiscordButton>{t.reset}</DiscordButton>
-        <DiscordButton>⋯</DiscordButton>
+        <DiscordButton emoji="clipboard" onClick={choose("mine")}>
+          {t.mine}
+        </DiscordButton>
+        <DiscordButton onClick={choose("withdraw")}>{t.reset}</DiscordButton>
       </DiscordRow>
     </DiscordContainer>
   );
