@@ -7,7 +7,7 @@ const guides: Record<string, string[]> = JSON.parse(
 );
 
 for (const [path, steps] of Object.entries(guides)) {
-  test(`installation and permissions in ${path}`, () => {
+  test(`Guide instructions at ${path}`, () => {
     const lines = readFileSync(`dist/public/${path}.md`, "utf8").split("\n");
 
     for (const step of steps) {
