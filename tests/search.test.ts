@@ -55,6 +55,20 @@ for (const locale of localeCodes) {
   });
 }
 
+const headings: Record<string, string> = JSON.parse(
+  readFileSync("tests/fixtures/document-headings.json", "utf8"),
+);
+
+for (const [path, heading] of Object.entries(headings)) {
+  test(`opening and copying ${path} preserves the UTF-8 heading`, async () => {
+    const bytes = readFileSync(`dist/public/${path}`);
+    const copied = await new Response(bytes).text();
+
+    strictEqual(bytes.toString("hex", 0, 3), "efbbbf");
+    strictEqual(copied.split("\n", 1)[0], heading);
+  });
+}
+
 const copied: Record<string, string[]> = JSON.parse(
   readFileSync("tests/fixtures/copied-markdown.json", "utf8"),
 );
