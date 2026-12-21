@@ -87,7 +87,7 @@ export function Hero({ locale }: { locale: Locale }) {
               href={contentPath(locale, "/blog/thats-why-i-gave-up-on-music")}
               className="text-muted-foreground text-sm underline underline-offset-4 hover:text-foreground"
             >
-              {t("想聽音樂？音樂功能已經停止，看看原因")}
+              {t("為什麼不能點歌了？")}
             </Link>
           </div>
           <Village className="h-32 sm:h-44 short:sm:h-36" />
