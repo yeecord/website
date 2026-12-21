@@ -6,7 +6,7 @@
   "packageManager": "bun@1.5.0",
   "scripts": {
     "dev": "portless run --name yeecord waku dev",
-    "build": "waku build",
+    "build": "waku build && bun scripts/document-encoding.ts",
     "start": "waku start",
     "typecheck": "bun check",
     "lint": "bun lint --no-script && bun fmt --check",
