@@ -15,6 +15,7 @@ import {
   useEffect,
   useRef,
   useState,
+  useSyncExternalStore,
 } from "react";
 import {
   BOT_NAME,
@@ -293,6 +294,36 @@ export function HintedButton({
   );
 }
 
+const subscribe = () => () => {};
+
+export function InteractiveDemo({
+  label,
+  children,
+}: {
+  label?: string;
+  children: ReactNode;
+}) {
+  // The static HTML can appear before React attaches the button handlers.
+  const ready = useSyncExternalStore(
+    subscribe,
+    () => true,
+    () => false,
+  );
+
+  return (
+    <DiscordSurface className="text-sm">
+      <fieldset
+        aria-label={label}
+        aria-busy={!ready || undefined}
+        disabled={!ready}
+        className="min-w-0 disabled:cursor-wait disabled:[&_button]:pointer-events-none disabled:[&_button]:opacity-60"
+      >
+        {children}
+      </fieldset>
+    </DiscordSurface>
+  );
+}
+
 export function FlowFrame({
   labels,
   step,
@@ -313,7 +344,7 @@ export function FlowFrame({
   minHeightClass?: string;
 }) {
   return (
-    <DiscordSurface className="text-sm">
+    <InteractiveDemo>
       <StepDots
         labels={labels}
         step={step}
@@ -326,6 +357,6 @@ export function FlowFrame({
         </div>
       </PressingContext.Provider>
       <p className="mt-3 text-xs text-discord-muted">{caption}</p>
-    </DiscordSurface>
+    </InteractiveDemo>
   );
 }
