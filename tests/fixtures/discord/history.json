@@ -1,0 +1,7 @@
+{
+  "zh-tw/blog/0507-downtime-report": "## [2024 年 5 月 7 日機器龍停機紀錄](https://yeecord.com/zh-tw/blog/0507-downtime-report)\n這次停機後，我們把資料庫還原到 5 月 7 日中午，補了 3 天的簽到次數，所有服務在 5 月 10 日凌晨恢復。",
+  "zh-tw/blog/welcome-to-v2": "## [Yeecord 網站 2.0 上線了](https://yeecord.com/zh-tw/blog/welcome-to-v2)\n這次我們用 Next.js 重寫了大半個網站。想幫忙寫教學的話，從這一版開始，可以直接在 Markdown 裡用 React 元件。",
+  "zh-tw/blog/welcome-to-v3": "## [Yeecord Docs 3.0 換上了 Fumadocs](https://yeecord.com/zh-tw/blog/welcome-to-v3)\n這次我們把文件網站從 Nextra 搬到自己維護的 Fumadocs，原本寫教學用的元件都能照舊使用。",
+  "zh-tw/blog/yeecord-music-lag-blog-ep1": "## [為什麼機器龍還能玩 RPG，音樂卻一直斷？](https://yeecord.com/zh-tw/blog/yeecord-music-lag-blog-ep1)\n2023 年，光是播放音樂的流量，照當時的雲端費率算，一個月就要 27 萬元。我們把音樂分散到四個地方播，結果有時你聽不到歌，隔壁伺服器卻播得好好的。",
+  "zh-tw/blog/heroku-end-free-tier": "## [Heroku 收掉免費方案後，機器人可以搬去哪裡？](https://yeecord.com/zh-tw/blog/heroku-end-free-tier)\n2022 年，Heroku 宣布要關掉免費方案。我拿當時的 Railway、Render 和 Fly.io 比了比，發現要讓一隻 Discord 機器人整天在線，得先算清楚每個月能跑幾小時。"
+}
