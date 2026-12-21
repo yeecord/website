@@ -1,0 +1,138 @@
+import { deepStrictEqual, ok, strictEqual } from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { test } from "node:test";
+import type {
+  SearchResultRecord,
+  SearchResultItem,
+} from "fumadocs-core/search/client";
+import { localeCodes } from "../src/i18n/locales";
+import { searchIndexPath } from "../src/search-index";
+import { searchItems } from "../src/search-results";
+
+type Entry = Pick<SearchResultRecord, "url" | "type" | "content"> & {
+  locale: string;
+};
+
+const examples: Entry[] = JSON.parse(
+  readFileSync("tests/fixtures/search.json", "utf8"),
+);
+
+for (const locale of localeCodes) {
+  test(`search index for ${locale}`, () => {
+    const index: { docs: { docs: Record<string, Entry> } } = JSON.parse(
+      readFileSync(`dist/public${searchIndexPath(locale)}`, "utf8"),
+    );
+    const entries = Object.values(index.docs.docs);
+
+    ok(
+      entries.every(
+        (row) => row.locale === locale && row.url.startsWith(`/${locale}/`),
+      ),
+    );
+    ok(
+      entries.every((row) => !/<(?:Cmd|SlashCommand|Card)\b/.test(row.content)),
+    );
+    const commands = entries
+      .filter((row) => row.content.startsWith("`/clear add`"))
+      .map(({ locale, url, type, content }) => ({
+        locale,
+        url,
+        type,
+        content,
+      }));
+
+    strictEqual(commands.length, 1);
+    deepStrictEqual(
+      commands,
+      examples.filter((row) => row.locale === locale),
+    );
+  });
+}
+
+function record(
+  url: string,
+  content: string,
+  position?: number,
+): SearchResultRecord {
+  return {
+    url,
+    content,
+    id: position === undefined ? url : `${url.split("#")[0]}#${position}`,
+    type: position === undefined ? "page" : "text",
+    hastContent: { type: "root", children: [] },
+  };
+}
+
+const poll = record("/zh-tw/docs/commands/poll", "投票");
+const archive = record("/zh-tw/blog/new-poll-command", "以前怎麼投票？");
+const create = record(
+  poll.url + "#發起投票",
+  "`/poll create`（`/投票 發起投票`） 選班長",
+  3,
+);
+const results = record(
+  poll.url + "#匯出結果",
+  "`/poll export`（`/投票 匯出`） 下載 CSV",
+  12,
+);
+
+test("command suggestions keep their reading order and skip repeated mentions", () => {
+  const mention = record(poll.url + "#其他用法", "也可以用 `/poll create`", 1);
+  const items = [archive, poll, mention, results, create];
+
+  for (const query of ["/poll", "/投票", "/po"]) {
+    deepStrictEqual(
+      searchItems({ query, items }).map((row) => row.id),
+      [poll.id, create.id, results.id],
+    );
+  }
+  for (const query of ["/POLL  export ", "/投票 匯出"]) {
+    const [first, ...rest] = searchItems({ query, items });
+
+    ok(first.type !== "table");
+    strictEqual(first.url, results.url);
+    deepStrictEqual(rest, [results]);
+  }
+});
+
+test("a command in a table opens its section and keeps only the requested row", () => {
+  const number = record(poll.url + "#抽選", "`/random number`", 3);
+  const voice = record(poll.url + "#抽選", "`/random voice-channel`", 5);
+  const table: SearchResultItem = {
+    type: "table",
+    id: number.id,
+    columns: 2,
+    rows: [number, voice],
+  };
+  const [page, match] = searchItems({
+    query: "/random voice-channel",
+    items: [poll, table],
+  });
+
+  ok(page.type !== "table");
+  strictEqual(page.url, voice.url);
+  deepStrictEqual(match, { ...table, id: voice.id, rows: [voice] });
+});
+
+test("an old command with arguments opens the migration guide", () => {
+  const guide = record("/zh-tw/docs/whats-new", "改版指南");
+  const legacy = record(guide.url + "#投票", "`&poll` 改用 `/poll create`", 8);
+  const items = [archive, poll, create, guide, legacy];
+  const [first] = searchItems({ query: "&poll 誰當班長 小明 小智", items });
+
+  ok(first.type !== "table");
+  strictEqual(first.url, legacy.url);
+  deepStrictEqual(searchItems({ query: "&unknown", items }), []);
+});
+
+test("a full article title takes precedence and ordinary searches keep all pages", () => {
+  const items = [archive, poll, create, results];
+
+  deepStrictEqual(searchItems({ query: archive.content, items }), items);
+  deepStrictEqual(searchItems({ query: "投票", items }), [
+    poll,
+    create,
+    results,
+    archive,
+  ]);
+});

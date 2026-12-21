@@ -1,3 +1,4 @@
+import { asMarkdown } from "fumadocs-core/server";
 import type { Locale } from "~/i18n";
 import {
   Tooltip,
@@ -7,8 +8,18 @@ import {
 } from "~/components/ui/tooltip";
 import { commandName } from "./command-name";
 
+export function commandText(name: string, locale: Locale) {
+  const display = commandName(name, locale);
+
+  return display === name ? `\`/${name}\`` : `\`/${name}\`（\`/${display}\`）`;
+}
+
 export function createCmd(locale: Locale) {
   return function Cmd({ name }: { name: string }) {
+    if (asMarkdown() === "search") {
+      return commandText(name, locale);
+    }
+
     const display = commandName(name, locale);
 
     if (display === name) {

@@ -1,3 +1,4 @@
+import { asMarkdown } from "fumadocs-core/server";
 import { ImageZoom } from "fumadocs-ui/components/image-zoom";
 import defaultMdxComponents from "fumadocs-ui/mdx";
 import type { ComponentProps, FC, ImgHTMLAttributes } from "react";
@@ -36,6 +37,7 @@ import {
 import { FormBuilderDemo, FormFlowDemo } from "~/components/mdx/form-flow";
 import { LinkButton } from "~/components/mdx/LinkButton";
 import type { Locale } from "~/i18n";
+import { commandText } from "./cmd";
 import { SlashCommandTour } from "~/components/mdx/slash-tour";
 
 export * from "./Adsense";
@@ -82,6 +84,17 @@ export const mdxComponents = {
 export function localeMdxComponents(locale: Locale) {
   return {
     AutoChannelsDemo: () => <AutoChannelsDemo locale={locale} />,
+    Card: (props: ComponentProps<typeof defaultMdxComponents.Card>) => {
+      if (asMarkdown() === "search") {
+        return (
+          <>
+            {props.title} {props.description}
+          </>
+        );
+      }
+
+      return <defaultMdxComponents.Card {...props} />;
+    },
     ChannelPermissionDemo: (
       props: ComponentProps<typeof ChannelPermissionDemo>,
     ) => <ChannelPermissionDemo locale={locale} {...props} />,
@@ -93,9 +106,17 @@ export function localeMdxComponents(locale: Locale) {
     PollFlowDemo: () => <PollFlowDemo locale={locale} />,
     RoleMenuDemo: () => <RoleMenuDemo locale={locale} />,
     RoleOrderDemo: () => <RoleOrderDemo locale={locale} />,
-    SlashCommand: (props: ComponentProps<typeof SlashCommand>) => (
-      <SlashCommand locale={locale} {...props} />
-    ),
+    SlashCommand: (props: ComponentProps<typeof SlashCommand>) => {
+      if (asMarkdown() === "search") {
+        return (
+          <>
+            {commandText(props.name, locale)} {props.description}
+          </>
+        );
+      }
+
+      return <SlashCommand locale={locale} {...props} />;
+    },
     SlashCommandTour: () => <SlashCommandTour locale={locale} />,
   };
 }

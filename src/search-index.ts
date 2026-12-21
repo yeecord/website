@@ -1,2 +1,5 @@
-/** Where the search plugin exports the index that the search dialog downloads. */
-export const searchIndexPath = "/api/search.json";
+import type { Locale } from "./i18n/locales";
+
+export function searchIndexPath(locale: Locale) {
+  return `/api/search/${locale}.json`;
+}

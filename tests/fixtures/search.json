@@ -1,0 +1,20 @@
+[
+  {
+    "locale": "en",
+    "url": "/en/docs/commands/clear#新增刪除任務",
+    "type": "text",
+    "content": "`/clear add` 刪除這個頻道最近的 100 則訊息，加 user 參數就只刪他的"
+  },
+  {
+    "locale": "zh-cn",
+    "url": "/zh-cn/docs/commands/clear#新增删除任务",
+    "type": "text",
+    "content": "`/clear add`（`/大量删除消息 新增任务`） 删除这个频道最近的 100 条消息，加 user 参数就只删他的"
+  },
+  {
+    "locale": "zh-tw",
+    "url": "/zh-tw/docs/commands/clear#新增刪除任務",
+    "type": "text",
+    "content": "`/clear add`（`/大量刪除訊息 新增任務`） 刪除這個頻道最近的 100 則訊息，加 user 參數就只刪他的"
+  }
+]
