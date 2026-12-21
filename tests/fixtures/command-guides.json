@@ -1,0 +1,392 @@
+{
+  "zh-cn/docs/commands/radio": {
+    "preview": "## [音乐电台](https://yeecord.com/zh-cn/docs/commands/radio)\n想和朋友一起听 lo-fi、钢琴或爵士乐？三个电台都能在语音频道和舞台频道收听",
+    "samples": [
+      "/radio /电台",
+      "/lofi",
+      "/piano",
+      "/jazz",
+      "刷新 /nowplaying",
+      "暂停 /pause",
+      "继续 /resume",
+      "离开 /disconnect",
+      "等待舞台主持人邀请机器龙发言",
+      "请求在舞台说话",
+      "不能指定歌曲"
+    ]
+  },
+  "zh-tw/docs/commands/radio": {
+    "preview": "## [音樂電台](https://yeecord.com/zh-tw/docs/commands/radio)\n想跟朋友一起聽 lo-fi、鋼琴或爵士樂？三台都能在語音頻道和舞台頻道收聽",
+    "samples": [
+      "/radio /電台",
+      "/lofi",
+      "/piano",
+      "/jazz",
+      "重新整理 /nowplaying",
+      "暫停 /pause",
+      "繼續 /resume",
+      "離開 /disconnect",
+      "等待舞台主持人邀請機器龍發言",
+      "請求在舞台說話",
+      "不能指定歌曲"
+    ]
+  },
+  "zh-tw/docs/commands/auto-channels": {
+    "preview": "## [動態語音頻道](https://yeecord.com/zh-tw/docs/commands/auto-channels)\n有人進語音大廳，機器龍就會幫他開一間房，最後一個人離開後自動刪除",
+    "samples": [
+      "/auto-channels /動態語音頻道",
+      "/動態語音頻道 安裝 頻道 #語音大廳",
+      "/動態語音頻道 保留 頻道 #練團室",
+      "/動態語音頻道 列表",
+      "/動態語音頻道 解除安裝 頻道 #語音大廳",
+      "每個伺服器最多設 2 個大廳",
+      "預設要在打指令的頻道有「管理頻道」權限"
+    ]
+  },
+  "zh-tw/docs/commands/auto-role": {
+    "preview": "## [新成員身分組](https://yeecord.com/zh-tw/docs/commands/auto-role)\n讓機器龍在新成員加入時自動發身分組，一次最多發 2 個",
+    "samples": [
+      "/auto-role /新成員身分組",
+      "/新成員身分組",
+      "原本就在伺服器裡的人不會補發"
+    ]
+  },
+  "zh-tw/docs/commands/bot-fight": {
+    "preview": "## [機器人防禦](https://yeecord.com/zh-tw/docs/commands/bot-fight)\n用圖片過濾和陷阱頻道防詐騙，查誰被禁言或封鎖，誤封時也能解除",
+    "samples": [
+      "/bot-fight /機器人防禦",
+      "/機器人防禦 設定",
+      "/機器人防禦 詐騙過濾 啟用 True",
+      "/機器人防禦 豁免身分組",
+      "/機器人防禦 陷阱頻道 頻道 #不要在這裡發言",
+      "/機器人防禦 開關 啟用 False",
+      "/機器人防禦 紀錄頻道 頻道 #防禦紀錄",
+      "/機器人防禦 審核日誌",
+      "一選好頻道就會生效"
+    ]
+  },
+  "zh-tw/docs/commands/clear": {
+    "preview": "## [大量刪除訊息](https://yeecord.com/zh-tw/docs/commands/clear)\n一次最多刪 1,000 則，可以指定成員、關鍵字，或只刪有連結的訊息",
+    "samples": [
+      "/clear /大量刪除訊息",
+      "/大量刪除訊息 新增任務 數量 20 使用者 @小明",
+      "假如小明其實只貼了 18 則廣告"
+    ]
+  },
+  "zh-tw/docs/commands/form": {
+    "preview": "## [表單](https://yeecord.com/zh-tw/docs/commands/form)\n用表單受理檢舉、入社申請或客服問題，每筆回覆都有自己的私人討論串",
+    "samples": [
+      "/form /表單",
+      "/表單 建立",
+      "/表單 發佈 表單 檢舉玩家 頻道 #檢舉區",
+      "/表單 逐字稿 申請 檢舉玩家 #0042",
+      "/表單 刪除",
+      "機器龍會撤下舊面板"
+    ]
+  },
+  "zh-tw/docs/commands/giveaway": {
+    "preview": "## [抽獎](https://yeecord.com/zh-tw/docs/commands/giveaway)\n辦一場限時抽獎，設定誰能參加、什麼時候開獎，得獎者棄權也能補抽",
+    "samples": [
+      "/giveaway /抽獎",
+      "/抽獎 建立 獲獎人數 3 標題 Nitro 抽獎 結束時間 7d",
+      "/抽獎 結束抽獎 抽獎活動 Nitro 抽獎",
+      "原本的得獎者都會留在名單上"
+    ]
+  },
+  "zh-tw/docs/commands/lock-channel": {
+    "preview": "## [鎖定語音頻道](https://yeecord.com/zh-tw/docs/commands/lock-channel)\n替語音或舞台頻道設密碼，換密碼後也能收回先前開放的權限",
+    "samples": [
+      "/lock-channel /鎖定頻道",
+      "/鎖定頻道 設定 頻道 #幹部頻道 密碼 ••••••",
+      "/鎖定頻道 加入 頻道 #幹部頻道 密碼 ••••••",
+      "換密碼不會自動收回先前給的權限",
+      "可以再換一次密碼，從新的回覆按「收回」"
+    ]
+  },
+  "zh-tw/docs/commands/lol": {
+    "preview": "## [英雄聯盟](https://yeecord.com/zh-tw/docs/commands/lol)\n查台港澳伺服器的牌位和戰績，挑一場比賽分享給朋友",
+    "samples": [
+      "/lol /英雄聯盟",
+      "/英雄聯盟 綁定 玩家名稱 Kane#TW1",
+      "目前只能查台港澳伺服器的玩家"
+    ]
+  },
+  "zh-tw/docs/commands/member-notification": {
+    "preview": "## [成員通知](https://yeecord.com/zh-tw/docs/commands/member-notification)\n設定歡迎訊息和離開通知，在頻道裡跟新成員打聲招呼",
+    "samples": [
+      "/member-notification /成員通知",
+      "/成員通知",
+      "對方不會收到標註通知",
+      "要發圖卡，請在這個頻道給機器龍「附加檔案」權限"
+    ]
+  },
+  "zh-tw/docs/commands/role-menu": {
+    "preview": "## [身分組選單](https://yeecord.com/zh-tw/docs/commands/role-menu)\n讓成員自己領取或取消身分組，也能限制每人只能選一個",
+    "samples": [
+      "/role-menu /建立身分組選單",
+      "/建立身分組選單",
+      "最多 3,500 字"
+    ]
+  },
+  "zh-tw/docs/templates": {
+    "preview": "## [範本](https://yeecord.com/zh-tw/docs/templates)\n在歡迎訊息裡標註新成員、顯示人數，或用房主的暱稱替語音頻道取名",
+    "samples": ["每個範本最多 50 個變數"]
+  },
+  "zh-cn/docs/commands/auto-channels": {
+    "preview": "## [动态语音频道](https://yeecord.com/zh-cn/docs/commands/auto-channels)\n有人进入语音大厅，机器龙就会帮他开一个房间，最后一个人离开后自动删除",
+    "samples": [
+      "/auto-channels /動態語音頻道",
+      "/動態語音頻道 安装 频道 #语音大厅",
+      "/動態語音頻道 保留 频道 #开黑频道",
+      "/動態語音頻道 列表",
+      "/動態語音頻道 卸载 频道 #语音大厅",
+      "每个服务器最多设 2 个大厅",
+      "默认需要在输入命令的频道有“管理频道”权限"
+    ]
+  },
+  "zh-cn/docs/commands/auto-role": {
+    "preview": "## [新成员身份组](https://yeecord.com/zh-cn/docs/commands/auto-role)\n新成员加入时，机器龙会自动发放身份组，一次最多发 2 个",
+    "samples": [
+      "/auto-role /新成员身份组",
+      "/新成员身份组",
+      "原来就在服务器里的人不会补发"
+    ]
+  },
+  "zh-cn/docs/commands/bot-fight": {
+    "preview": "## [机器人防御](https://yeecord.com/zh-cn/docs/commands/bot-fight)\n设置诈骗图片过滤和陷阱频道，查看封禁、禁言记录，处理误封",
+    "samples": [
+      "/bot-fight /机器人防御",
+      "/机器人防御 设置",
+      "/机器人防御 诈骗过滤 启用 True",
+      "/机器人防御 豁免身份组",
+      "/机器人防御 陷阱频道 频道 #不要在这里发言",
+      "/机器人防御 开关 启用 False",
+      "/机器人防御 记录频道 频道 #防御记录",
+      "/机器人防御 审核日志",
+      "选好频道就会生效"
+    ]
+  },
+  "zh-cn/docs/commands/clear": {
+    "preview": "## [大量删除消息](https://yeecord.com/zh-cn/docs/commands/clear)\n一次最多删 1,000 条，可以指定成员、关键词，或只删有链接的消息",
+    "samples": [
+      "/clear /大量删除消息",
+      "/大量删除消息 新增任务 数量 20 用户 @小明",
+      "假如小明其实只发了 18 条广告"
+    ]
+  },
+  "zh-cn/docs/commands/form": {
+    "preview": "## [表单](https://yeecord.com/zh-cn/docs/commands/form)\n在 Discord 收集举报、入社申请或客服问题，让成员和管理员在私密子区里沟通",
+    "samples": [
+      "/form /表单",
+      "/表单 创建",
+      "/表单 发布 表单 举报玩家 频道 #举报区",
+      "/表单 逐字稿 申请 举报玩家 #0042",
+      "/表单 删除",
+      "机器龙会撤下旧面板"
+    ]
+  },
+  "zh-cn/docs/commands/giveaway": {
+    "preview": "## [抽奖](https://yeecord.com/zh-cn/docs/commands/giveaway)\n办一场限时抽奖，设置谁能参加、什么时候开奖，中奖者弃权也能补抽",
+    "samples": [
+      "/giveaway /抽奖",
+      "/抽奖 创建 获奖人数 3 标题 Nitro 抽奖 结束时间 7d",
+      "/抽奖 结束抽奖 抽奖活动 Nitro 抽奖",
+      "原来的中奖者都会留在名单上"
+    ]
+  },
+  "zh-cn/docs/commands/lock-channel": {
+    "preview": "## [锁定语音频道](https://yeecord.com/zh-cn/docs/commands/lock-channel)\n给语音或舞台频道设置密码，改密码后也能收回之前授予的权限",
+    "samples": [
+      "/lock-channel /锁定频道",
+      "/锁定频道 设置 频道 #干部频道 密码 ••••••",
+      "/锁定频道 加入 频道 #干部频道 密码 ••••••",
+      "改密码不会自动收回之前授予的权限",
+      "可以再改一次密码，在新回复里点“收回”"
+    ]
+  },
+  "zh-cn/docs/commands/lol": {
+    "preview": "## [英雄联盟](https://yeecord.com/zh-cn/docs/commands/lol)\n查台港澳服务器的段位和战绩，挑一场对局分享给朋友",
+    "samples": [
+      "/lol /英雄联盟",
+      "/英雄联盟 绑定 玩家名称 Kane#TW1",
+      "目前只能查台港澳服务器的玩家"
+    ]
+  },
+  "zh-cn/docs/commands/member-notification": {
+    "preview": "## [成员通知](https://yeecord.com/zh-cn/docs/commands/member-notification)\n设置欢迎消息和离开通知，在频道里和新成员打声招呼",
+    "samples": [
+      "/member-notification /成员通知",
+      "/成员通知",
+      "对方不会收到提醒",
+      "要发图卡，请在这个频道给机器龙“附加文件”权限"
+    ]
+  },
+  "zh-cn/docs/commands/role-menu": {
+    "preview": "## [身份组菜单](https://yeecord.com/zh-cn/docs/commands/role-menu)\n让成员自己领取或取消身份组，也能限制每人只能选一个",
+    "samples": [
+      "/role-menu /创建身份组菜单",
+      "/创建身份组菜单",
+      "最多 3,500 字"
+    ]
+  },
+  "zh-cn/docs/templates": {
+    "preview": "## [模板](https://yeecord.com/zh-cn/docs/templates)\n在欢迎消息里提及新成员、显示人数，或用房主的昵称给语音频道取名",
+    "samples": ["每个模板最多 50 个变量"]
+  },
+  "en/docs/commands/auto-channels": {
+    "preview": "## [動態語音頻道](https://yeecord.com/en/docs/commands/auto-channels)\n有人進語音大廳，機器龍就會幫他開一間房，最後一個人離開後自動刪除",
+    "samples": [
+      "/auto-channels setup channel #語音大廳",
+      "/auto-channels keep channel #練團室",
+      "/auto-channels list",
+      "/auto-channels remove channel #語音大廳"
+    ]
+  },
+  "en/docs/commands/bot-fight": {
+    "preview": "## [機器人防禦](https://yeecord.com/en/docs/commands/bot-fight)\n用圖片過濾和陷阱頻道防詐騙，查誰被禁言或封鎖，誤封時也能解除",
+    "samples": [
+      "/bot-fight settings",
+      "/bot-fight scam-filter enabled True",
+      "/bot-fight exempt-roles",
+      "/bot-fight trap-channel channel #不要在這裡發言",
+      "/bot-fight enable enabled False",
+      "/bot-fight log-channel channel #防禦紀錄",
+      "/bot-fight audit-log"
+    ]
+  },
+  "en/docs/commands/clear": {
+    "preview": "## [大量刪除訊息](https://yeecord.com/en/docs/commands/clear)\n一次最多刪 1,000 則，可以指定成員、關鍵字，或只刪有連結的訊息",
+    "samples": ["/clear add amount 20 user @小明"]
+  },
+  "en/docs/commands/form": {
+    "preview": "## [表單](https://yeecord.com/en/docs/commands/form)\n用表單受理檢舉、入社申請或客服問題，每筆回覆都有自己的私人討論串",
+    "samples": [
+      "/form create",
+      "/form send form 檢舉玩家 channel #檢舉區",
+      "/form transcript submission 檢舉玩家 #0042",
+      "/form delete"
+    ]
+  },
+  "en/docs/commands/giveaway": {
+    "preview": "## [抽獎](https://yeecord.com/en/docs/commands/giveaway)\n辦一場限時抽獎，設定誰能參加、什麼時候開獎，得獎者棄權也能補抽",
+    "samples": [
+      "/giveaway create amount_of_winners 3 title Nitro 抽獎 end_in 7d",
+      "/giveaway end giveaway Nitro 抽獎"
+    ]
+  },
+  "en/docs/commands/lock-channel": {
+    "preview": "## [鎖定語音頻道](https://yeecord.com/en/docs/commands/lock-channel)\n替語音或舞台頻道設密碼，換密碼後也能收回先前開放的權限",
+    "samples": [
+      "/lock-channel setup channel #幹部頻道 password ••••••",
+      "/lock-channel join channel #幹部頻道 password ••••••"
+    ]
+  },
+  "en/docs/commands/lol": {
+    "preview": "## [英雄聯盟](https://yeecord.com/en/docs/commands/lol)\n查台港澳伺服器的牌位和戰績，挑一場比賽分享給朋友",
+    "samples": ["/lol link name Kane#TW1"]
+  },
+  "zh-tw/docs/commands/adventure": {
+    "preview": "## [雨港冒險](https://yeecord.com/zh-tw/docs/commands/adventure)\n赤尾鳶俯衝時怎麼接招？看懂戰況卡，跟隊友分工，再查每週遠征和 19 個成就的條件",
+    "samples": [
+      "/adventure /冒險",
+      "/adventure-record （ /冒險紀錄 ）",
+      "/achievements （ /成就 ）",
+      "/titles （ /稱號 ）",
+      "/expedition （ /遠征 ）",
+      "/logbook （ /航海日誌 ）",
+      "/冒險 隊友 @阿海",
+      "/冒險 對手 霧中白馬",
+      "/冒險 平靜 True",
+      "/成就 隊友 @阿海",
+      "/遠征 關卡 第三關 隊友 @阿海",
+      "赤尾鳶準備俯衝",
+      "小龍已出招",
+      "赤尾鳶暈眩",
+      "破甲 0/2",
+      "再一下就中斷",
+      "航海日誌的第一頁 第一次打倒頭目 見習水手",
+      "一人份的航程 一個人出海，沒倒地就打贏 獨航客",
+      "茶還沒涼 一個人出海，6 回合內打倒赤尾鳶 趕潮人",
+      "浪到這裡為止 累積擋下 1,000 點傷害 防波堤",
+      "第十次靠岸 打贏 10 場冒險 掌舵人",
+      "你那邊還好嗎？ 掩護過隊友，自己整場沒倒地就打贏 守燈人",
+      "點名，兩個都在 兩個人都沒倒地就打贏 領港員",
+      "抓緊，別放手 拉起倒地的隊友，並打贏那一場 救生員",
+      "老地方等你 和同一位隊友累積 3 天獲勝，不必連續 老搭檔",
+      "一個眼神就夠了 和隊友中斷頭目的招式 10 次 大副",
+      "站我後面 掩護隊友 10 次 護航員",
+      "鞋裡的海砂 累積 3 天獲勝，不必連續 甲板水手",
+      "又見面了 累積 7 天獲勝，不必連續 碼頭常客",
+      "枕著潮聲入睡 累積 30 天獲勝，不必連續 老水手",
+      "海圖上的第一筆 完成 1 週的遠征 海圖學徒",
+      "航線之外 完成 4 週的遠征 測繪師",
+      "燈塔照不到的海 完成 12 週的遠征 遠洋船長",
+      "那座島動了 打贏金背海龜 龜島訪客",
+      "左舷！右舷也是！ 兩人都要打過小龜，合力打倒兩隻後再打贏母龜 瞭望員",
+      "第一關 越過北堤的那天 赤尾鳶 平靜 全程沒人倒地",
+      "第一關 海上何來蹄聲 霧中白馬 平靜 單人 9 回合、雙人 12 回合內打贏",
+      "第二關 借我一程南風 赤尾鳶 順風 單人 7 回合、雙人 9 回合內打贏",
+      "第二關 今夜，浪高過燈塔 赤尾鳶 強風 全程沒人倒地",
+      "第二關 潮水轉向之前 霧中白馬 平靜 單人 8 回合、雙人 11 回合內打贏",
+      "第二關 繞過龜尾的淺灘 金背海龜 順風 不打倒任何一隻小龜",
+      "第三關 霧裡，聽我的信號 霧中白馬 平靜 中斷 2 次，沒人倒地",
+      "第三關 岸上還亮著兩盞燈 赤尾鳶 平靜 掩護 1 次、中斷 2 次，沒人倒地",
+      "第三關 風追著船尾跑 赤尾鳶 強風 10 回合內打贏",
+      "第三關 遠岸漸明 霧中白馬 平靜 11 回合內打贏",
+      "第三關 赤羽落海的瞬間 赤尾鳶 平靜 9 回合內打贏",
+      "第三關 第二道水痕 金背海龜 平靜 打倒兩隻小龜"
+    ]
+  },
+  "zh-cn/docs/commands/adventure": {
+    "preview": "## [雨港冒险](https://yeecord.com/zh-cn/docs/commands/adventure)\n赤尾鸢俯冲时怎么接招？看懂战况卡，和队友分工，再查每周远征和 19 个成就的条件",
+    "samples": [
+      "/adventure /冒险",
+      "/adventure-record （ /冒险记录 ）",
+      "/achievements （ /成就 ）",
+      "/titles （ /称号 ）",
+      "/expedition （ /远征 ）",
+      "/logbook （ /航海日志 ）",
+      "/冒险 队友 @阿海",
+      "/冒险 对手 雾中白马",
+      "/冒险 平静 True",
+      "/成就 队友 @阿海",
+      "/远征 关卡 第三关 队友 @阿海",
+      "赤尾鸢准备俯冲",
+      "小龙已出招",
+      "赤尾鸢晕眩",
+      "破甲 0/2",
+      "再一下就打断",
+      "航海日志的第一页 第一次打倒首领 见习水手",
+      "一个人的航程 一个人出海，没倒下就打赢 独航客",
+      "茶还没凉 一个人出海，6 回合内打倒赤尾鸢 赶潮人",
+      "浪到这里为止 累计挡下 1,000 点伤害 防波堤",
+      "第十次靠岸 打赢 10 场冒险 掌舵人",
+      "你那边还好吗？ 掩护过队友，自己全程没倒下就打赢 守灯人",
+      "点名，两人都在 两个人都没倒地就打赢 领港员",
+      "抓紧，别放手 拉起倒地的队友，并打赢那一场 救生员",
+      "老地方等你 和同一位队友累计 3 天获胜，不必连续 老搭档",
+      "一个眼神就够了 和队友打断首领的招式 10 次 大副",
+      "站我后面 掩护队友 10 次 护航员",
+      "鞋里的海沙 累计 3 天获胜，不必连续 甲板水手",
+      "又见面了 累计 7 天获胜，不必连续 码头常客",
+      "枕着潮声入睡 累计 30 天获胜，不必连续 老水手",
+      "海图上的第一笔 完成 1 周的远征 海图学徒",
+      "航线之外 完成 4 周的远征 测绘师",
+      "灯塔照不到的海 完成 12 周的远征 远洋船长",
+      "那座岛动了 打赢金背海龟 龟岛访客",
+      "左舷！右舷也是！ 两人都要打过小龟，合力打倒两只后再击败母龟 瞭望员",
+      "第一关 越过北堤的那天 赤尾鸢 平静 全程没人倒地",
+      "第一关 海上何来蹄声 雾中白马 平静 单人 9 回合、双人 12 回合内打赢",
+      "第二关 借我一程南风 赤尾鸢 顺风 单人 7 回合、双人 9 回合内打赢",
+      "第二关 今夜，浪高过灯塔 赤尾鸢 强风 全程没人倒地",
+      "第二关 潮水转向之前 雾中白马 平静 单人 8 回合、双人 11 回合内打赢",
+      "第二关 绕过龟尾的浅滩 金背海龟 顺风 不打倒任何一只小龟",
+      "第三关 雾里，听我的信号 雾中白马 平静 打断 2 次，没人倒地",
+      "第三关 岸上还亮着两盏灯 赤尾鸢 平静 掩护 1 次、打断 2 次，没人倒地",
+      "第三关 风追着船尾跑 赤尾鸢 强风 10 回合内打赢",
+      "第三关 远岸渐明 雾中白马 平静 11 回合内打赢",
+      "第三关 赤羽落海的瞬间 赤尾鸢 平静 9 回合内打赢",
+      "第三关 第二道水痕 金背海龟 平静 打倒两只小龟"
+    ]
+  }
+}

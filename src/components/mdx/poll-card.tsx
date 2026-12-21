@@ -19,7 +19,6 @@ const T = {
     votes: "{count} 票",
     vote: "投票",
     reset: "重置我的投票",
-    end: "終止投票",
   },
   "zh-cn": {
     started: "{votes}，由 {creator} 发起于 {time}",
@@ -27,7 +26,6 @@ const T = {
     votes: "{count} 票",
     vote: "投票",
     reset: "重置我的投票",
-    end: "终止投票",
   },
 } satisfies Partial<Record<Locale, unknown>>;
 
@@ -102,15 +100,17 @@ export function PollCard({
               <strong>{option.name}</strong>
             </p>
             <p>
-              <code>{meter(option.votes, total)}</code> {votes(option.votes)} ·{" "}
-              {percent(option.votes, total)}
+              <code>{meter(option.votes, total)}</code>{" "}
+              <span className="inline-block">
+                {votes(option.votes)} · {percent(option.votes, total)}
+              </span>
             </p>
           </DiscordText>
         </DiscordSection>
       ))}
       <DiscordRow>
         <DiscordButton>{t.reset}</DiscordButton>
-        <DiscordButton variant="danger">{t.end}</DiscordButton>
+        <DiscordButton>⋯</DiscordButton>
       </DiscordRow>
     </DiscordContainer>
   );

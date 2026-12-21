@@ -1,0 +1,20 @@
+[
+  {
+    "locale": "en",
+    "url": "/en/docs/commands/clear#新增刪除任務",
+    "type": "text",
+    "content": "`/clear add`"
+  },
+  {
+    "locale": "zh-cn",
+    "url": "/zh-cn/docs/commands/clear#新增删除任务",
+    "type": "text",
+    "content": "`/clear add`（`/大量删除消息 新增任务`）"
+  },
+  {
+    "locale": "zh-tw",
+    "url": "/zh-tw/docs/commands/clear#新增刪除任務",
+    "type": "text",
+    "content": "`/clear add`（`/大量刪除訊息 新增任務`）"
+  }
+]

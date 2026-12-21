@@ -1,52 +1,73 @@
 ---
-title: 快速入門
-seoTitle: YEE 式機器龍使用教學
+title: 安裝機器龍
+seoTitle: 如何邀請 YEE 式機器龍加入 Discord 伺服器
 icon: Rocket
-description: 用全中文介面管理投票、抽獎和動態語音。
+description: 第一次用機器龍？先來投票決定哪天聚餐
 ---
 
 import { Vote, AudioLines } from "lucide-react";
 
-YEE 式機器龍的指令、設定和錯誤訊息都用中文
+辦抽獎、發身分組，選「裝進伺服器」
 
-從輸入框打 `/` 開始
+想在私訊裡投票，選「裝到我的帳號」就好，不用請管理員幫忙
 
-<LinkButton
-  href="/install/"
-  variant="chunky"
-  children="安裝機器龍"
-/>
+<LinkButton href="/install" variant="chunky" children="安裝機器龍" />
 
-## 兩種安裝方式
+## 如何邀請機器龍？ [#兩種安裝方式]
 
-| 安裝方式 | 說明 |
-| -------- | ---- |
-| 加入伺服器 | 整個伺服器的成員都能使用 |
-| 安裝到帳號 | 裝在你自己的 Discord 帳號上，私訊、群組私訊、任何伺服器都能用 |
+### 裝進伺服器
 
-Discord 會在安裝時讓你選擇，兩種方式可以同時使用
+你得是伺服器擁有者，或有「管理伺服器」權限
 
-安裝到帳號後，<Cmd name="poll" />、<Cmd name="pick" /> 等支援的指令也能在沒有安裝機器龍的地方使用
+1. 在安裝頁選「裝進伺服器」
+2. 預設會勾選所有功能，如果只要投票，按「只選必要權限」就夠了
+3. 點「權限清單」，確認要給機器龍哪些權限
+4. 按「帶我回家」，在 Discord 選好伺服器後按「授權」
 
-## 功能一覽
+清單裡沒有你的伺服器？先確認瀏覽器登入的是哪個 Discord 帳號，以及這個帳號有沒有「管理伺服器」權限
+
+帳號和權限都對，還是找不到的話，請到[支援伺服器](https://discord.gg/yeecord)告訴我們你卡在哪一步
+
+### 裝到我的帳號
+
+在安裝頁選「裝到我的帳號」，按「安裝到我的帳號」，再到 Discord 授權
+
+兩種方式可以一起用，伺服器裡已經有機器龍的話，想在私訊裡用也得另外裝到自己的帳號
+
+## 試著辦一場投票 [#功能一覽]
+
+約朋友吃飯，星期五還是星期六比較多人有空？
+
+1. 打開伺服器裡的文字頻道，或是你和朋友的群組私訊
+2. 在訊息欄打 `/投票`，選機器龍的「發起投票」後送出，英文介面用 <Cmd name="poll create" />
+3. 「投票標題」填「哪天吃飯？」
+4. 在「選項」第一行寫「星期五」，第二行寫「星期六」，再送出表單
+
+朋友想約星期五，就按「星期五」旁邊的「投票」，不用跟著安裝機器龍
 
 <Cards className="mt-5">
   <Card
     title="投票"
     href="/zh-tw/docs/commands/poll/"
     icon={<Vote />}
-    description="建立匿名投票，設定開票時間和身分組權重"
+    description="開放複選、設定開票時間，或改成匿名投票"
   />
   <Card
     title="動態語音頻道"
     href="/zh-tw/docs/commands/auto-channels/"
     icon={<AudioLines />}
-    description="加入大廳後，自動建立專屬語音頻道"
+    description="有人進大廳就自動開一間語音房"
   />
 </Cards>
 
-完整清單在 [指令總覽](./commands/index.mdx)。
+想知道哪些指令也能在私訊裡用，看[指令總覽](./commands/index.mdx)的「到處可用」欄
 
-## 遇到問題？
+## 打了 `/` 卻找不到指令？ [#遇到問題]
 
-用 <Cmd name="feedback" /> 回報問題，或到 [支援伺服器](https://discord.gg/yeecord) 的 #公開支援 頻道提問。
+只有某個頻道找不到指令，請管理員檢查[指令權限](./permissions.mdx)
+
+在哪裡都找不到，或是機器龍沒回應，可以先查[常見問題](./faq.mdx)
+
+還是沒辦法用的話，請到[支援伺服器](https://discord.gg/yeecord)的 `#公開支援` 提問，告訴我們你在哪裡打了哪個指令、看到什麼訊息
+
+如果指令還能用，想回報其他問題，可以直接打 <Cmd name="feedback" />

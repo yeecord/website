@@ -1,213 +1,185 @@
 ---
-title: 哪里不一样了
+title: 机器龙新版指南
 icon: Sparkles
-description: 机器龙重写过，大部分功能改用斜杠命令，网页控制面板收起来了。这页列出还在的、收掉的，还有旧数据的去向。
+description: 查看旧命令在新版中的用法，了解哪些设置会保留，以及还没结束的投票和抽奖会怎么处理
 ---
 
-机器龙重写过一遍。命令的打法、设置的地方、还有一部分功能，都跟以前不一样。
+以前用 `&dvc` 开语音房，或是用 `&poll` 发起投票？在[命令对照表](#命令对照表)里找到你常用的命令，就能查到新版的用法
 
-<Callout title="三句话讲完">
-大部分功能改用斜杠命令。前缀命令没有拿掉，但带不了参数。旧的设置会搬过去，钱跟道具不会。
-</Callout>
+## 哪些设置会保留？ [#旧数据的去向]
 
-## 斜杠命令怎么用
+如果你有“管理服务器”权限，在原来的服务器里使用 <Cmd name="settings" />，点击“迁移记录”就能查看
 
-在消息框打一个 `/`，清单就跳出来。
+升级后，管理员第一次使用 <Cmd name="status" /> 这类斜杠命令时，机器龙也会发出提示
 
-<SlashCommandTour />
+最先收到提示的管理员会看到完整记录，其他管理员会看到摘要和“迁移记录”按钮，提示仅本人可见
 
-跟前缀命令比起来：
+### 欢迎消息和身份组
 
-- **不用背命令名称**。打几个字就筛得出来
-- **每个参数有名字**。不用记顺序，也不会填到隔壁格
-- **选错 Discord 会挡**。身份组、频道、成员这些参数只能从清单挑
-
-## 前缀命令还在
-
-`&` 开头照样能打，像这些：
-
-<div className="not-prose my-4 flex flex-wrap gap-2 font-mono text-sm">
-  {["&status", "&b", "&guild", "&avatar", "&banner", "&pick", "&1a2b", "&help"].map((command) => (
-    <span key={command} className="rounded bg-fd-secondary px-2 py-1 text-fd-secondary-foreground">{command}</span>
-  ))}
-</div>
-
-@ 机器龙也可以，像 `@YEE 式机器龙 status`。
-
-旧版的别名也接上了，像 `&ping`、`&mc`、`&jm`、`&lock`，大小写都可以。
-
-前缀这条路有三个限制：
-
-| 限制 | 说明 |
+| 原来的设置 | 升级后 |
 | --- | --- |
-| 只读命令名称 | `&avatar @某人` 的 `@某人` 会被忽略，出来的是你自己的头像 |
-| 只在服务器里 | 私信和群组私信只吃斜杠命令 |
-| 只有简单命令 | 有子命令、或需要管理权限的命令走不了这条路 |
+| 欢迎消息 | 保留正文，改用图卡显示，原来的标题和图片不会保留，用 [<Cmd name="member-notification" />](./commands/member-notification.mdx) 查看 |
+| 新成员身份组 | 普通成员加入时会照常获得身份组，新加入的机器人不会自动获得身份组，原来专门给机器人分配身份组的设置也不会保留 |
+| 身份组菜单 | 成员可以继续点击原来的按钮领取身份组，不用重新发送消息 |
 
-需要选人、选频道、填数字的命令，因此都只能用斜杠。
+欢迎消息里的变量会自动转换，`%user%` 改为 `{mention}`，`%guild%` 改为 `{server}`，`%member_count%` 改为 `{member_count}`
 
-### 打了只能用斜杠的命令会怎样
+### 语音频道
 
-机器龙不会回一句「没有这个命令」，而是回一张卡片，列出这个命令现在的斜杠用法。
+动态语音大厅会保留，房间名里的 `%user%` 会自动改为 `{user}`
 
-| 类型 | 例子 | 原因 |
-| --- | --- | --- |
-| 有子命令 | `/poll create`、`/lol player` | 前缀语法没地方放子命令名称 |
-| 要管理权限 | `/giveaway`、`/form`、`/clear` | 权限检查交给 Discord，没人绕得过 |
+已上锁的频道如果原来没有密码，或是机器龙无法读取旧密码，就会改用随机密码
 
-### 输入已经下线的命令会怎样
+给频道上锁的人，或在该频道有“管理频道”权限的成员，可以用 <Cmd name="lock-channel change" /> 重设密码
 
-`&play`、`&daily` 这类音乐和旧 RPG 的命令，机器龙会回一张说明卡，写出功能为什么结束、会不会回来、现在可以用什么。同一张卡片在同一个频道 10 分钟内只回一次，音乐和 RPG 各自计算，之后再输入只加一个表情，不会刷屏。
+### 投票和抽奖
 
-旧消息上音乐和 RPG 的按钮也一样，点下去会私下收到同一张说明卡。
+进行中的投票和抽奖不用重新发布，之前投的票和报名名单都会保留
 
-## 逐个命令设权限
+- **投票**　原来为整个服务器设置的身份组权重不会保留，请用 [<Cmd name="poll role-weight" />](./commands/poll.mdx#身份组权重) 为每场投票单独设置
+- **抽奖**　如果原来允许多个身份组参加，升级后只保留抽奖设置里列出的第一个身份组，限制只针对新报名的成员
 
-这是前缀命令做不到的事。前缀命令对 Discord 来说就是一条普通消息，挡不掉。
+例如抽奖原来按顺序列了“社员”和“校友”，升级后，已经报名的校友仍有机会中奖，没报名的成员需要有“社员”身份组才能参加
 
-**服务器设置 → 整合 → YEE 式机器龙**，每个命令旁边都能单独设置：
+“迁移记录”里会列出受影响的抽奖链接，如果想让大家看到新的参加条件，请发起人用 <Cmd name="giveaway resend" /> 重新发送抽奖消息
 
-| 覆写类型 | 效果 |
-| --- | --- |
-| 身份组 | 只有这些身份组能用这个命令 |
-| 成员 | 指名某个人能用或不能用 |
-| 频道 | 这个命令只在特定频道能用 |
+[已经过了开奖时间的抽奖怎么办？](./faq.mdx#抽奖没有开奖)
 
-常见用法：
+### 机器龙缺少哪些权限？
 
-- `/clear` 只开给管理员
-- `/giveaway` 只开给干部
+通过旧版邀请链接加入的机器龙可能缺少“封禁成员”、“管理成员禁言”或子区相关权限
 
-设置存在 Discord 那边。机器龙改版、重新安装，这些覆写都不会掉。
+如果你启用的功能需要这些权限，“迁移记录”会列出缺少的项目，点击“重新授权”就能补上，原来的权限会保留
 
 ## 命令对照表
 
-| 以前 | 现在 |
+在 Discord 消息框输入 `/`，再输入几个字就能查找命令，例如在简体中文界面输入 `/投票`，选择“发起投票”
+
+下表的 `&` 命令只适用于服务器，在私信或群组私信里请用斜杠命令
+
+### 管理服务器
+
+| 以前 | 新版用法 |
 | --- | --- |
-| `&poll` | <Cmd name="poll create" />，另外多了六个管理用的子命令 |
-| 网页面板的抽奖 | `/giveaway create`、`/giveaway end` |
-| `&dvc`、`&temp` | `/auto-channels setup` |
-| `&jm` | `/member-notification`、`/auto-role` |
-| `&role` | `/role-menu` |
-| `&lock` | `/lock-channel setup` |
-| `&clear` | `/clear add` |
-| `&guildinfo` | `/guild` |
-| `&botinfo`、`&ping` | `/status`，`&status` 和 `&b` 也还在 |
-| `&minecraft` | `/minecraft player`、`/minecraft server` |
-| `&random` | `/random number`、`/random voice-channel` |
-| `&lol` | `/lol link`、`/lol player`、`/lol matches`、`/lol live`、`/lol rotation` |
-| `&1a2b`、`&pick`、`&avatar`、`&banner` | 同名的斜杠命令，前缀也还能打 |
-| `&quote` | `/quote`，要选人所以前缀打不了 |
+| `&dvc`、`&temp` | 用 [<Cmd name="auto-channels setup" />](./commands/auto-channels.mdx) 设置动态语音大厅 |
+| `&jm` | [<Cmd name="member-notification" />](./commands/member-notification.mdx) 设置欢迎和告别消息，[<Cmd name="auto-role" />](./commands/auto-role.mdx) 设置新成员的身份组 |
+| `&role` | 用 [<Cmd name="role-menu" />](./commands/role-menu.mdx) 让成员自行领取身份组 |
+| `&lock` | 用 [<Cmd name="lock-channel setup" />](./commands/lock-channel.mdx) 为语音频道设置密码 |
+| `&ticket` | 用 [<Cmd name="form create" />](./commands/form.mdx) 创建表单，让成员开启私人子区 |
+| `&clear` | 用 [<Cmd name="clear add" />](./commands/clear.mdx) 批量删除消息 |
+| `app.yeecord.com` | 用 [<Cmd name="settings" />](./commands/utility.mdx#服务器设置) 查看已启用的功能和设置命令 |
 
-## 投票整个换掉了
+### 举办活动
 
-`&poll` 以前就是丢一行字出去，大家按表情。现在 <Cmd name="poll create" /> 发出后会跳一张表单，填完才发布。
-
-表单里的字段：
-
-| 字段 | 说明 |
+| 以前 | 新版用法 |
 | --- | --- |
-| 标题 | 最多 100 字 |
-| 选项 | 一行一个，2 到 18 个，每个 80 字以内，不能重复 |
-| 描述 | 选填 |
-| 结束时间 | 选填，像 `30m`、`2h`、`3d`。留空就手动结束 |
+| `&poll` | 用 [<Cmd name="poll create" />](./commands/poll.mdx) 打开表单，每行填一个选项 |
+| 网页版抽奖 | 用 [<Cmd name="giveaway create" />](./commands/giveaway.mdx) 发起抽奖，还能用 <Cmd name="giveaway end" /> 提前开奖、<Cmd name="giveaway reroll" /> 补抽或 <Cmd name="giveaway resend" /> 重发消息 |
 
-还有一个进阶菜单可以复选：**匿名投票**、**投票后不能改票**、**开票前保密**。
+### 查询信息和玩游戏
 
-<PollFlowDemo />
-
-每个选项旁的票数条会实时更新，每有人投一次就重算，结束时再画成一张结果图片。管理面多了六个子命令：
-
-| 命令 | 用途 |
+| 以前 | 新版用法 |
 | --- | --- |
-| <Cmd name="poll edit" /> | 改标题、描述、结束时间、图片，或补开匿名 |
-| <Cmd name="poll end" /> | 提前结束 |
-| <Cmd name="poll resend" /> | 被刷屏了，重发一次投票消息 |
-| <Cmd name="poll remove-vote" /> | 移掉某个人的票 |
-| <Cmd name="poll role-weight" /> | 让某个身份组一票抵多票 |
-| <Cmd name="poll export" /> | 导出一份 CSV，只有你看得到 |
+| `&feedback` | 改用 [<Cmd name="feedback" />](./commands/utility.mdx#反馈问题) 打开反馈表单 |
+| `&guildinfo` | <Cmd name="guild" /> 查看服务器信息 |
+| `&botinfo`、`&ping` | <Cmd name="status" /> 查看机器龙的状态 |
+| `&avatar`、`&banner` | <Cmd name="avatar" /> 查看头像、<Cmd name="banner" /> 查看个人资料横幅，想指定成员就要用斜杠命令 |
+| `&1a2b` | 直接输入 `&1a2b` 就能猜四位数，想换难度可以用 <Cmd name="1a2b" /> |
+| `&pick`、`&quote` | <Cmd name="pick" /> 帮你做选择、<Cmd name="quote" /> 把成员的消息做成图片 |
+| `&random` | <Cmd name="random number" /> 抽数字、<Cmd name="random voice-channel" /> 从语音频道抽人 |
+| `&mc`、`&minecraft` | <Cmd name="minecraft player" /> 查玩家、<Cmd name="minecraft server" /> 查服务器 |
+| `&lol` | [<Cmd name="lol link" />](./commands/lol.mdx) 绑定账号，再用 <Cmd name="lol player" /> 查段位、<Cmd name="lol matches" /> 看近期战绩、<Cmd name="lol live" /> 看实时对局、<Cmd name="lol rotation" /> 查免费英雄 |
 
-细节在[投票](/zh-cn/docs/commands/poll)那页。
+## 怎么用斜杠命令？ [#斜杠命令怎么用]
 
-## 收掉的功能
+选好命令后，Discord 会列出要填的字段，成员、频道和身份组都能从列表里选，不用记顺序
 
-### 音乐
+<SlashCommandTour />
 
-YouTube 这几年一直挡机器人，撑到最后每天都在坏，2024 年 8 月正式停止，以后也不会再做。原因写在[这篇文章](/zh-tw/blog/thats-why-i-gave-up-on-music)。`&play`、`&queue`、`&skip` 和歌单都不在了。
+### 谁可以用这条命令？ [#逐个命令设权限]
 
-### 经济和 RPG
+如果只想让干部发起抽奖，在电脑版 Discord 打开 **服务器设置 → 整合 → YEE 式机器龙**，选择 <Cmd name="giveaway" />
 
-旧系统有很难修的竞态问题，同时操作会让钱凭空多出来或消失。那些数字早就没有意义。
+先允许“干部”身份组，再拒绝 `@everyone`，最后保存更改
+
+也可以[指定哪些成员或频道能用命令](./permissions.mdx)
+
+### 怎么发起匿名投票？ [#投票整个换掉了]
+
+用 <Cmd name="poll create" /> 打开表单，在“高级选项”中选择“匿名投票”
+
+想等大家投完再公布票数，可以再选“开票前保密”，投票期间只有发起人可以私下查看票数
+
+[投票教程](./commands/poll.mdx)里有完整演示，也可以查怎么改票、提前结束和导出结果
+
+## 以前的 `&` 命令还能用吗？ [#前缀命令还在]
+
+在服务器里可以，私信和群组私信请改用斜杠命令
+
+例如 `&avatar` 会显示你的头像，输入 `&avatar @小明` 也一样，因为机器龙只读取命令名称，会忽略后面的文字
+
+想看小明的头像，改用 <Cmd name="avatar" />，再从成员列表里选他
+
+| 你输入的命令 | 机器龙的回复 |
+| --- | --- |
+| `&status`、`&b`、`&guild`、`&avatar`、`&banner`、`&1a2b`、`&fortune`、`&help` | 直接执行 |
+| `&mc`、`&jm`、`&lock`、`&pick`、`&quote` | 显示“已转为斜杠命令”，附上新用法 |
+| `&play`、`&queue` | 说明点歌功能为什么停用 |
+| `&daily`、`&shop` | 说明旧 RPG 已结束，附上新版冒险的玩法 |
+| `&userinfo`、`&together` | 提醒你用 <Cmd name="help" /> 查现有命令 |
+
+命令不区分大小写，旧别名 `&ping`、`&botinfo`、`&serverinfo`、`&av` 也能用
+
+你也可以直接提及机器龙，例如 `@YEE 式机器龙 status`
+
+如果看不到斜杠命令，可以请管理员点击提示中的“重新授权”
+
+## 哪些旧功能停用了？ [#收掉的功能]
+
+### 点歌和歌单 [#音乐]
+
+以前用 `&play`（`&p`）点歌、`&queue`（`&q`）查看队列、`&skip`（`&s`）跳过歌曲，或用 `&np` 查歌名，这些命令都已停用
+
+2024 年 8 月，我们把歌曲搜索改为使用 SoundCloud，后来也停用了点歌功能
+
+这次更新不会恢复点歌，歌单、音乐设置和 DJ 身份组设置都不会保留
+
+测试中的电台可以选曲风，不能指定歌曲
+
+当初停用点歌的原因写在《[所以我放棄了音樂？](/zh-cn/blog/thats-why-i-gave-up-on-music)》
+
+### 旧 RPG [#经济和-rpg]
+
+多笔交易同时进行时，旧版有时会多算或少算金额，已经很难还原每个人的余额
+
+旧的余额、道具和宠物都不会带到新版
+
+想试试[雨港冒险](./commands/adventure.mdx)，可以用 <Cmd name="adventure" /> 独自出海，或邀请一位朋友一起挑战赤尾鸢
+
+还没出过海，也能用 <Cmd name="achievements" /> 查看所有成就和能解锁的称号
 
 ### 私人频道
 
-改用 [`/form`](/zh-cn/docs/commands/form)。开一张表单发布，成员按按钮就会开一条私人子区。
-
-表单不加题目也行，按钮直接开子区，跟以前的私人频道一样。
+旧的开单按钮还能用，以后可以改用[表单](./commands/form.mdx)，不添加问题的话，成员点击按钮就能开启私人子区
 
 ### 跨群聊天
 
-把不同服务器的频道串成同一个聊天室的功能。维护成本高、滥用举报多，这次没有跟着搬过来。
+跨群聊天经常被滥用，维护和处理举报都很耗时，新版不再转发其他服务器的消息
 
 ### 网页控制面板
 
-`app.yeecord.com` 收起来了。设置全部回到 Discord 里面做。
-
-当初搬到网页是因为填表比打命令好用。后来 Discord 自己把斜杠命令和表单做得够好，多开一个网页反而多一道手续。
-
-## 旧数据的去向
-
-| 项目 | 会怎样 |
-| --- | --- |
-| 欢迎消息、动态语音、身份组菜单的设置 | 搬过去。欢迎消息只搬正文，变量改成新写法：`%user%` 变成 `{mention}`、`%guild%` 变成 `{server}`、`%member_count%` 变成 `{member_count}`。动态语音名称的 `%user%` 变成 `{user}` |
-| 只发给机器人的新成员身份组 | 不搬。新版的新成员身份组会发给每个真人，照搬会把机器人的权限发出去 |
-| 旧消息上的按钮 | 投票、抽奖、身份组菜单照样有反应，音乐和 RPG 的按钮会说明功能已经结束 |
-| 进行中的投票和抽奖 | 一起带过去，设好的时间到就自动公布 |
-| 限定多个身份组的抽奖 | 只认第一个身份组 |
-| 投票的默认身份组权重 | 不搬，之后的投票要用 <Cmd name="poll role-weight" /> 逐一设置 |
-| 没有密码的上锁语音频道 | 换成随机密码，所有者可以用 <Cmd name="lock-channel change" /> 改掉 |
-| 钱、道具、宠物 | 不转移 |
-
-切换后第一位输入斜杠命令的管理员，会私下收到一张这个服务器的迁移记录，写出哪些照常运行、哪些和以前不一样、哪些没有迁移过来。其他管理员第一次输入命令时，只会看到一行提示说设置已经迁移好。管理员之后都能从 <Cmd name="help" /> 的“这个服务器的设置”重新打开这张记录。
-
-旧版的邀请链接没有要求“封禁成员”、“管理成员禁言”和子区权限。如果服务器用到的功能缺这些权限，迁移记录会列出来，点“重新授权”就能一次补齐。
-
-<Callout type="warn" title="为什么钱不转移">
-旧经济的数字被竞态 bug 污染过，照搬只会把问题一起搬过来。
-</Callout>
+旧的 `app.yeecord.com` 已停用，请在 Discord 使用 <Cmd name="settings" />，如果看到“在网页打开”，也可以点击它进入新版控制面板
 
 ## 新增的功能
 
 <Cards>
-  <Card title="/form" href="/zh-cn/docs/commands/form" description="表单系统，收报名、意见、申请，回复开成私人子区" />
-  <Card title="/bot-fight" href="/zh-cn/docs/commands/bot-fight" description="机器人防御，挡刷屏广告账号" />
-  <Card title="/auto-channels" href="/zh-cn/docs/commands/auto-channels" description="动态语音频道，一个服务器可以开多组" />
+  <Card title="/form" href="/zh-cn/docs/commands/form" description="接收社团报名或举报，每份回复单独开启一个私人子区" />
+  <Card title="/bot-fight" href="/zh-cn/docs/commands/bot-fight" description="通过陷阱频道和消息过滤功能拦截诈骗账号" />
+  <Card title="/auto-channels" href="/zh-cn/docs/commands/auto-channels" description="为游戏、自习和聊天分别设置语音大厅" />
+  <Card title="/adventure" href="/zh-cn/docs/commands/adventure" description="出海挑战三种头目，和队友一起完成每周远征" />
+  <Card title="/settings" href="/zh-cn/docs/commands/utility#服务器设置" description="查看服务器已启用的功能和机器龙缺少的权限" />
 </Cards>
 
 ## 常见问题
 
-### 为什么打了命令没反应
-
-先确认机器龙还在不在服务器里。还在的话，到 **服务器设置 → 整合** 看看这个命令有没有被权限覆写挡掉。
-
-斜杠清单里完全找不到某个命令，通常是机器龙是旧的授权方式加进来的。重新安装一次就会出现。
-
-### 前缀命令带参数为什么没用
-
-前缀这条路只读得到命令名称，后面的字一律忽略。`&avatar @某人` 会给你自己的头像，`&quote` 因为一定要选人，干脆连跑都跑不起来。要带参数就用斜杠命令。
-
-### 旧的投票消息还能按吗
-
-能。旧格式的按钮有专门的兼容路径，票会算进同一份结果，不用重发。
-
-只是旧消息上就只有原本那几颗按钮：没有单独的收回票按钮，票数也不会画成图片。想换成新版卡片，发起人打 <Cmd name="poll resend" /> 重发一次就好。
-
-### 投票时间到了，卡片还显示进行中
-
-服务器频道里的投票会自己更新。群组私信是例外，机器龙改不动那里的消息，要等下一个人按下去，卡片才会重画成已结束。票数不受影响。
-
-### 前缀可以改吗
-
-目前固定 `&`。@ 机器龙是另一个选择。
-
-还有问题就到 [支持服务器](https://discord.gg/yeecord) 问。
+命令没反应、欢迎消息不见了，或是旧按钮用不了？到[常见问题](./faq.mdx)查找解决方法

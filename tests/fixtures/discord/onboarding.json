@@ -1,0 +1,14 @@
+{
+  "zh-tw/docs": "## [安裝機器龍](https://yeecord.com/zh-tw/docs)\n第一次用機器龍？先來投票決定哪天聚餐",
+  "zh-tw/docs/basics": "## [Discord 新手入門](https://yeecord.com/zh-tw/docs/basics)\n以吉他社為例，看看頻道、身分組和權限怎麼配合",
+  "zh-tw/docs/permissions": "## [指令權限](https://yeecord.com/zh-tw/docs/permissions)\n指定誰能用機器龍的指令、能在哪些頻道用",
+  "zh-cn/docs": "## [安装机器龙](https://yeecord.com/zh-cn/docs)\n第一次用机器龙？先来投票决定哪天聚餐",
+  "zh-cn/docs/basics": "## [Discord 新手入门](https://yeecord.com/zh-cn/docs/basics)\n以吉他社为例，看看频道、身份组和权限怎么配合",
+  "zh-cn/docs/permissions": "## [命令权限](https://yeecord.com/zh-cn/docs/permissions)\n指定谁能用机器龙的命令、能在哪些频道用",
+  "en/docs": "## [安裝機器龍](https://yeecord.com/en/docs)\n第一次用機器龍？先來投票決定哪天聚餐",
+  "en/docs/basics": "## [Discord 新手入門](https://yeecord.com/en/docs/basics)\n以吉他社為例，看看頻道、身分組和權限怎麼配合",
+  "en/docs/permissions": "## [指令權限](https://yeecord.com/en/docs/permissions)\n指定誰能用機器龍的指令、能在哪些頻道用",
+  "install": "## [安裝 YEE 式機器龍](https://yeecord.com/install)\n把機器龍加進 Discord 伺服器，或裝到自己的帳號，在私訊裡和朋友投票",
+  "en/install": "## [Install Yeecord](https://yeecord.com/en/install)\nAdd Yeecord to your Discord server or install it on your account to run polls in DMs.",
+  "zh-cn/install": "## [安装 YEE 式机器龙](https://yeecord.com/zh-cn/install)\n把机器龙加到 Discord 服务器，或装到自己的账号，在私信里和朋友投票"
+}

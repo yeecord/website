@@ -6,11 +6,11 @@ import type { Locale } from "~/i18n";
 import { localized } from "~/i18n/translate";
 import { cn } from "~/utils/cn";
 import { commandName } from "~/components/mdx/command-name";
-import { ClickHint, FlowFrame, Scene, useLoop } from "~/components/mdx/flow";
+import { ClickHint, FlowFrame, Scene, useFlow } from "~/components/mdx/flow";
 
 const T = {
   "zh-tw": {
-    steps: ["打開整合", "選指令", "加覆寫"],
+    steps: ["打開整合", "選指令", "指定誰能用"],
     settings: "伺服器設定",
     menu: ["總覽", "身分組", "表情符號", "整合"],
     botsTitle: "機器人和應用程式",
@@ -24,10 +24,10 @@ const T = {
     channel: "機器人區",
     channelsLabel: "頻道",
     rolesLabel: "身分組",
-    caption: "全程都在 Discord 的伺服器設定裡，改完立即生效",
+    caption: "請用電腦設定，改完後手機也會生效",
   },
   "zh-cn": {
-    steps: ["打开整合", "选命令", "加覆写"],
+    steps: ["打开整合", "选命令", "指定谁能用"],
     settings: "服务器设置",
     menu: ["总览", "身份组", "表情符号", "整合"],
     botsTitle: "机器人和应用",
@@ -41,7 +41,7 @@ const T = {
     channel: "机器人区",
     channelsLabel: "频道",
     rolesLabel: "身份组",
-    caption: "全程都在 Discord 的服务器设置里，改完立即生效",
+    caption: "请用电脑设置，改完后手机也会生效",
   },
 } satisfies Partial<Record<Locale, unknown>>;
 
@@ -82,17 +82,11 @@ export function CommandPermissionsDemo({
   locale?: Locale;
 }) {
   const t = localized(T, locale);
-  const [step, setStep, pressing] = useLoop(t.steps.length);
+  const flow = useFlow(locale, t.steps);
+  const { step } = flow;
 
   return (
-    <FlowFrame
-      labels={t.steps}
-      step={step}
-      onPick={setStep}
-      pressing={pressing}
-      caption={t.caption}
-      minHeightClass="min-h-52"
-    >
+    <FlowFrame {...flow} caption={t.caption} minHeightClass="min-h-52">
       <AnimatePresence mode="wait">
         {step === 0 && (
           <Scene id={0}>

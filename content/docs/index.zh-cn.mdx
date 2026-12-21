@@ -1,52 +1,73 @@
 ---
-title: 快速上手
-seoTitle: YEE 式机器龙使用教程
+title: 安装机器龙
+seoTitle: 如何邀请 YEE 式机器龙加入 Discord 服务器
 icon: Rocket
-description: 用全中文界面管理投票、抽奖和动态语音。
+description: 第一次用机器龙？先来投票决定哪天聚餐
 ---
 
 import { Vote, AudioLines } from "lucide-react";
 
-YEE 式机器龙的命令、设置和错误消息都用中文
+办抽奖、发身份组，选“装进服务器”
 
-从输入框打 `/` 开始
+想在私信里投票，选“装到我的账号”就行，不用找管理员帮忙
 
-<LinkButton
-  href="/zh-cn/install/"
-  variant="chunky"
-  children="安装机器龙"
-/>
+<LinkButton href="/zh-cn/install" variant="chunky" children="安装机器龙" />
 
-## 两种安装方式
+## 如何邀请机器龙？ [#两种安装方式]
 
-| 安装方式 | 说明 |
-| -------- | ---- |
-| 加入服务器 | 整个服务器的成员都能使用 |
-| 安装到账号 | 装在你自己的 Discord 账号上，私信、群组私信、任何服务器都能用 |
+### 装进服务器
 
-Discord 会在安装时让你选择，两种方式可以同时使用
+你得是服务器所有者，或有“管理服务器”权限
 
-安装到账号后，<Cmd name="poll" />、<Cmd name="pick" /> 等支持的命令也能在没有安装机器龙的地方使用
+1. 在安装页选“装进服务器”
+2. 默认勾选了所有功能，如果只要投票，点“仅选择必要权限”就够了
+3. 点“权限列表”，确认要给机器龙哪些权限
+4. 点“带我回家”，在 Discord 选好服务器后点“授权”
 
-## 功能一览
+列表里找不到你的服务器？先确认浏览器登录的是哪个 Discord 账号，以及这个账号有没有“管理服务器”权限
+
+账号和权限都没问题，还是找不到的话，请到[支持服务器](https://discord.gg/yeecord)告诉我们你卡在哪一步
+
+### 装到我的账号
+
+在安装页选“装到我的账号”，点“安装到我的账号”，再到 Discord 授权
+
+两种方式可以同时用，即使服务器里已经有机器龙，想在私信里用也得另外装到自己的账号
+
+## 试着发起一次投票 [#功能一览]
+
+约朋友吃饭，周五还是周六有空的人多？
+
+1. 打开服务器里的文字频道，或是你和朋友的群聊
+2. 在消息栏输入 `/投票`，选机器龙的“发起投票”后发送，英文界面用 <Cmd name="poll create" />
+3. “投票标题”填“哪天吃饭？”
+4. 在“选项”第一行写“周五”，第二行写“周六”，再提交表单
+
+朋友想约在周五，就点“周五”旁边的“投票”，不用跟着安装机器龙
 
 <Cards className="mt-5">
   <Card
     title="投票"
     href="/zh-cn/docs/commands/poll/"
     icon={<Vote />}
-    description="创建匿名投票，设置开票时间和身份组权重"
+    description="允许多选、设置开票时间，或改成匿名投票"
   />
   <Card
     title="动态语音频道"
     href="/zh-cn/docs/commands/auto-channels/"
     icon={<AudioLines />}
-    description="加入大厅后，自动创建专属语音频道"
+    description="有人进大厅就自动开一个语音房间"
   />
 </Cards>
 
-完整清单在 [命令总览](./commands/index.mdx)。
+想知道哪些命令也能在私信里用，看[命令总览](./commands/index.mdx)的“到处可用”一栏
 
-## 遇到问题？
+## 输入 `/` 却找不到命令？ [#遇到问题]
 
-用 <Cmd name="feedback" /> 反馈问题，或到 [支持服务器](https://discord.gg/yeecord) 的 #公开支持 频道提问。
+只有某个频道找不到命令，请管理员检查[命令权限](./permissions.mdx)
+
+在哪儿都找不到，或是机器龙没响应，可以先查[常见问题](./faq.mdx)
+
+还是用不了的话，请到[支持服务器](https://discord.gg/yeecord)的 `#公开支持` 提问，告诉我们你在哪里用了哪个命令、看到了什么消息
+
+如果命令还能用，想反馈其他问题，可以直接输入 <Cmd name="feedback" />

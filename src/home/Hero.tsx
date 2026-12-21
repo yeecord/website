@@ -66,7 +66,7 @@ export function Hero({ locale }: { locale: Locale }) {
             </h1>
             <p className="hero-follow max-w-136 text-base text-muted-foreground text-pretty sm:text-lg md:text-xl">
               {t(
-                "身分組、動態語音、抽獎幫你管好伺服器，晚上再找群友一起出海打鳶妖",
+                "讓機器龍幫忙發身分組、開語音房、辦抽獎，晚上再揪朋友一起出海",
               )}
             </p>
             <div className="hero-follow flex flex-wrap justify-center gap-3">
@@ -84,10 +84,10 @@ export function Hero({ locale }: { locale: Locale }) {
               </Link>
             </div>
             <Link
-              href={contentPath(locale, "/blog/thats-why-i-gave-up-on-music")}
+              href={contentPath(locale, "/docs/whats-new")}
               className="text-muted-foreground text-sm underline underline-offset-4 hover:text-foreground"
             >
-              {t("想聽音樂？音樂功能已經停止，看看原因")}
+              {t("以前用過機器龍？看看舊指令怎麼用")}
             </Link>
           </div>
           <Village className="h-32 sm:h-44 short:sm:h-36" />

@@ -7,11 +7,13 @@
     "form",
     "auto-channels",
     "lock-channel",
+    "radio",
     "auto-role",
     "role-menu",
     "member-notification",
     "clear",
     "bot-fight",
+    "adventure",
     "lol",
     "utility"
   ]

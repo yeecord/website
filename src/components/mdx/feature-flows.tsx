@@ -22,11 +22,12 @@ import {
 import {
   ClickHint,
   chatCopy,
+  type DemoProps,
   FlowFrame,
   HintedButton,
   MessageEnter,
   Scene,
-  useLoop,
+  useFlow,
 } from "~/components/mdx/flow";
 import { PollCard } from "~/components/mdx/poll-card";
 import type { Locale } from "~/i18n";
@@ -36,9 +37,9 @@ import { cn } from "~/utils/cn";
 const T = {
   "zh-tw": {
     autoChannels: {
-      steps: ["加入入口頻道", "生出專屬頻道", "沒人就回收"],
-      caption: "入口只有一個，頻道用多少生多少，不用手動清",
-      entry: "創建頻道",
+      steps: ["進入大廳", "開語音房", "離開房間"],
+      caption: "下一個人進大廳時，機器龍會再開一間語音房",
+      entry: "語音大廳",
       member: "阿貓",
       channel: "阿貓的頻道",
       recycling: "阿貓離開了，頻道即將自動刪除……",
@@ -52,7 +53,7 @@ const T = {
       locked: "已鎖定 {channel}",
       lockedNote: "只有你和輸入密碼 {password} 的成員能加入",
       post: "貼出按鈕",
-      undo: "移除鎖定",
+      undo: "解除鎖定",
       needs: "{channel} 需要密碼才能加入",
       hint: "按下「輸入密碼」，填好密碼就能加入",
       ask: "輸入密碼",
@@ -63,7 +64,7 @@ const T = {
     },
     roleMenu: {
       steps: ["點按鈕領取", "再點一次取消"],
-      caption: "成員自己領、自己退，管理員不用再手動發身分組",
+      caption: "想取消「活動通知」，再按一次同一個按鈕就好",
       member: "阿貓",
       content: ["歡迎來到遊戲同好會！", "點下方選項獲得身分組"],
       hint: "再按一次可以移除",
@@ -75,8 +76,8 @@ const T = {
       undo: "復原",
     },
     giveaway: {
-      steps: ["點按鈕參加", "確認參加成功", "時間到自動開獎"],
-      caption: "參加只要一顆按鈕，開獎時間到機器龍自己來",
+      steps: ["報名", "確認參加", "開獎"],
+      caption: "報名後想退出，按確認訊息裡的「退出抽獎」",
       creator: "團長",
       title: "Nitro 抽獎",
       channel: "抽獎區",
@@ -86,7 +87,6 @@ const T = {
       relative: "7 天後",
       entries: "目前 {count} 人參加",
       join: "點我參加",
-      end: "終止抽獎",
       joined: "已參加「{title}」",
       joinedNote:
         "目前 {count} 人參加，{time}抽出 3 位得獎者，結果會公布在 {channel}",
@@ -100,8 +100,8 @@ const T = {
       view: "查看抽獎",
     },
     poll: {
-      steps: ["填表單發起", "成員投票", "票數即時更新"],
-      caption: "每一票都會更新選項旁的長條，不用等結束才知道戰況",
+      steps: ["發起投票", "投票", "看票數"],
+      caption: "想等投票結束再公布票數，發起時可勾選「開票前保密」",
       creator: "阿明",
       modal: {
         title: "建立投票",
@@ -132,9 +132,9 @@ const T = {
   },
   "zh-cn": {
     autoChannels: {
-      steps: ["加入入口频道", "生出专属频道", "没人就回收"],
-      caption: "入口只有一个，频道用多少生多少，不用手动清",
-      entry: "创建频道",
+      steps: ["进入大厅", "开语音房", "离开房间"],
+      caption: "下一个人进大厅时，机器龙会再开一个语音房间",
+      entry: "语音大厅",
       member: "阿猫",
       channel: "阿猫的频道",
       recycling: "阿猫离开了，频道即将自动删除……",
@@ -148,7 +148,7 @@ const T = {
       locked: "已锁定 {channel}",
       lockedNote: "只有你和输入密码 {password} 的成员能加入",
       post: "发出按钮",
-      undo: "移除锁定",
+      undo: "解除锁定",
       needs: "{channel} 需要密码才能加入",
       hint: "按下“输入密码”，填好密码就能加入",
       ask: "输入密码",
@@ -159,7 +159,7 @@ const T = {
     },
     roleMenu: {
       steps: ["点按钮领取", "再点一次取消"],
-      caption: "成员自己领、自己退，管理员不用再手动发身份组",
+      caption: "想取消“活动通知”，再点一次同一个按钮就行",
       member: "阿猫",
       content: ["欢迎来到游戏同好会！", "点下方选项获得身份组"],
       hint: "再按一次可以移除",
@@ -171,8 +171,8 @@ const T = {
       undo: "撤销",
     },
     giveaway: {
-      steps: ["点按钮参加", "确认参加成功", "时间到自动开奖"],
-      caption: "参加只要一颗按钮，开奖时间到机器龙自己来",
+      steps: ["报名", "确认参加", "开奖"],
+      caption: "报名后想退出，点确认消息里的“退出抽奖”",
       creator: "团长",
       title: "Nitro 抽奖",
       channel: "抽奖区",
@@ -182,7 +182,6 @@ const T = {
       relative: "7 天后",
       entries: "目前 {count} 人参加",
       join: "点我参加",
-      end: "终止抽奖",
       joined: "已参加“{title}”",
       joinedNote:
         "目前 {count} 人参加，{time}抽出 3 位得奖者，结果会公布在 {channel}",
@@ -196,8 +195,8 @@ const T = {
       view: "查看抽奖",
     },
     poll: {
-      steps: ["填表单发起", "成员投票", "票数实时更新"],
-      caption: "每一票都会更新选项旁的票数条，不用等结束才知道战况",
+      steps: ["发起投票", "投票", "看票数"],
+      caption: "想等投票结束再公布票数，发起时可以勾选“开票前保密”",
       creator: "阿明",
       modal: {
         title: "创建投票",
@@ -272,16 +271,11 @@ function VoiceChannel({
 
 export function AutoChannelsDemo({ locale = "zh-tw" }: { locale?: Locale }) {
   const t = localized(T, locale).autoChannels;
-  const [step, setStep, pressing] = useLoop(t.steps.length);
+  const flow = useFlow(locale, t.steps);
+  const { step } = flow;
 
   return (
-    <FlowFrame
-      labels={t.steps}
-      step={step}
-      onPick={setStep}
-      pressing={pressing}
-      caption={t.caption}
-    >
+    <FlowFrame {...flow} caption={t.caption}>
       <div className="space-y-2">
         <VoiceChannel name={t.entry} members={step === 0 ? [t.member] : []} />
         <AnimatePresence>
@@ -317,7 +311,8 @@ export function AutoChannelsDemo({ locale = "zh-tw" }: { locale?: Locale }) {
 export function LockChannelDemo({ locale = "zh-tw" }: { locale?: Locale }) {
   const t = localized(T, locale).lockChannel;
   const chat = chatCopy(locale);
-  const [step, setStep, pressing] = useLoop(t.steps.length, 3600);
+  const flow = useFlow(locale, t.steps, 3600);
+  const { step } = flow;
   const channel = (
     <Mention>
       <Volume2 className="inline size-4 align-[-3px]" /> {t.channel}
@@ -325,14 +320,7 @@ export function LockChannelDemo({ locale = "zh-tw" }: { locale?: Locale }) {
   );
 
   return (
-    <FlowFrame
-      labels={t.steps}
-      step={step}
-      onPick={setStep}
-      pressing={pressing}
-      caption={t.caption}
-      minHeightClass="min-h-64"
-    >
+    <FlowFrame {...flow} caption={t.caption} minHeightClass="min-h-64">
       <AnimatePresence mode="wait">
         {step === 0 && (
           <Scene id={0}>
@@ -409,22 +397,16 @@ export function LockChannelDemo({ locale = "zh-tw" }: { locale?: Locale }) {
 
 const ROLE_COLOR = "#f0b232";
 
-export function RoleMenuDemo({ locale = "zh-tw" }: { locale?: Locale }) {
+export function RoleMenuDemo({ locale = "zh-tw", time }: DemoProps) {
   const t = localized(T, locale).roleMenu;
-  const chat = chatCopy(locale);
-  const [step, setStep, pressing] = useLoop(t.steps.length, 3200);
+  const chat = chatCopy(locale, time);
+  const flow = useFlow(locale, t.steps, 3200);
+  const { step } = flow;
   const [role] = t.roles;
   const added = step === 0;
 
   return (
-    <FlowFrame
-      labels={t.steps}
-      step={step}
-      onPick={setStep}
-      pressing={pressing}
-      caption={t.caption}
-      minHeightClass="min-h-72"
-    >
+    <FlowFrame {...flow} caption={t.caption} minHeightClass="min-h-72">
       <DiscordMessage time={chat.time}>
         <DiscordContainer accent>
           <DiscordText>
@@ -470,10 +452,11 @@ export function RoleMenuDemo({ locale = "zh-tw" }: { locale?: Locale }) {
   );
 }
 
-export function GiveawayFlowDemo({ locale = "zh-tw" }: { locale?: Locale }) {
+export function GiveawayFlowDemo({ locale = "zh-tw", time }: DemoProps) {
   const t = localized(T, locale).giveaway;
-  const chat = chatCopy(locale);
-  const [step, setStep, pressing] = useLoop(t.steps.length, 3600);
+  const chat = chatCopy(locale, time);
+  const flow = useFlow(locale, t.steps, 3600);
+  const { step } = flow;
   const count = step === 0 ? 48 : 49;
   const relative = <Timestamp>{t.relative}</Timestamp>;
   const channel = <Mention>#{t.channel}</Mention>;
@@ -483,14 +466,7 @@ export function GiveawayFlowDemo({ locale = "zh-tw" }: { locale?: Locale }) {
   ]);
 
   return (
-    <FlowFrame
-      labels={t.steps}
-      step={step}
-      onPick={setStep}
-      pressing={pressing}
-      caption={t.caption}
-      minHeightClass="min-h-96"
-    >
+    <FlowFrame {...flow} caption={t.caption} minHeightClass="min-h-96">
       <DiscordMessage
         time={chat.time}
         command={chat.command(t.creator, "giveaway create")}
@@ -547,7 +523,7 @@ export function GiveawayFlowDemo({ locale = "zh-tw" }: { locale?: Locale }) {
                     {t.join}
                   </DiscordButton>
                 )}
-                <DiscordButton variant="danger">{t.end}</DiscordButton>
+                <DiscordButton>⋯</DiscordButton>
               </DiscordRow>
             </>
           )}
@@ -577,7 +553,7 @@ export function GiveawayFlowDemo({ locale = "zh-tw" }: { locale?: Locale }) {
       ) : null}
       {step === 2 ? (
         <MessageEnter key="announced" className="mt-4">
-          <DiscordMessage time={chat.time}>
+          <DiscordMessage time={t.shortDate}>
             <DiscordText>
               <p>
                 <AppEmoji name="party_popper" />{" "}
@@ -608,21 +584,15 @@ const pollVotes = [
   [3, 2, 1],
 ];
 
-export function PollFlowDemo({ locale = "zh-tw" }: { locale?: Locale }) {
+export function PollFlowDemo({ locale = "zh-tw", time }: DemoProps) {
   const t = localized(T, locale).poll;
-  const chat = chatCopy(locale);
-  const [step, setStep, pressing] = useLoop(t.steps.length, 3600);
+  const chat = chatCopy(locale, time);
+  const flow = useFlow(locale, t.steps, 3600);
+  const { step } = flow;
   const votes = pollVotes[step === 2 ? 1 : 0];
 
   return (
-    <FlowFrame
-      labels={t.steps}
-      step={step}
-      onPick={setStep}
-      pressing={pressing}
-      caption={t.caption}
-      minHeightClass="min-h-[40rem]"
-    >
+    <FlowFrame {...flow} caption={t.caption} minHeightClass="min-h-[40rem]">
       <AnimatePresence mode="wait">
         {step === 0 && (
           <Scene id={0}>
@@ -632,7 +602,7 @@ export function PollFlowDemo({ locale = "zh-tw" }: { locale?: Locale }) {
               cancel={t.modal.cancel}
               submit={t.modal.submit}
               className="mx-auto"
-              submitPressed={pressing}
+              submitPressed={flow.pressing}
               submitHint={<ClickHint className="-right-1 -bottom-1" />}
             >
               <DiscordTextFields fields={t.modal.fields} />
@@ -655,7 +625,7 @@ export function PollFlowDemo({ locale = "zh-tw" }: { locale?: Locale }) {
                   name,
                   votes: votes[index] ?? 0,
                 }))}
-                pressed={step === 1 && pressing ? 0 : undefined}
+                pressed={step === 1 && flow.pressing ? 0 : undefined}
                 hint={
                   step === 1 ? (
                     <ClickHint className="-right-1 -bottom-1" />
