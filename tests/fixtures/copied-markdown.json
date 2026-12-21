@@ -1,0 +1,27 @@
+{
+  "zh-tw/docs": [
+    "[投票](https://yeecord.com/zh-tw/docs/commands/poll)",
+    "[指令總覽](https://yeecord.com/zh-tw/docs/commands)",
+    "[安裝機器龍](https://yeecord.com/install)"
+  ],
+  "zh-tw/docs/commands/clear": [
+    "`/clear add`（`/大量刪除訊息 新增任務`） `數量 ",
+    "` `使用者 @",
+    "- 誰能用　管理訊息",
+    "- 機器龍需要　管理訊息、閱讀歷史訊息"
+  ],
+  "zh-tw/docs/commands/poll": [
+    "`/poll export`（`/投票 匯出`）",
+    "- 可以用在　伺服器、私訊、群組私訊"
+  ],
+  "zh-cn/docs": [
+    "[投票](https://yeecord.com/zh-cn/docs/commands/poll)",
+    "[命令总览](https://yeecord.com/zh-cn/docs/commands)"
+  ],
+  "zh-cn/docs/commands/clear": [
+    "`/clear add`（`/大量删除消息 新增任务`） `数量 ",
+    "` `用户 @",
+    "- 谁能用　管理消息"
+  ],
+  "en/docs/commands/clear": ["`/clear add` `amount ", "` `user @"]
+}
