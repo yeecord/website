@@ -141,7 +141,7 @@ function pageRank(
     return 0;
   }
 
-  if (title.includes(term)) {
+  if (title.includes(term) || (title && term.includes(title))) {
     return 1;
   }
 

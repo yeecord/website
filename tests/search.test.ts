@@ -136,3 +136,25 @@ test("a full article title takes precedence and ordinary searches keep all pages
     archive,
   ]);
 });
+
+test("questions containing a guide title find that guide before incidental mentions", () => {
+  const setup = record("/zh-tw/docs", "安裝機器龍");
+  const giveaway = record("/zh-tw/docs/commands/giveaway", "抽獎");
+  const items = [
+    setup,
+    record(setup.url, "辦抽獎、發身分組", 1),
+    giveaway,
+    poll,
+    results,
+  ];
+
+  for (const [query, expected] of [
+    ["如何辦抽獎", giveaway.url],
+    ["投票結果怎麼匯出", poll.url],
+  ]) {
+    const [first] = searchItems({ query, items });
+
+    ok(first.type !== "table");
+    strictEqual(first.url, expected);
+  }
+});
