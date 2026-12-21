@@ -52,7 +52,7 @@ const T = {
       locked: "已鎖定 {channel}",
       lockedNote: "只有你和輸入密碼 {password} 的成員能加入",
       post: "貼出按鈕",
-      undo: "移除鎖定",
+      undo: "解除鎖定",
       needs: "{channel} 需要密碼才能加入",
       hint: "按下「輸入密碼」，填好密碼就能加入",
       ask: "輸入密碼",
@@ -88,7 +88,8 @@ const T = {
       join: "點我參加",
       end: "終止抽獎",
       joined: "已參加「{title}」",
-      joinedNote: "目前 {count} 人參加，{time}抽出 3 位得獎者，結果會公布在 {channel}",
+      joinedNote:
+        "目前 {count} 人參加，{time}抽出 3 位得獎者，結果會公布在 {channel}",
       leave: "退出抽獎",
       winners: ["@阿貓", "@小龍", "@路過的"],
       separator: "、",
@@ -147,7 +148,7 @@ const T = {
       locked: "已锁定 {channel}",
       lockedNote: "只有你和输入密码 {password} 的成员能加入",
       post: "发出按钮",
-      undo: "移除锁定",
+      undo: "解除锁定",
       needs: "{channel} 需要密码才能加入",
       hint: "按下“输入密码”，填好密码就能加入",
       ask: "输入密码",
@@ -183,7 +184,8 @@ const T = {
       join: "点我参加",
       end: "终止抽奖",
       joined: "已参加“{title}”",
-      joinedNote: "目前 {count} 人参加，{time}抽出 3 位得奖者，结果会公布在 {channel}",
+      joinedNote:
+        "目前 {count} 人参加，{time}抽出 3 位得奖者，结果会公布在 {channel}",
       leave: "退出抽奖",
       winners: ["@阿猫", "@小龙", "@路过的"],
       separator: "、",
@@ -281,10 +283,7 @@ export function AutoChannelsDemo({ locale = "zh-tw" }: { locale?: Locale }) {
       caption={t.caption}
     >
       <div className="space-y-2">
-        <VoiceChannel
-          name={t.entry}
-          members={step === 0 ? [t.member] : []}
-        />
+        <VoiceChannel name={t.entry} members={step === 0 ? [t.member] : []} />
         <AnimatePresence>
           {step > 0 && (
             <motion.div
@@ -559,7 +558,9 @@ export function GiveawayFlowDemo({ locale = "zh-tw" }: { locale?: Locale }) {
           <DiscordMessage time={chat.time} ephemeral={chat.ephemeral}>
             <DiscordStatus
               emoji="check"
-              title={<Interpolate text={t.joined} values={{ title: t.title }} />}
+              title={
+                <Interpolate text={t.joined} values={{ title: t.title }} />
+              }
               notes={[
                 <Interpolate
                   key="note"
@@ -656,7 +657,9 @@ export function PollFlowDemo({ locale = "zh-tw" }: { locale?: Locale }) {
                 }))}
                 pressed={step === 1 && pressing ? 0 : undefined}
                 hint={
-                  step === 1 ? <ClickHint className="-right-1 -bottom-1" /> : null
+                  step === 1 ? (
+                    <ClickHint className="-right-1 -bottom-1" />
+                  ) : null
                 }
               />
             </DiscordMessage>

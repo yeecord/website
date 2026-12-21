@@ -43,7 +43,6 @@ const T = {
 
 const roleColors = ["#e67e22", "#3498db", "#2ecc71", "#9b59b6"];
 
-
 export function RoleOrderDemo({ locale = "zh-tw" }: { locale?: Locale }) {
   const t = localized(T, locale);
   const [step] = useLoop(2, 2200);
@@ -113,7 +112,9 @@ export function ChannelPermissionDemo({
 
   return (
     <DiscordSurface className="text-sm">
-      <p className="mb-3 font-semibold text-white">{title ?? t.permissionTitle}</p>
+      <p className="mb-3 font-semibold text-white">
+        {title ?? t.permissionTitle}
+      </p>
       <div className="flex flex-col gap-2">
         {rows.map((permission, index) => {
           const done = step > index;

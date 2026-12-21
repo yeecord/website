@@ -43,7 +43,15 @@ const marks: {
 }[] = [
   {
     title: "頭像",
-    art: <img src={`${base}avatar.svg`} alt="" width={176} height={176} className="size-44 rounded-full shadow-lg" />,
+    art: (
+      <img
+        src={`${base}avatar.svg`}
+        alt=""
+        width={176}
+        height={176}
+        className="size-44 rounded-full shadow-lg"
+      />
+    ),
     panel: "bg-yee-grass",
     downloads: [
       { label: "SVG", file: "avatar.svg" },
@@ -54,7 +62,15 @@ const marks: {
   },
   {
     title: "角色",
-    art: <img src={`${base}character.svg`} alt="" width={144} height={144} className="size-36" />,
+    art: (
+      <img
+        src={`${base}character.svg`}
+        alt=""
+        width={144}
+        height={144}
+        className="size-36"
+      />
+    ),
     panel: "bg-yee-sky",
     downloads: [
       { label: "SVG", file: "character.svg" },
@@ -73,7 +89,8 @@ const marks: {
         dangerouslySetInnerHTML={{ __html: silhouette }}
       />
     ),
-    panel: "bg-fd-muted bg-[radial-gradient(var(--color-fd-border)_1px,transparent_1px)] bg-size-[14px_14px]",
+    panel:
+      "bg-fd-muted bg-[radial-gradient(var(--color-fd-border)_1px,transparent_1px)] bg-size-[14px_14px]",
     downloads: [{ label: "SVG", file: "silhouette.svg" }],
     className: "lg:col-span-5",
   },
@@ -82,7 +99,15 @@ const marks: {
     art: (
       <span className="flex items-end gap-5">
         {[16, 32, 48, 64, 96].map((size) => (
-          <img key={size} src={`${base}favicon.svg`} alt="" width={size} height={size} style={{ width: size, height: size }} className="rounded-[22%]" />
+          <img
+            key={size}
+            src={`${base}favicon.svg`}
+            alt=""
+            width={size}
+            height={size}
+            style={{ width: size, height: size }}
+            className="rounded-[22%]"
+          />
         ))}
       </span>
     ),
@@ -165,38 +190,90 @@ const environments: {
 ];
 
 const colors: { name: Phrase; hex: string; swatch: string }[] = [
-  { name: "夜空藍", hex: "#24375C", swatch: "bg-yee-sky text-white md:col-span-2 md:h-64" },
-  { name: "恐龍綠", hex: "#32D34C", swatch: "bg-yee-green text-yee-ink md:col-span-2 md:h-64" },
+  {
+    name: "夜空藍",
+    hex: "#24375C",
+    swatch: "bg-yee-sky text-white md:col-span-2 md:h-64",
+  },
+  {
+    name: "恐龍綠",
+    hex: "#32D34C",
+    swatch: "bg-yee-green text-yee-ink md:col-span-2 md:h-64",
+  },
   { name: "陰影綠", hex: "#24A63F", swatch: "bg-yee-shade text-yee-ink" },
   { name: "皇冠金", hex: "#F7C157", swatch: "bg-yee-crown text-yee-ink" },
   { name: "墨色", hex: "#362F36", swatch: "bg-yee-ink text-white" },
   { name: "深海藍", hex: "#17233B", swatch: "bg-yee-navy text-white" },
-  { name: "測試紫", hex: "#5E38A8", swatch: "bg-yee-staging text-white md:col-span-2" },
-  { name: "開發橘", hex: "#BA4E25", swatch: "bg-yee-dev text-white md:col-span-2" },
+  {
+    name: "測試紫",
+    hex: "#5E38A8",
+    swatch: "bg-yee-staging text-white md:col-span-2",
+  },
+  {
+    name: "開發橘",
+    hex: "#BA4E25",
+    swatch: "bg-yee-dev text-white md:col-span-2",
+  },
 ];
 
 const misuses: { label: Phrase; art: ReactNode }[] = [
   { label: "拉長或壓扁", art: <Avatar className="scale-x-125" /> },
   { label: "換顏色", art: <Avatar className="hue-rotate-160" /> },
   { label: "旋轉", art: <Avatar className="-rotate-12" /> },
-  { label: "加外框或陰影", art: <Avatar className="outline-4 outline-offset-2 outline-fd-foreground drop-shadow-lg" /> },
+  {
+    label: "加外框或陰影",
+    art: (
+      <Avatar className="outline-4 outline-offset-2 outline-fd-foreground drop-shadow-lg" />
+    ),
+  },
   {
     label: "放在雜亂的背景上",
     art: (
       <span className="flex size-24 items-center justify-center rounded-xl bg-[repeating-linear-gradient(45deg,var(--color-yee-dev)_0_8px,var(--color-yee-green)_8px_16px,var(--color-yee-sky)_16px_24px)]">
-        <img src={`${base}character.svg`} alt="" width={72} height={72} className="size-18" />
+        <img
+          src={`${base}character.svg`}
+          alt=""
+          width={72}
+          height={72}
+          className="size-18"
+        />
       </span>
     ),
   },
-  { label: "正式環境換掉皇冠", art: <Avatar src="wrong-topper-production.svg" /> },
+  {
+    label: "正式環境換掉皇冠",
+    art: <Avatar src="wrong-topper-production.svg" />,
+  },
 ];
 
-function Avatar({ className, src = "avatar.svg" }: { className?: string; src?: string }) {
-  return <img src={`${base}${src}`} alt="" width={72} height={72} className={cn("size-18 rounded-full", className)} />;
+function Avatar({
+  className,
+  src = "avatar.svg",
+}: {
+  className?: string;
+  src?: string;
+}) {
+  return (
+    <img
+      src={`${base}${src}`}
+      alt=""
+      width={72}
+      height={72}
+      className={cn("size-18 rounded-full", className)}
+    />
+  );
 }
 
 /** A square download button pinned to a tile's corner, as on Discord's brand page. */
-function CornerDownload({ href, label, className }: { href: string; label: string; className?: string }) {
+function CornerDownload({
+  href,
+  label,
+  className,
+}: {
+  href: string;
+  label: string;
+  className?: string;
+}) {
   return (
     <a
       href={href}
@@ -215,7 +292,15 @@ function CornerDownload({ href, label, className }: { href: string; label: strin
 }
 
 /** Download chips. `onColor` is for chips sitting on a brand-coloured tile. */
-function Downloads({ items, t, onColor = false }: { items: Download[]; t: Translate; onColor?: boolean }) {
+function Downloads({
+  items,
+  t,
+  onColor = false,
+}: {
+  items: Download[];
+  t: Translate;
+  onColor?: boolean;
+}) {
   return (
     <div className="flex flex-wrap content-start gap-2">
       {items.map(({ label, file }) => (
@@ -238,10 +323,21 @@ function Downloads({ items, t, onColor = false }: { items: Download[]; t: Transl
   );
 }
 
-function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
+function Section({
+  id,
+  title,
+  children,
+}: {
+  id: string;
+  title: string;
+  children: ReactNode;
+}) {
   return (
     <section aria-labelledby={id} className="grid gap-8">
-      <h2 id={id} className="text-balance font-bold text-4xl tracking-tight sm:text-5xl">
+      <h2
+        id={id}
+        className="text-balance font-bold text-4xl tracking-tight sm:text-5xl"
+      >
         {title}
       </h2>
       {children}
@@ -273,7 +369,10 @@ function Hero({ t }: { t: Translate }) {
         height={273}
         className="-z-1 absolute inset-x-0 bottom-12 h-36 w-full"
       />
-      <div aria-hidden className="-z-1 absolute inset-x-0 bottom-0 h-14 bg-yee-grass" />
+      <div
+        aria-hidden
+        className="-z-1 absolute inset-x-0 bottom-0 h-14 bg-yee-grass"
+      />
       <div className="grid items-end gap-6 px-6 pt-14 sm:px-12 lg:grid-cols-[minmax(0,1fr)_auto] md:pt-20">
         <div className="grid gap-5 pb-2 lg:pb-48">
           <h1 className="min-w-0 text-balance font-bold text-5xl leading-[1.1] tracking-tight [overflow-wrap:break-word] lg:text-6xl">
@@ -290,7 +389,11 @@ function Hero({ t }: { t: Translate }) {
             </a>
           </div>
         </div>
-        <DinoMascot alt={t("YEE 式機器龍")} label={t("YEE 式機器龍")} className="justify-self-center pb-6" />
+        <DinoMascot
+          alt={t("YEE 式機器龍")}
+          label={t("YEE 式機器龍")}
+          className="justify-self-center pb-6"
+        />
       </div>
     </header>
   );
@@ -311,9 +414,13 @@ function ProfileCard({ t }: { t: Translate }) {
         />
         <p className="flex items-center gap-1.5">
           <strong className="text-discord-strong text-xl">YEE 式機器龍</strong>
-          <span className="rounded bg-discord-blurple px-1 font-semibold text-[0.625rem] text-white">APP</span>
+          <span className="rounded bg-discord-blurple px-1 font-semibold text-[0.625rem] text-white">
+            APP
+          </span>
         </p>
-        <p className="rounded-xl bg-discord-chip p-3">{t("抽獎、身分組、動態語音，介面全中文，免費使用")}</p>
+        <p className="rounded-xl bg-discord-chip p-3">
+          {t("抽獎、身分組、動態語音，介面全中文，免費使用")}
+        </p>
       </div>
     </div>
   );
@@ -338,11 +445,21 @@ export function BrandingPage({ locale }: { locale: Locale }) {
                   surface === "bg-white" ? "text-yee-navy" : "text-white",
                 )}
               >
-                <img src={`${base}${file}`} alt="" width={240} height={52} className="h-12 w-auto" />
+                <img
+                  src={`${base}${file}`}
+                  alt=""
+                  width={240}
+                  height={52}
+                  className="h-12 w-auto"
+                />
                 <CornerDownload
                   href={`${base}${file}`}
                   label={`${t("字標組合")} ${t(label)}`}
-                  className={surface === "bg-white" ? undefined : "bg-white/15 hover:bg-white/25"}
+                  className={
+                    surface === "bg-white"
+                      ? undefined
+                      : "bg-white/15 hover:bg-white/25"
+                  }
                 />
               </div>
             ))}
@@ -351,7 +468,10 @@ export function BrandingPage({ locale }: { locale: Locale }) {
             {marks.map(({ title, art, panel, downloads, className }) => (
               <article
                 key={title}
-                className={cn("group row-span-3 grid grid-rows-subgrid gap-y-3 rounded-[2rem] border bg-fd-card p-3 pb-6", className)}
+                className={cn(
+                  "group row-span-3 grid grid-rows-subgrid gap-y-3 rounded-[2rem] border bg-fd-card p-3 pb-6",
+                  className,
+                )}
               >
                 <div
                   className={cn(
@@ -372,14 +492,13 @@ export function BrandingPage({ locale }: { locale: Locale }) {
           </div>
         </Section>
 
-        <Section
-          id="poses"
-          title={t("姿勢")}
-         
-        >
+        <Section id="poses" title={t("姿勢")}>
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
             {poses.map(({ name, file }) => (
-              <figure key={file} className="relative row-span-2 grid grid-rows-subgrid gap-y-2 rounded-[2rem] border bg-fd-card p-4 pb-5">
+              <figure
+                key={file}
+                className="relative row-span-2 grid grid-rows-subgrid gap-y-2 rounded-[2rem] border bg-fd-card p-4 pb-5"
+              >
                 <img
                   src={`${base}poses/${file}.png`}
                   alt=""
@@ -389,17 +508,17 @@ export function BrandingPage({ locale }: { locale: Locale }) {
                   className="aspect-[1024/920] w-full"
                 />
                 <figcaption className="font-bold">{t(name)}</figcaption>
-                <CornerDownload href={`${base}poses/${file}.png`} label={`${t(name)} PNG`} className="size-9 bottom-3 right-3 bg-fd-foreground/8 hover:bg-fd-foreground/14" />
+                <CornerDownload
+                  href={`${base}poses/${file}.png`}
+                  label={`${t(name)} PNG`}
+                  className="size-9 bottom-3 right-3 bg-fd-foreground/8 hover:bg-fd-foreground/14"
+                />
               </figure>
             ))}
           </div>
         </Section>
 
-        <Section
-          id="illustrations"
-          title={t("場景插圖")}
-         
-        >
+        <Section id="illustrations" title={t("場景插圖")}>
           <ul className="grid grid-cols-3 gap-3 sm:grid-cols-4 lg:grid-cols-6">
             {illustrations.map((name) => (
               <li key={name}>
@@ -419,20 +538,25 @@ export function BrandingPage({ locale }: { locale: Locale }) {
                     loading="lazy"
                     className="size-20 object-contain"
                   />
-                  <span className="text-fd-muted-foreground text-xs">{name}.svg</span>
+                  <span className="text-fd-muted-foreground text-xs">
+                    {name}.svg
+                  </span>
                 </a>
               </li>
             ))}
           </ul>
         </Section>
 
-        <Section
-          id="environments"
-          title={t("各環境的版本")}
-        >
+        <Section id="environments" title={t("各環境的版本")}>
           <div className="grid gap-4 md:grid-cols-3">
             {environments.map(({ name, id, app, suffix, surface }) => (
-              <article key={id} className={cn("row-span-4 grid grid-rows-subgrid gap-y-5 rounded-[2rem] p-6 text-white", surface)}>
+              <article
+                key={id}
+                className={cn(
+                  "row-span-4 grid grid-rows-subgrid gap-y-5 rounded-[2rem] p-6 text-white",
+                  surface,
+                )}
+              >
                 <img
                   src={`${base}avatar${suffix}.svg`}
                   alt=""
@@ -445,7 +569,13 @@ export function BrandingPage({ locale }: { locale: Locale }) {
                   <p className="font-mono text-sm text-white/80">{id}</p>
                 </div>
                 <div className="flex items-center gap-2 self-start rounded-xl bg-discord-bg px-3 py-2 text-discord-text text-xs">
-                  <img src={`${base}favicon${suffix}.svg`} alt="" width={16} height={16} className="size-4 rounded-sm" />
+                  <img
+                    src={`${base}favicon${suffix}.svg`}
+                    alt=""
+                    width={16}
+                    height={16}
+                    className="size-4 rounded-sm"
+                  />
                   <span className="truncate">{app}</span>
                 </div>
                 <Downloads
@@ -465,7 +595,13 @@ export function BrandingPage({ locale }: { locale: Locale }) {
         <Section id="colors" title={t("顏色")}>
           <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
             {colors.map(({ name, hex, swatch }) => (
-              <div key={hex} className={cn("grid h-44 content-start gap-1 rounded-[2rem] p-6", swatch)}>
+              <div
+                key={hex}
+                className={cn(
+                  "grid h-44 content-start gap-1 rounded-[2rem] p-6",
+                  swatch,
+                )}
+              >
                 <span className="font-bold text-xl">{t(name)}</span>
                 <code className="font-mono">{hex}</code>
               </div>
@@ -473,18 +609,34 @@ export function BrandingPage({ locale }: { locale: Locale }) {
           </div>
         </Section>
 
-        <Section
-          id="small"
-          title={t("縮小後的樣子")}
-         
-        >
+        <Section id="small" title={t("縮小後的樣子")}>
           <div className="grid gap-4 md:grid-cols-2">
-            {["bg-discord-bg text-discord-text", "border bg-white text-discord-bg"].map((surface) => (
-              <div key={surface} className={cn("flex items-end justify-center gap-6 rounded-[2rem] p-8", surface)}>
+            {[
+              "bg-discord-bg text-discord-text",
+              "border bg-white text-discord-bg",
+            ].map((surface) => (
+              <div
+                key={surface}
+                className={cn(
+                  "flex items-end justify-center gap-6 rounded-[2rem] p-8",
+                  surface,
+                )}
+              >
                 {[64, 40, 32, 24, 16].map((size) => (
-                  <figure key={size} className="grid justify-items-center gap-2">
-                    <img src={`${base}avatar.svg`} alt="" width={size} height={size} className="rounded-full" />
-                    <figcaption className="text-xs opacity-70">{size} px</figcaption>
+                  <figure
+                    key={size}
+                    className="grid justify-items-center gap-2"
+                  >
+                    <img
+                      src={`${base}avatar.svg`}
+                      alt=""
+                      width={size}
+                      height={size}
+                      className="rounded-full"
+                    />
+                    <figcaption className="text-xs opacity-70">
+                      {size} px
+                    </figcaption>
                   </figure>
                 ))}
               </div>
@@ -502,17 +654,27 @@ export function BrandingPage({ locale }: { locale: Locale }) {
               </div>
               <h3 className="font-bold text-xl">{t("留白")}</h3>
               <p className="text-fd-muted-foreground text-sm">
-                {t("字標組合四周至少留出頭像一半寬的空白，不要讓文字或其他標誌貼上來。")}
+                {t(
+                  "字標組合四周至少留出頭像一半寬的空白，不要讓文字或其他標誌貼上來。",
+                )}
               </p>
             </article>
             <article className="row-span-3 grid grid-rows-subgrid gap-y-4 rounded-[2rem] border bg-fd-card p-6">
               <div className="flex min-h-40 items-center justify-center gap-6 rounded-3xl bg-fd-muted p-4">
-                <img src={`${base}favicon.svg`} alt="" width={16} height={16} className="size-4" />
+                <img
+                  src={`${base}favicon.svg`}
+                  alt=""
+                  width={16}
+                  height={16}
+                  className="size-4"
+                />
                 <Lockup className="h-6" />
               </div>
               <h3 className="font-bold text-xl">{t("最小尺寸")}</h3>
               <p className="text-fd-muted-foreground text-sm">
-                {t("頭像最小 16 px，字標組合最矮 24 px。再小就改用網站圖示。只放字標、高度不到 20 px 時，改用小字版。")}
+                {t(
+                  "頭像最小 16 px，字標組合最矮 24 px。再小就改用網站圖示。只放字標、高度不到 20 px 時，改用小字版。",
+                )}
               </p>
             </article>
           </div>
@@ -526,8 +688,12 @@ export function BrandingPage({ locale }: { locale: Locale }) {
                 <span className="absolute top-3 right-3 flex size-6 items-center justify-center rounded-full bg-yee-dev text-white">
                   <XIcon className="size-4" strokeWidth={3} />
                 </span>
-                <div className="flex h-24 items-center justify-center">{art}</div>
-                <figcaption className="text-center text-fd-muted-foreground text-sm">{t(label)}</figcaption>
+                <div className="flex h-24 items-center justify-center">
+                  {art}
+                </div>
+                <figcaption className="text-center text-fd-muted-foreground text-sm">
+                  {t(label)}
+                </figcaption>
               </figure>
             ))}
           </div>
@@ -576,7 +742,10 @@ export function BrandingPage({ locale }: { locale: Locale }) {
           className="grid items-center gap-6 overflow-hidden rounded-[2.5rem] bg-yee-sky p-8 text-white sm:p-12 md:grid-cols-[minmax(0,1fr)_auto]"
         >
           <div className="grid gap-4">
-            <h2 id="download-all" className="font-bold text-4xl tracking-tight sm:text-5xl">
+            <h2
+              id="download-all"
+              className="font-bold text-4xl tracking-tight sm:text-5xl"
+            >
               {t("下載全部素材")}
             </h2>
             <div>

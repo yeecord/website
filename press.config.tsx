@@ -34,7 +34,11 @@ import {
 } from "./src/i18n";
 import { baseOptions } from "./src/layout-config";
 import { LegalPage } from "./src/legal-layout";
-import { localizedPagesPlugin, staticPageHead } from "./src/localized-pages-plugin";
+import { markdownLinks, markdownOptions } from "./src/markdown";
+import {
+  localizedPagesPlugin,
+  staticPageHead,
+} from "./src/localized-pages-plugin";
 import { blogPostHead } from "./src/blog/head";
 import { blogListingsPlugin } from "./src/blog/listings-plugin";
 import { docsPageHead } from "./src/docs-head";
@@ -46,13 +50,17 @@ import { sidebarCommandsPlugin } from "./src/sidebar-commands";
 
 const docs = defineDocs({
   dir: "content/docs",
-  docs: { schema: pageSchema.extend({ seoTitle: z.string().optional() }) },
+  docs: {
+    schema: pageSchema.extend({ seoTitle: z.string().optional() }),
+    postprocess: markdownOptions,
+  },
   meta: { schema: metaSchema },
 });
 
 const blog = defineDocs({
   dir: "content/blog",
   docs: {
+    postprocess: markdownOptions,
     schema: blogPageSchema.extend({
       tags: z.array(z.string()).default([]),
       image: z.string().optional(),
@@ -151,6 +159,29 @@ export const app = createPress(
 export default app.config({
   preset: recommendedPreset({
     search: false,
+    llms: {
+      async getLLMText(page) {
+        const [text, { title }, loader] = await Promise.all([
+          this.getPageText(page),
+          this.getPageData(page),
+          this.getLoader(),
+        ]);
+
+        if (text === undefined) {
+          return;
+        }
+
+        const body = markdownLinks(text, (href) => {
+          const path = href.startsWith("#")
+            ? page.url + href
+            : loader.resolveHref(href, page);
+
+          return path.startsWith("/") ? canonicalUrl(path) : href;
+        });
+
+        return `# ${title} (${this.absoluteUrl(page.url)})\n\n${body}`;
+      },
+    },
     sitemap: {
       getEntry(page) {
         return { loc: canonicalUrl(page.url), priority: 0.8 };
@@ -227,7 +258,9 @@ export default app.config({
         toLocale(page.locale),
         page,
         [...trail, page],
-        page.slugs.at(-1) === "faq" ? await this.getPageStructuredData(page) : undefined,
+        page.slugs.at(-1) === "faq"
+          ? await this.getPageStructuredData(page)
+          : undefined,
       );
     }
 

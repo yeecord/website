@@ -6,14 +6,14 @@ import { cn } from "~/utils/cn";
 const T = {
   "zh-tw": {
     anatomy: {
-      alt: "第 1 回合的戰況卡，小龍和阿海各有 90 點血、0 格能量，鳶妖有兩層羽甲，準備俯衝小龍",
+      alt: "第 1 回合的戰況卡，小龍和阿海各有 90 點血、0 格能量，赤尾鳶有兩層羽甲，準備俯衝小龍",
       parts: [
         "回合數",
         "名字和血量，每人 90 點",
         "能量，最多存 3 格",
-        "鳶妖還有幾管血和幾層羽甲",
-        "黃框寫鳶妖下一招、傷害和目標，下面一行是提示",
-        "紅箭頭指著鳶妖要打的人",
+        "赤尾鳶還有幾管血和幾層羽甲",
+        "黃框寫赤尾鳶下一招、傷害和目標，下面一行是提示",
+        "紅箭頭指著赤尾鳶要打的人",
       ],
     },
     order: {
@@ -25,7 +25,7 @@ const T = {
       more: "一直輪下去",
     },
     cover: {
-      title: "鳶妖預告「拍浪 100 → 小龍」",
+      title: "赤尾鳶預告「拍浪 100 → 小龍」",
       rows: [
         {
           who: "小龍自己按「擋下拍浪」",
@@ -47,14 +47,14 @@ const T = {
   },
   "zh-cn": {
     anatomy: {
-      alt: "第 1 回合的战况卡，小龙和阿海各有 90 点血、0 格能量，鸢妖有两层羽甲，准备俯冲小龙",
+      alt: "第 1 回合的战况卡，小龙和阿海各有 90 点血、0 格能量，赤尾鸢有两层羽甲，准备俯冲小龙",
       parts: [
         "回合数",
         "名字和血量，每人 90 点",
         "能量，最多攒 3 格",
-        "鸢妖还有几管血和几层羽甲",
-        "黄框写鸢妖下一招、伤害和目标，下面一行是提示",
-        "红箭头指着鸢妖要打的人",
+        "赤尾鸢还有几管血和几层羽甲",
+        "黄框写赤尾鸢下一招、伤害和目标，下面一行是提示",
+        "红箭头指着赤尾鸢要打的人",
       ],
     },
     order: {
@@ -66,7 +66,7 @@ const T = {
       more: "一直轮下去",
     },
     cover: {
-      title: "鸢妖预告“拍浪 100 → 小龙”",
+      title: "赤尾鸢预告“拍浪 100 → 小龙”",
       rows: [
         {
           who: "小龙自己点“挡下拍浪”",
@@ -93,7 +93,7 @@ const MARKERS = [
   [50, 23],
   [24, 21],
   [10, 82],
-  [57, 22],
+  [59, 21],
   [94, 22],
   [35, 40],
 ];
@@ -117,7 +117,7 @@ export function BattleCardAnatomy({ locale = "zh-tw" }: { locale?: Locale }) {
             key={t.parts[index]}
             aria-hidden
             style={{ left: `${left}%`, top: `${top}%` }}
-            className="-translate-x-1/2 -translate-y-1/2 absolute flex size-6 items-center justify-center rounded-full bg-white font-bold text-black text-xs shadow-md ring-2 ring-black/60 sm:size-7 sm:text-sm"
+            className="-translate-x-1/2 -translate-y-1/2 absolute flex size-5 items-center justify-center rounded-full bg-white font-bold text-black text-xs shadow-md ring-2 ring-black/60 sm:size-7 sm:text-sm"
           >
             {index + 1}
           </span>

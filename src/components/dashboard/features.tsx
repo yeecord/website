@@ -97,7 +97,9 @@ export const groups: { label: Phrase; pages: FeaturePage[] }[] = [
   },
 ];
 
-export const featurePages: FeaturePage[] = groups.flatMap((group) => group.pages);
+export const featurePages: FeaturePage[] = groups.flatMap(
+  (group) => group.pages,
+);
 
 /** A page and what the API says about it; a failing entry wins over another of the same kind. */
 export type PageState = {
@@ -107,9 +109,13 @@ export type PageState = {
   command: string;
 };
 
-export function stateOf(page: FeaturePage, features: GuildFeature[]): PageState {
+export function stateOf(
+  page: FeaturePage,
+  features: GuildFeature[],
+): PageState {
   const matching = features.filter(page.matches);
-  const feature = matching.find((item) => item.status === "failing") ?? matching[0];
+  const feature =
+    matching.find((item) => item.status === "failing") ?? matching[0];
 
   return {
     page,
@@ -152,7 +158,9 @@ export function fill(template: string, values: Record<string, ReactNode>) {
 
 /** The sentences and settings a feature shows, in one locale. */
 export function describer(t: Translate, locale: Locale) {
-  const relative = new Intl.RelativeTimeFormat(intlLocales[locale], { numeric: "auto" });
+  const relative = new Intl.RelativeTimeFormat(intlLocales[locale], {
+    numeric: "auto",
+  });
   const since = (seconds: number | null) => {
     if (seconds === null) {
       return "";
@@ -164,11 +172,19 @@ export function describer(t: Translate, locale: Locale) {
       ? relative.format(hours, "hour")
       : relative.format(Math.round(hours / 24), "day");
   };
-  const name = (named: Named | null | undefined, prefix: string, gone: Phrase) => (
-    <Chip key={named?.id}>{named?.name ? `${prefix}${named.name}` : t(gone)}</Chip>
+  const name = (
+    named: Named | null | undefined,
+    prefix: string,
+    gone: Phrase,
+  ) => (
+    <Chip key={named?.id}>
+      {named?.name ? `${prefix}${named.name}` : t(gone)}
+    </Chip>
   );
-  const channel = (named: Named | null | undefined) => name(named, "#", "已刪除的頻道");
-  const roles = (list: Named[] = []) => list.map((role) => name(role, "@", "已刪除的身分組"));
+  const channel = (named: Named | null | undefined) =>
+    name(named, "#", "已刪除的頻道");
+  const roles = (list: Named[] = []) =>
+    list.map((role) => name(role, "@", "已刪除的身分組"));
   const permissions = (names: string[] = []) =>
     names.map((flag) => {
       const label = permissionLabels[flag];
@@ -190,10 +206,14 @@ export function describer(t: Translate, locale: Locale) {
           channel: channel(feature.member_notification.channel),
         });
       case "auto_role":
-        return fill(t("新成員身分組，給 {roles}"), { roles: roles(feature.auto_role.roles) });
+        return fill(t("新成員身分組，給 {roles}"), {
+          roles: roles(feature.auto_role.roles),
+        });
       case "auto_channels":
         return fill(t("動態語音頻道，大廳是 {channels}"), {
-          channels: (feature.auto_channels.lobbies ?? []).map((lobby) => channel(lobby)),
+          channels: (feature.auto_channels.lobbies ?? []).map((lobby) =>
+            channel(lobby),
+          ),
         });
       case "trap_channel":
         return fill(t("機器人防禦，陷阱頻道是 {channel}"), {
@@ -218,7 +238,14 @@ export function describer(t: Translate, locale: Locale) {
       case "auto_role":
         return [["身分組", roles(feature.auto_role.roles)]];
       case "auto_channels":
-        return [["大廳", (feature.auto_channels.lobbies ?? []).map((lobby) => channel(lobby))]];
+        return [
+          [
+            "大廳",
+            (feature.auto_channels.lobbies ?? []).map((lobby) =>
+              channel(lobby),
+            ),
+          ],
+        ];
       case "trap_channel":
         return [["頻道", channel(feature.trap_channel.channel)]];
       case "afk_channel":
@@ -230,12 +257,22 @@ export function describer(t: Translate, locale: Locale) {
 
   /** What a feature is set to as plain text, for a row too narrow for chips. */
   const value = (feature: GuildFeature): string | undefined => {
-    const named = (list: (Named | null | undefined)[], prefix: string, gone: Phrase) =>
-      list.map((item) => (item?.name ? `${prefix}${item.name}` : t(gone))).join("、") || undefined;
+    const named = (
+      list: (Named | null | undefined)[],
+      prefix: string,
+      gone: Phrase,
+    ) =>
+      list
+        .map((item) => (item?.name ? `${prefix}${item.name}` : t(gone)))
+        .join("、") || undefined;
 
     switch (feature.type) {
       case "member_notification":
-        return named([feature.member_notification.channel], "#", "已刪除的頻道");
+        return named(
+          [feature.member_notification.channel],
+          "#",
+          "已刪除的頻道",
+        );
       case "auto_role":
         return named(feature.auto_role.roles ?? [], "@", "已刪除的身分組");
       case "auto_channels":
@@ -250,12 +287,21 @@ export function describer(t: Translate, locale: Locale) {
   };
 
   /** Why a feature stopped and how to fix it. */
-  const failure = (feature: GuildFeature, failure: Failure): { title: ReactNode; detail?: ReactNode } => {
+  const failure = (
+    feature: GuildFeature,
+    failure: Failure,
+  ): { title: ReactNode; detail?: ReactNode } => {
     const values = {
       since: since(failure.failed_at),
       channel: channel(failure.channel),
       roles: roles(failure.roles),
-      user: <Chip>{failure.member?.name ? `@${failure.member.name}` : failure.member?.id}</Chip>,
+      user: (
+        <Chip>
+          {failure.member?.name
+            ? `@${failure.member.name}`
+            : failure.member?.id}
+        </Chip>
+      ),
       permissions: permissions(failure.missing_permissions),
       command: <Command name={feature.command} />,
     };
@@ -278,15 +324,24 @@ export function describer(t: Translate, locale: Locale) {
             );
       case "channel_missing":
         return giveaway
-          ? stated(t("抽獎結果沒有公布"), "{since}開獎時找不到 {channel}，之後的抽獎請辦在其他頻道")
+          ? stated(
+              t("抽獎結果沒有公布"),
+              "{since}開獎時找不到 {channel}，之後的抽獎請辦在其他頻道",
+            )
           : stated(
               fill(t("{type}已自動停用"), { type: label(feature) }),
               "{since}起找不到 {channel}，用 {command} 改選頻道",
             );
       case "roles_unassignable":
-        return stated(t("新成員身分組發不出去"), "{since}起無法發出 {roles}，用 {command} 重新設定");
+        return stated(
+          t("新成員身分組發不出去"),
+          "{since}起無法發出 {roles}，用 {command} 重新設定",
+        );
       case "missing_permissions":
-        return stated(t("大廳缺少權限"), "機器龍需要 {permissions}，用 {command} 查看大廳");
+        return stated(
+          t("大廳缺少權限"),
+          "機器龍需要 {permissions}，用 {command} 查看大廳",
+        );
       case "ban_failed":
         return stated(
           t("陷阱頻道沒能封鎖成員"),
@@ -353,11 +408,21 @@ export function StatusText({
 }
 
 /** Why a feature stopped, in the destructive tint every failure shares. */
-export function ProblemNote({ title, detail }: { title: ReactNode; detail?: ReactNode }) {
+export function ProblemNote({
+  title,
+  detail,
+}: {
+  title: ReactNode;
+  detail?: ReactNode;
+}) {
   return (
     <div className="flex flex-col gap-1 rounded-xl border border-destructive/40 bg-destructive/5 px-4 py-3.5">
       <span className="font-semibold">{title}</span>
-      {detail && <span className="text-muted-foreground text-sm leading-relaxed">{detail}</span>}
+      {detail && (
+        <span className="text-muted-foreground text-sm leading-relaxed">
+          {detail}
+        </span>
+      )}
     </div>
   );
 }

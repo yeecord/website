@@ -75,7 +75,10 @@ export function burst(
           opacity: 0,
         },
       ],
-      { duration: 1100 + Math.random() * 500, easing: `cubic-bezier(${EASE_OUT.join(", ")})` },
+      {
+        duration: 1100 + Math.random() * 500,
+        easing: `cubic-bezier(${EASE_OUT.join(", ")})`,
+      },
     ).finished;
   });
 

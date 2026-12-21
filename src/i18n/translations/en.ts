@@ -54,7 +54,7 @@ export const en = {
   安裝到我的帳號: "Add to my account",
   "YEE 式機器龍｜Discord 管理與小遊戲機器人":
     "Yeecord | A Discord bot for server management and community games",
-  "YEE 式機器龍是免費的 Discord 機器人，身分組選單、動態語音、歡迎訊息、抽獎和投票幫你管好伺服器，還能和群友組隊打鳶妖冒險。已有 35 萬個伺服器安裝。":
+  "YEE 式機器龍是免費的 Discord 機器人，身分組選單、動態語音、歡迎訊息、抽獎和投票幫你管好伺服器，還能揪團出海打頭目，已有 35 萬個伺服器安裝":
     "Yeecord is a free Discord bot that runs your server with role menus, dynamic voice channels, welcome messages, giveaways and polls, and gives your members a co-op RPG adventure to play together. More than 350,000 servers have installed it.",
   一隻恐龍: "One dinosaur",
   搞定整個: "runs your whole ",
@@ -303,26 +303,27 @@ export const en = {
   "最多 18 個選項，可以匿名，結果能匯出":
     "Up to 18 options, anonymous if you like, with results you can export.",
   小龍: "Xiaolong",
-  "第一回合，鳶妖還有兩層羽甲，準備俯衝小龍，造成 55 點傷害。":
-    "Turn 1. The Kite still has two layers of plumage and is about to dive at Xiaolong for 55 damage.",
+  "第 1 回合，赤尾鳶有兩層羽甲，準備俯衝小龍，傷害 55 點":
+    "Turn 1. The Redtail Kite still has two layers of plumage and is about to dive at Xiaolong for 55 damage.",
   "小龍還在想 ・ 阿海還在想": "Xiaolong is thinking ・ Ahai is thinking",
   "小龍已出招 ・ 阿海還在想": "Xiaolong is ready ・ Ahai is thinking",
   擋下俯衝: "Block the Dive",
   "破甲 0/2": "Break 0/2",
-  趁隙攻擊: "Strike the opening",
+  攻擊: "Attack",
+  招式: "Moves",
+  看冒險攻略: "Adventure guide",
   趁暈猛攻: "Hit it while stunned",
-  "第二回合，雙人破甲中斷了俯衝，鳶妖羽甲剩 1 層並陷入暈眩。":
-    "Turn 2. Breaking together interrupted the dive. The Kite has 1 plumage left and is stunned.",
-  兩人一起破甲: "Break together",
+  "第 2 回合，兩人一起中斷俯衝，赤尾鳶陷入暈眩，羽甲剩 1 層":
+    "Turn 2. Breaking together interrupted the dive. The Redtail Kite has one layer of armor left and is stunned.",
+  赤尾鳶準備俯衝: "The kite dives",
   小龍已出招: "Xiaolong is ready",
-  "雙人破甲！": "Interrupted!",
-  "羽甲剩 1 層！": "1 plumage left!",
-  "身分組、動態語音、抽獎幫你管好伺服器，晚上再找群友一起出海打鳶妖":
-    "Role menus, dynamic voice channels and giveaways keep your server running. At night, sail out with friends to fight the Kite.",
-  "想聽音樂？音樂功能已經停止，看看原因":
-    "Looking for music? Music playback has ended. Here is why.",
-  鳶妖冒險: "The Kite adventure",
-  "大家都上線了，輸入 /冒險 出海。一個人迎擊鳶妖的俯衝，兩個人一起拆牠的羽甲。":
-    "Everyone is online. Type /adventure to set sail. Alone, you meet the Kite's dive head-on. With a friend, you tear off its plumage together.",
+  赤尾鳶暈眩: "The kite is stunned",
+  "讓機器龍幫忙發身分組、開語音房、辦抽獎，晚上再揪朋友一起出海":
+    "Let Yeecord assign roles, open voice channels and run giveaways. Set sail with friends after dark.",
+  "以前用過機器龍？看看舊指令怎麼用":
+    "Used Yeecord before? Find your old commands",
+  雨港冒險: "Set sail from Rainport",
+  "用 /冒險 揪朋友出海，趁赤尾鳶俯衝時一起按「破甲」，就能拆掉一層羽甲":
+    "Invite a friend with /adventure. Both of you can press Break during the Redtail Kite’s dive to strip away a layer of armor.",
   再一下就中斷: "One more break interrupts",
 } satisfies Record<keyof typeof zhCn, string>;

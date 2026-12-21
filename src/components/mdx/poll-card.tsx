@@ -90,7 +90,9 @@ export function PollCard({
           key={option.name}
           accessory={
             <span className="relative inline-flex">
-              <DiscordButton pressed={pressed === index}>{t.vote}</DiscordButton>
+              <DiscordButton pressed={pressed === index}>
+                {t.vote}
+              </DiscordButton>
               {index === 0 ? hint : null}
             </span>
           }

@@ -103,16 +103,10 @@ export function HomePage({ locale }: { locale: Locale }) {
             id={NIGHT_CHAPTER_ID}
             locale={locale}
             time={NIGHT_TIME}
-            title={t("鳶妖冒險")}
+            title={t("雨港冒險")}
             sentence={t(
-              "大家都上線了，輸入 /冒險 出海。一個人迎擊鳶妖的俯衝，兩個人一起拆牠的羽甲。",
+              "用 /冒險 揪朋友出海，趁赤尾鳶俯衝時一起按「破甲」，就能拆掉一層羽甲",
             )}
-            beatLabels={[
-              t("兩人一起破甲"),
-              t("小龍已出招"),
-              t("雙人破甲！"),
-              t("羽甲剩 1 層！"),
-            ]}
           />
           <Community locale={locale} />
         </DayJourney>

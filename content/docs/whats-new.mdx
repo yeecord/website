@@ -1,216 +1,185 @@
 ---
-title: 哪裡不一樣了
+title: 機器龍改版指南
 icon: Sparkles
-description: 機器龍重寫過，大部分功能改用斜線指令，網頁控制面板收起來了。這頁列出還在的、收掉的，還有舊資料的去向。
+description: 查舊指令現在怎麼用，確認哪些設定會保留，以及還沒結束的投票和抽獎要怎麼處理
 ---
 
-機器龍重寫過一遍。指令的打法、設定的地方、還有一部分功能，都跟以前不一樣。
+以前用 `&dvc` 開語音房，或用 `&poll` 辦投票？[指令對照表](#指令對照表)列出了新版的用法
 
-<Callout title="三句話講完">
-大部分功能改用斜線指令。前綴指令沒有拿掉，但帶不了參數。舊的設定會搬過去，錢跟道具不會。
-</Callout>
+## 哪些設定會保留？ [#舊資料的去向]
 
-## 斜線指令怎麼用
+如果你有「管理伺服器」權限，在原本的伺服器裡打 <Cmd name="settings" />，按「搬家紀錄」就能查看
 
-在訊息框打一個 `/`，清單就跳出來。
+改版後，管理員第一次用 <Cmd name="status" /> 這類斜線指令時，也會收到只有自己看得到的提示
 
-<SlashCommandTour />
+第一位管理員會看到完整紀錄，其他人會看到摘要和「搬家紀錄」按鈕
 
-跟前綴指令比起來：
+### 歡迎訊息和身分組
 
-- **不用背指令名稱**。打幾個字就篩得出來
-- **每個參數有名字**。不用記順序，也不會填到隔壁格
-- **選錯 Discord 會擋**。身分組、頻道、成員這些參數只能從清單挑
-
-## 前綴指令還在
-
-`&` 開頭照樣能打，像這些：
-
-<div className="not-prose my-4 flex flex-wrap gap-2 font-mono text-sm">
-  {["&status", "&b", "&guild", "&avatar", "&banner", "&pick", "&1a2b", "&help"].map((command) => (
-    <span key={command} className="rounded bg-fd-secondary px-2 py-1 text-fd-secondary-foreground">{command}</span>
-  ))}
-</div>
-
-@ 機器龍也可以，像 `@YEE 式機器龍 status`。
-
-舊版的別名也接上了，像 `&ping`、`&mc`、`&jm`、`&lock`，大小寫都可以。
-
-前綴這條路有三個限制：
-
-| 限制 | 說明 |
+| 原本的設定 | 改版後 |
 | --- | --- |
-| 只讀指令名稱 | `&avatar @某人` 的 `@某人` 會被忽略，出來的是你自己的頭貼 |
-| 只在伺服器裡 | 私訊和群組私訊只吃斜線指令 |
-| 只有簡單指令 | 有子指令、或需要管理權限的指令走不了這條路 |
+| 歡迎訊息 | 保留內文，改用圖卡顯示，舊的標題和圖片不會保留，用 [<Cmd name="member-notification" />](./commands/member-notification.mdx) 查看 |
+| 新成員身分組 | 一般成員加入時會照常領到身分組，新加入的機器人不會自動領到，原本只發給機器人的設定也不會保留 |
+| 身分組選單 | 可以繼續按原本的按鈕領身分組，不用重發 |
 
-需要選人、選頻道、填數字的指令，因此都只能用斜線。
+歡迎訊息裡的變數會自動換成新寫法，`%user%` 會改成 `{mention}`，`%guild%` 會改成 `{server}`，`%member_count%` 會改成 `{member_count}`
 
-### 打了只能用斜線的指令會怎樣
+### 語音頻道
 
-機器龍不會回一句「沒有這個指令」，而是回一張卡片，列出這個指令現在的斜線用法。
+動態語音的大廳會保留，房間名稱裡的 `%user%` 會自動改成 `{user}`
 
-| 類型 | 例子 | 原因 |
-| --- | --- | --- |
-| 有子指令 | `/poll create`、`/lol player` | 前綴語法沒地方放子指令名稱 |
-| 要管理權限 | `/giveaway`、`/form`、`/clear` | 權限檢查交給 Discord，沒人繞得過 |
+上鎖的頻道如果原本沒有密碼，或是機器龍讀不到舊密碼，就會換成隨機密碼
 
-### 打了已經收掉的指令會怎樣
+當初上鎖的人，或在該頻道有「管理頻道」權限的成員，可以用 <Cmd name="lock-channel change" /> 重設密碼
 
-`&play`、`&daily` 這類音樂和舊 RPG 的指令，機器龍會回一張說明卡，寫出功能為什麼結束、會不會回來、現在可以用什麼。同一張卡片在同一個頻道 10 分鐘內只回一次，音樂和 RPG 各自計算，之後再打只加一個表情，不會洗版。
+### 投票和抽獎
 
-舊訊息上音樂和 RPG 的按鈕也一樣，按下去會私下收到同一張說明卡。
+還在進行的投票和抽獎都不用重發，已經投的票和報名名單也會保留
 
-## 逐個指令設權限
+- **投票**　原本替整個伺服器設的身分組權重不會保留，以後請用 [<Cmd name="poll role-weight" />](./commands/poll.mdx#身分組權重) 逐場設定
+- **抽獎**　新版只能限定一個身分組，會沿用原本抽獎設定裡的第一個，已報名的人不受影響
 
-這是前綴指令做不到的事。前綴指令對 Discord 來說就是一則普通訊息，擋不掉。
+例如抽獎原本依序列了「社員」和「校友」，改版後，已經報名的校友仍有機會中獎，還沒報名的人就必須有「社員」身分組才能參加
 
-**伺服器設定 → 整合 → YEE 式機器龍**，每個指令旁邊都能單獨設定：
+「搬家紀錄」會附上受影響的抽獎連結，若要讓大家看到新的參加條件，請發起人用 <Cmd name="giveaway resend" /> 重發抽獎訊息
 
-| 覆寫類型 | 效果 |
-| --- | --- |
-| 身分組 | 只有這些身分組能用這個指令 |
-| 成員 | 指名某個人能用或不能用 |
-| 頻道 | 這個指令只在特定頻道能用 |
+[已經過了開獎時間的抽獎怎麼辦？](./faq.mdx#抽獎沒有開獎)
 
-常見用法：
+### 怎麼補上機器龍缺少的權限？
 
-- `/clear` 只開給管理員
-- `/giveaway` 只開給幹部
+用舊版邀請連結加入的機器龍，可能缺少「封鎖成員」、「管理成員禁言」或討論串相關權限
 
-設定存在 Discord 那邊。機器龍改版、重新安裝，這些覆寫都不會掉。
+如果你開啟的功能需要這些權限，「搬家紀錄」會列出缺少的項目，按「重新授權」就能補上，原本的權限會保留
 
 ## 指令對照表
 
-| 以前 | 現在 |
+在 Discord 的訊息欄打 `/` 就能找指令，例如在繁體中文介面打 `/投票`，再選「發起投票」
+
+下表的 `&` 指令只適用於伺服器，在私訊或群組私訊裡請用斜線指令
+
+### 管理伺服器
+
+| 以前 | 新版怎麼用 |
 | --- | --- |
-| `&poll` | <Cmd name="poll create" />，另外多了六個管理用的子指令 |
-| 網頁面板的抽獎 | `/giveaway create`、`/giveaway end` |
-| `&dvc`、`&temp` | `/auto-channels setup` |
-| `&jm` | `/member-notification`、`/auto-role` |
-| `&role` | `/role-menu` |
-| `&lock` | `/lock-channel setup` |
-| `&clear` | `/clear add` |
-| `&guildinfo` | `/guild` |
-| `&botinfo`、`&ping` | `/status`，`&status` 和 `&b` 也還在 |
-| `&minecraft` | `/minecraft player`、`/minecraft server` |
-| `&random` | `/random number`、`/random voice-channel` |
-| `&lol` | `/lol link`、`/lol player`、`/lol matches`、`/lol live`、`/lol rotation` |
-| `&1a2b`、`&pick`、`&avatar`、`&banner` | 同名的斜線指令，前綴也還能打 |
-| `&quote` | `/quote`，要選人所以前綴打不了 |
+| `&dvc`、`&temp` | 用 [<Cmd name="auto-channels setup" />](./commands/auto-channels.mdx) 設定動態語音大廳 |
+| `&jm` | [<Cmd name="member-notification" />](./commands/member-notification.mdx) 設定歡迎和道別訊息，[<Cmd name="auto-role" />](./commands/auto-role.mdx) 設定新人要拿到的身分組 |
+| `&role` | 用 [<Cmd name="role-menu" />](./commands/role-menu.mdx) 讓成員自己領身分組 |
+| `&lock` | 用 [<Cmd name="lock-channel setup" />](./commands/lock-channel.mdx) 替語音頻道設密碼 |
+| `&ticket` | 用 [<Cmd name="form create" />](./commands/form.mdx) 建立表單，讓成員開私人討論串 |
+| `&clear` | 用 [<Cmd name="clear add" />](./commands/clear.mdx) 批次刪除訊息 |
+| `app.yeecord.com` | 用 [<Cmd name="settings" />](./commands/utility.mdx#伺服器設定) 查看已啟用的功能和設定指令 |
 
-## 投票整個換掉了
+### 辦活動
 
-`&poll` 以前就是丟一行字出去，大家按表情符號。現在 <Cmd name="poll create" /> 送出後會跳一張表單，填完才發佈。
-
-表單裡的欄位：
-
-| 欄位 | 說明 |
+| 以前 | 新版怎麼用 |
 | --- | --- |
-| 標題 | 最多 100 字 |
-| 選項 | 一行一個，2 到 18 個，每個 80 字以內，不能重複 |
-| 描述 | 選填 |
-| 結束時間 | 選填，像 `30m`、`2h`、`3d`。留空就手動結束 |
+| `&poll` | 用 [<Cmd name="poll create" />](./commands/poll.mdx) 開啟表單，每行填一個選項 |
+| 網頁版抽獎 | 用 [<Cmd name="giveaway create" />](./commands/giveaway.mdx) 辦抽獎，還能用 <Cmd name="giveaway end" /> 提前開獎、<Cmd name="giveaway reroll" /> 補抽或 <Cmd name="giveaway resend" /> 重發訊息 |
 
-還有一個進階選單可以複選：**匿名投票**、**投票後不能改票**、**開票前保密**。
+### 查資料和玩遊戲
 
-<PollFlowDemo />
-
-每個選項旁的票數條會即時更新，每有人投一次就重算，結束時再畫成一張結果圖片。管理面多了六個子指令：
-
-| 指令 | 用途 |
+| 以前 | 新版怎麼用 |
 | --- | --- |
-| <Cmd name="poll edit" /> | 改標題、描述、結束時間、圖片，或補開匿名 |
-| <Cmd name="poll end" /> | 提前結束 |
-| <Cmd name="poll resend" /> | 被洗版了，重發一次投票訊息 |
-| <Cmd name="poll remove-vote" /> | 移掉某個人的票 |
-| <Cmd name="poll role-weight" /> | 讓某個身分組一票抵多票 |
-| <Cmd name="poll export" /> | 匯出一份 CSV，只有你看得到 |
+| `&feedback` | 改用 [<Cmd name="feedback" />](./commands/utility.mdx#回報問題) 開啟回報表單 |
+| `&guildinfo` | <Cmd name="guild" /> 查伺服器資料 |
+| `&botinfo`、`&ping` | <Cmd name="status" /> 查機器龍的狀態 |
+| `&avatar`、`&banner` | <Cmd name="avatar" /> 看頭貼、<Cmd name="banner" /> 看個人檔案橫幅，想指定成員就要用斜線指令 |
+| `&1a2b` | 直接打 `&1a2b` 就能猜四位數，想換難度用 <Cmd name="1a2b" /> |
+| `&pick`、`&quote` | <Cmd name="pick" /> 幫你做選擇、<Cmd name="quote" /> 把成員的訊息做成圖片 |
+| `&random` | <Cmd name="random number" /> 抽數字、<Cmd name="random voice-channel" /> 從語音頻道抽人 |
+| `&mc`、`&minecraft` | <Cmd name="minecraft player" /> 查玩家、<Cmd name="minecraft server" /> 查伺服器 |
+| `&lol` | [<Cmd name="lol link" />](./commands/lol.mdx) 綁定帳號，再用 <Cmd name="lol player" /> 查牌位、<Cmd name="lol matches" /> 看近期戰績、<Cmd name="lol live" /> 看即時戰局、<Cmd name="lol rotation" /> 查免費英雄 |
 
-細節在[投票](/zh-tw/docs/commands/poll)那頁。
+## 怎麼用斜線指令？ [#斜線指令怎麼用]
 
-## 收掉的功能
+選好指令後，Discord 會列出要填的欄位，成員、頻道和身分組都能從清單挑，不用記順序
 
-### 音樂
+<SlashCommandTour />
 
-YouTube 這幾年一直擋機器人，撐到最後每天都在壞，2024 年 8 月正式停止，之後也不會再做。原因寫在[這篇文章](/zh-tw/blog/thats-why-i-gave-up-on-music)。`&play`、`&queue`、`&skip` 和歌單都不在了。
+### 誰可以用這個指令？ [#逐個指令設權限]
 
-### 經濟和 RPG
+如果只想讓幹部辦抽獎，在電腦版 Discord 打開 **伺服器設定 → 整合 → YEE 式機器龍**，選 <Cmd name="giveaway" />
 
-舊系統有很難修的競態問題，同時操作會讓錢憑空多出來或消失。那些數字早就沒有意義。
+先允許「幹部」身分組，再拒絕 `@everyone`，最後儲存變更
 
-RPG 換了新玩法重新開始，第一個開放的是[冒險](/zh-tw/docs/commands/adventure)，跟朋友出海打 Boss。舊的錢、道具和寵物不會帶過去。
+也可以[指定哪些成員或頻道能用指令](./permissions.mdx)
+
+### 怎麼辦匿名投票？ [#投票整個換掉了]
+
+用 <Cmd name="poll create" /> 開啟表單，在「進階選項」選「匿名投票」
+
+想等大家投完再公布票數，可以加選「開票前保密」，投票期間只有發起人能私下查看票數
+
+[投票教學](./commands/poll.mdx)裡有完整示範，也可以查怎麼改票、提前結束和匯出結果
+
+## 以前的 `&` 指令還能用嗎？ [#前綴指令還在]
+
+在伺服器裡可以，私訊和群組私訊請改用斜線指令
+
+例如 `&avatar` 會顯示你的頭貼，打 `&avatar @小明` 也一樣，因為機器龍只讀取指令名稱，會忽略後面的文字
+
+想看小明的頭貼，改用 <Cmd name="avatar" />，再從成員清單選他
+
+| 你輸入的指令 | 機器龍怎麼回 |
+| --- | --- |
+| `&status`、`&b`、`&guild`、`&avatar`、`&banner`、`&1a2b`、`&fortune`、`&help` | 直接執行 |
+| `&mc`、`&jm`、`&lock`、`&pick`、`&quote` | 顯示「已轉為斜線指令」，附上新用法 |
+| `&play`、`&queue` | 說明點歌功能為什麼停用 |
+| `&daily`、`&shop` | 說明舊 RPG 已結束，附上新版冒險的玩法 |
+| `&userinfo`、`&together` | 提醒你用 <Cmd name="help" /> 查目前的指令 |
+
+指令不分大小寫，舊別名 `&ping`、`&botinfo`、`&serverinfo`、`&av` 也能用
+
+你也可以直接標註機器龍，例如 `@YEE 式機器龍 status`
+
+如果看不到斜線指令，可以請管理員按提示裡的「重新授權」
+
+## 哪些舊功能停用了？ [#收掉的功能]
+
+### 點歌和歌單 [#音樂]
+
+以前用 `&play`（`&p`）點歌、`&queue`（`&q`）看歌單、`&skip`（`&s`）跳歌，或用 `&np` 查歌名，這些指令都已經停用
+
+2024 年 8 月，我們把搜尋歌曲的來源換成 SoundCloud，後來也停掉了點歌
+
+這次改版不會恢復點歌，歌單、音樂設定和 DJ 身分組設定都不會保留
+
+測試中的電台可以選曲風，不能指定歌曲
+
+當初停用點歌的原因寫在〈[所以我放棄了音樂？](/zh-tw/blog/thats-why-i-gave-up-on-music)〉
+
+### 舊 RPG [#經濟和-rpg]
+
+好幾筆交易同時進行時，舊版有時會多算或少算金額，已經很難還原每個人的餘額
+
+舊的錢、道具和寵物都不會帶到新版
+
+想玩[雨港冒險](./commands/adventure.mdx)，用 <Cmd name="adventure" /> 就能自己出海，或揪一個朋友一起打赤尾鳶
+
+還沒出過海，也能用 <Cmd name="achievements" /> 看有哪些成就、可以拿到哪些稱號
 
 ### 私人頻道
 
-改用 [`/form`](/zh-tw/docs/commands/form)。開一張表單發佈，成員按按鈕就會開一條私人討論串。
-
-表單不加題目也行，按鈕直接開討論串，跟以前的私人頻道一樣。
+舊的開單按鈕還能用，之後可以改用[表單](./commands/form.mdx)，不加題目的話，成員按一下按鈕就能開私人討論串
 
 ### 跨群聊天
 
-把不同伺服器的頻道串成同一個聊天室的功能。維護成本高、濫用檢舉多，這次沒有跟著搬過來。
+跨群聊天常遭濫用，維護和處理檢舉都很費時，新版不再轉傳其他伺服器的訊息
 
 ### 網頁控制面板
 
-`app.yeecord.com` 收起來了。設定全部回到 Discord 裡面做。
-
-當初搬到網頁是因為填表比打指令好用。後來 Discord 自己把斜線指令和表單做得夠好，多開一個網頁反而多一道手續。
-
-## 舊資料的去向
-
-| 項目 | 會怎樣 |
-| --- | --- |
-| 歡迎訊息、動態語音、身分組選單的設定 | 搬過去。歡迎訊息只搬內文，變數改成新寫法：`%user%` 變成 `{mention}`、`%guild%` 變成 `{server}`、`%member_count%` 變成 `{member_count}`。動態語音名稱的 `%user%` 變成 `{user}` |
-| 只發給機器人的新成員身分組 | 不搬。新版的新成員身分組會發給每個真人，照搬會把機器人的權限發出去 |
-| 舊訊息上的按鈕 | 投票、抽獎、身分組選單照樣有反應，音樂和 RPG 的按鈕會說明功能已經結束 |
-| 進行中的投票和抽獎 | 一起帶過去，設好的時間到就自動公布 |
-| 限定多個身分組的抽獎 | 只認第一個身分組 |
-| 投票的預設身分組權重 | 不搬，之後的投票要用 <Cmd name="poll role-weight" /> 逐一設定 |
-| 沒有密碼的上鎖語音頻道 | 換成隨機密碼，擁有者可以用 <Cmd name="lock-channel change" /> 改掉 |
-| 錢、道具、寵物 | 不轉移 |
-
-切換後第一位打斜線指令的管理員，會私下收到一張這個伺服器的搬家紀錄，寫出哪些照常運作、哪些跟以前不一樣、哪些沒有搬過來。其他管理員第一次打指令時，只會看到一行提示說設定已經搬好。管理員之後都能從 <Cmd name="help" /> 的「這個伺服器的設定」再打開這張紀錄。
-
-舊版的邀請連結沒有要「封鎖成員」、「管理成員禁言」和討論串權限。如果伺服器用到的功能缺這些權限，搬家紀錄會列出來，按「重新授權」就能一次補齊。
-
-<Callout type="warn" title="為什麼錢不轉移">
-舊經濟的數字被競態 bug 汙染過，照搬只會把問題一起搬過來。
-</Callout>
+舊的 `app.yeecord.com` 已停用，請在 Discord 用 <Cmd name="settings" />，如果看到「在網頁開啟」，也可以從那裡進入新版控制面板
 
 ## 新增的功能
 
 <Cards>
-  <Card title="/form" href="/zh-tw/docs/commands/form" description="表單系統，收報名、意見、申請，回覆開成私人討論串" />
-  <Card title="/bot-fight" href="/zh-tw/docs/commands/bot-fight" description="機器人防禦，擋洗版廣告帳號" />
-  <Card title="/auto-channels" href="/zh-tw/docs/commands/auto-channels" description="動態語音頻道，一個伺服器可以開多組" />
-  <Card title="/adventure" href="/zh-tw/docs/commands/adventure" description="冒險，跟朋友出海打 Boss" />
+  <Card title="/form" href="/zh-tw/docs/commands/form" description="收社團報名或檢舉，每份回覆各開一個私人討論串" />
+  <Card title="/bot-fight" href="/zh-tw/docs/commands/bot-fight" description="用陷阱頻道和訊息過濾功能擋下詐騙帳號" />
+  <Card title="/auto-channels" href="/zh-tw/docs/commands/auto-channels" description="分別替遊戲、讀書和聊天設定語音大廳" />
+  <Card title="/adventure" href="/zh-tw/docs/commands/adventure" description="出海挑戰三種頭目，跟隊友一起完成每週遠征" />
+  <Card title="/settings" href="/zh-tw/docs/commands/utility#伺服器設定" description="查看伺服器已開啟哪些功能，找出機器龍缺少的權限" />
 </Cards>
 
 ## 常見問題
 
-### 為什麼打了指令沒反應
-
-先確認機器龍還在不在伺服器裡。還在的話，到 **伺服器設定 → 整合** 看看這個指令有沒有被權限覆寫擋掉。
-
-斜線清單裡完全找不到某個指令，通常是機器龍是舊的授權方式加進來的。重新安裝一次就會出現。
-
-### 前綴指令帶參數為什麼沒用
-
-前綴這條路只讀得到指令名稱，後面的字一律忽略。`&avatar @某人` 會給你自己的頭貼，`&quote` 因為一定要選人，乾脆連跑都跑不起來。要帶參數就用斜線指令。
-
-### 舊的投票訊息還能按嗎
-
-能。舊格式的按鈕有專門的相容路徑，票會算進同一份結果，不用重發。
-
-只是舊訊息上就只有原本那幾顆按鈕：沒有單獨的收回票按鈕，票數也不會畫成圖片。想換成新版卡片，發起人打 <Cmd name="poll resend" /> 重發一次就好。
-
-### 投票時間到了，卡片還顯示進行中
-
-伺服器頻道裡的投票會自己更新。群組私訊是例外，機器龍改不動那裡的訊息，要等下一個人按下去，卡片才會重畫成已結束。票數不受影響。
-
-### 前綴可以改嗎
-
-目前固定 `&`。@ 機器龍是另一個選擇。
-
-還有問題就到 [支援伺服器](https://discord.gg/yeecord) 問。
+指令沒反應、歡迎訊息不見了，或是舊按鈕不能按？到[常見問題](./faq.mdx)找解決方法

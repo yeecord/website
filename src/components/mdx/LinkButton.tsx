@@ -1,4 +1,5 @@
 import Link, { type LinkProps } from "fumadocs-core/link";
+import { asMarkdown } from "fumadocs-core/server";
 import { ChevronRightIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { buttonVariants } from "~/components/ui/button";
@@ -16,6 +17,10 @@ export function LinkButton({
   icon?: ReactNode;
   variant?: "secondary" | "primary" | "chunky";
 } & LinkProps) {
+  if (asMarkdown()) {
+    return <a href={props.href}>{children}</a>;
+  }
+
   return (
     <Link
       {...props}

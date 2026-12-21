@@ -1,3 +1,4 @@
+import { asMarkdown } from "fumadocs-core/server";
 import { ImageZoom } from "fumadocs-ui/components/image-zoom";
 import defaultMdxComponents from "fumadocs-ui/mdx";
 import type { ComponentProps, FC, ImgHTMLAttributes } from "react";
@@ -45,6 +46,8 @@ import {
 import { FormBuilderDemo, FormFlowDemo } from "~/components/mdx/form-flow";
 import { LinkButton } from "~/components/mdx/LinkButton";
 import type { Locale } from "~/i18n";
+import { commandText } from "./cmd";
+import { optionName } from "./command-name";
 import { SlashCommandTour } from "~/components/mdx/slash-tour";
 
 export * from "./Adsense";
@@ -99,9 +102,57 @@ export function localeMdxComponents(locale: Locale) {
     AdventureBreakDemo: () => <AdventureBreakDemo locale={locale} />,
     AutoChannelsDemo: () => <AutoChannelsDemo locale={locale} />,
     BattleCardAnatomy: () => <BattleCardAnatomy locale={locale} />,
+    Callout: (props: ComponentProps<typeof defaultMdxComponents.Callout>) => {
+      if (asMarkdown()) {
+        return (
+          <blockquote>
+            {props.title && (
+              <p>
+                <strong>{props.title}</strong>
+              </p>
+            )}
+            {props.children}
+          </blockquote>
+        );
+      }
+
+      return <defaultMdxComponents.Callout {...props} />;
+    },
+    Card: (props: ComponentProps<typeof defaultMdxComponents.Card>) => {
+      if (asMarkdown()) {
+        return (
+          <p>
+            <a href={props.href}>{props.title}</a> {props.description}
+            {props.children}
+          </p>
+        );
+      }
+
+      return <defaultMdxComponents.Card {...props} />;
+    },
     ChannelPermissionDemo: (
       props: ComponentProps<typeof ChannelPermissionDemo>,
-    ) => <ChannelPermissionDemo locale={locale} {...props} />,
+    ) => {
+      if (asMarkdown()) {
+        return (
+          <>
+            {props.title}
+            {props.permissions && (
+              <ul>
+                {props.permissions.map(({ name, enabled }) => (
+                  <li key={name}>
+                    {enabled ? "✅" : "❌"} {name}
+                  </li>
+                ))}
+              </ul>
+            )}
+            {props.caption}
+          </>
+        );
+      }
+
+      return <ChannelPermissionDemo locale={locale} {...props} />;
+    },
     CommandPermissionsDemo: () => <CommandPermissionsDemo locale={locale} />,
     CoverCompare: () => <CoverCompare locale={locale} />,
     FormBuilderDemo: () => <FormBuilderDemo locale={locale} />,
@@ -112,9 +163,34 @@ export function localeMdxComponents(locale: Locale) {
     PollFlowDemo: () => <PollFlowDemo locale={locale} />,
     RoleMenuDemo: () => <RoleMenuDemo locale={locale} />,
     RoleOrderDemo: () => <RoleOrderDemo locale={locale} />,
-    SlashCommand: (props: ComponentProps<typeof SlashCommand>) => (
-      <SlashCommand locale={locale} {...props} />
-    ),
+    SlashCommand: (props: ComponentProps<typeof SlashCommand>) => {
+      const target = asMarkdown();
+
+      if (target) {
+        return (
+          <>
+            {commandText(props.name, locale)}
+            {target === "markdown" &&
+              props.options?.map((option) => (
+                <span key={option.name}>
+                  {" "}
+                  <code>
+                    {optionName(props.name, option.name, locale)}
+                    {option.value
+                      ? ` ${option.value}`
+                      : option.required
+                        ? ""
+                        : "?"}
+                  </code>
+                </span>
+              ))}{" "}
+            {props.description}
+          </>
+        );
+      }
+
+      return <SlashCommand locale={locale} {...props} />;
+    },
     SlashCommandTour: () => <SlashCommandTour locale={locale} />,
   };
 }

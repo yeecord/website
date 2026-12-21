@@ -250,13 +250,11 @@ export function InstallPicker({ locale }: { locale: Locale }) {
             {t("這個模式碰不到伺服器設定，所以一個權限都不用給。")}
           </p>
           <div className="mt-4 flex flex-wrap gap-1.5">
-            {["/poll", "/pick", "/bullshit"].map(
-              (command) => (
-                <Chip key={command} className="font-mono">
-                  {command}
-                </Chip>
-              ),
-            )}
+            {["/poll", "/pick", "/bullshit"].map((command) => (
+              <Chip key={command} className="font-mono">
+                {command}
+              </Chip>
+            ))}
           </div>
         </div>
       )}

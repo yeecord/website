@@ -1,133 +1,101 @@
 ---
-title: Discord 音樂機器人「5 步驟」解決聽音樂卡頓 LAG 問題
+title: Discord 聽音樂斷斷續續，怎麼找出原因？
 authors: [kane]
-description: "你喜歡在 Discord 使用音樂機器人收聽你最喜歡的音樂，我猜可能是八軌錄音帶，但是你經常會遇到機器人卡頓，影響你的音樂體驗。在這篇講到的方法可以解決這個問題，並且可以順暢地聽音樂。"
-tags:
-  [
-    "Discord",
-    "dc",
-    "音樂",
-    "機器人",
-    "2022",
-    "Rythm",
-    "Groovy",
-    "Fredboat",
-    "卡頓",
-    "LAG",
-  ]
+description: 先問朋友有沒有聽到同一段音樂卡住，再決定要查自己的耳機和網路、語音頻道，還是機器人的主機。
+tags: ["Discord", "dc", "音樂", "機器人", "2022", "Rythm", "Groovy", "Fredboat", "卡頓", "LAG"]
 image: /blog/fix-music-lag/music.jpg
 date: 2023/1/18
 ---
 
-![聽音樂](/blog/fix-music-lag/music.jpg)
+副歌唱到一半，聲音突然斷了兩秒。你在語音裡問了一句「剛剛是不是有點卡？」
 
-你喜歡在 Discord 使用音樂機器人收聽你最喜歡的音樂，~~我猜可能是八軌錄音帶~~，但是你經常會遇到機器人卡頓，影響你的音樂體驗，那會是一件很糟糕的事。
+先別急著重開分享器，聽聽朋友怎麼回。
 
-## 為什麼機器人會卡頓？
+## 是誰聽到斷音？ [#為什麼機器人會卡頓]
 
-常見 LAG 的狀況通常都是來自於延遲過高或是網路不穩的問題，透過切換 Discord 語音伺服器到不同區域來解決這類的問題。
+| 朋友怎麼說 | 先查哪裡 |
+| --- | --- |
+| 「我這邊很順啊。」 | [你的網路](#1-檢查網路連線)和[播放裝置](#3-使用用戶端-app) |
+| 「有啊，我聽大家講話也斷斷續續的。」 | [Discord 的服務狀態](#2-確認-discord-正常的運作)和[語音頻道](#4-更改頻道語音區域) |
+| 「歌有卡，可是你講話很清楚。」 | [音樂機器人和它播放的音源](#5-選擇正確的音樂機器人) |
 
-而在這篇文章，我們將會詳細的一步步分析以及解決音樂機器人卡頓的問題。
-
-<Adsense />
-
-## 我要如何排解這些問題？
-
-### 1. 檢查網路連線
-
-嘗試關機並重開你家的路由器或是小烏龜，這招通常很有效，因為路由器的內存使用率變高的時候速度也會跟著變慢。
-
-使用 `Windows + I` 打開設定，在左邊導航欄點選 `點選網路和網際網路` 顯示出網路設定頁面，並檢查網路連線狀態是否正常。
-
-![Windows 網際網路設定](/blog/fix-music-lag/windows-network-settings.jpg)
-
-### 2. 確認 Discord 正常的運作
-
-Discord 依賴著相當大量的伺服器作業，而經過了去年疫情那波助長，Discord 使用人數大幅增加之後很明顯伺服器用量也增加，而當伺服器出現問題的時候，像是機器人等東西將沒辦法正常運作。
-
-當你感到奇怪的狀況的時候，可以去到 Discord 的狀態頁面 [discordstatus.com](https://discordstatus.com/) 去檢查 Discord 現在的伺服器狀態，
-
-![Discord Status](/blog/fix-music-lag/discord-status.png)
+如果從頭到尾都沒聲音，先看[機器人在頻道裡卻沒聲音怎麼辦](/zh-tw/blog/discord-bot-troubleshooting#機器人進了語音頻道卻沒聲音)。
 
 <Adsense />
 
-在這個頁面上會標示到目前是否有重大的服務離線，或是目前 API 有沒有被影響到，並且確認是否已經被修復。
+## 先做個小測試 [#我要如何排解這些問題]
 
-### 3. 使用用戶端 App
+每次只換一樣東西。要是同時換了耳機、網路和頻道，就算聲音恢復了，下次也不知道該先試哪一個。
 
-Discord 用戶端是經過優化的 App，使用該 App 能夠大幅改善流暢度，點擊這邊 [下載 Discord 用戶端](https://discord.com/download)
+### 換個網路聽聽看 [#1-檢查網路連線]
 
-### 4. 更改頻道語音區域
+用手機的話，先關掉 Wi-Fi，改用行動網路聽一小段。用電腦的話，可以接上網路線再試一次。
 
-當你加入一個頻道，就是你連結到了一個 Discord 架構上的語音伺服器，而可能機器人連結的語音伺服器在比較遙遠的地方，所以你也可以嘗試切換語音伺服器區域來改善延遲跟調包的機率
+如果一換網路就好了，再切回原本的 Wi-Fi，看看會不會又斷。也可以把電腦搬到分享器旁邊試試看。
 
-1. 打開 Discord 到你要編輯的伺服器
-2. 點選語音頻道名稱旁邊的齒輪 `頻道設定`，
+### 看看其他頻道有沒有一樣的問題 [#2-確認-discord-正常的運作]
 
-![Discord 語音頻道](/blog/fix-music-lag/edit-channel-settings.png)
+揪一個朋友換到別的語音頻道聊幾句。如果你們兩個換到哪裡都聽不清楚，可以先看 [Discord 服務狀態](https://discordstatus.com/)有沒有通報語音異常。
 
-3. 在下方 `地區覆寫` 嘗試選擇不同的區域
+![Discord 服務狀態頁面，可以查看各項服務有沒有異常](/blog/fix-music-lag/discord-status.png)
+
+<Adsense />
+
+### 換一副耳機，或換個地方開 Discord [#3-使用用戶端-app]
+
+如果只有你聽到雜音，試著把聲音切到喇叭，或換副耳機。在瀏覽器裡用 Discord 的話，也可以改用[桌面版](https://discord.com/download)加入同一個頻道，看看差別在哪裡。
+
+### 只有一個頻道會斷，再試著換語音區域 [#4-更改頻道語音區域]
+
+這個設定會影響同一個頻道裡的所有人。先跟大家說一聲，再請有「管理頻道」權限的人打開頻道旁的齒輪。
+
+![語音頻道名稱旁的齒輪](/blog/fix-music-lag/edit-channel-settings.png)
+
+找到「區域覆寫」，記下原本的設定。若已經指定某個地區，先改回「自動」並儲存。原本就是「自動」的話，可以試一個離大家比較近的地區。
+
+![舊版 Discord 的語音區域選單](/blog/fix-music-lag/edit-voice-region.png)
+
+換了沒改善，就把設定改回去。[Discord 也建議平常用「自動」](https://support.discord.com/hc/zh-tw/articles/1500007645701-Discord-%E8%AA%9E%E9%9F%B3%E5%8D%80%E5%9F%9F%E5%B8%B8%E8%A6%8B%E5%95%8F%E9%A1%8C)。
 
 <Adsense />
 
-![Discord 語音地區編輯](/blog/fix-music-lag/edit-voice-region.png)
+### 只有音樂會斷，朋友講話都很清楚 [#5-選擇正確的音樂機器人]
 
-4. 點擊 `儲存變更` 儲存
+問問大家是不是都在同一秒聽到斷音。如果每次播到同一段就會斷，能找到原曲的話，直接聽聽看那一段。換了好幾首歌還是大家一起斷，就把發生時間、頻道跟當時播的歌名記下來，交給機器人的維護者。
 
-當你儲存完畢後，在頻道裡的所有人會立即切換到那個語音區域，如果音樂還是卡頓的話，可以嘗試切換到下一個區域
-
-### 5. 選擇正確的音樂機器人
-
-[YEE 式機器龍](/blog/how-to-invite-bot/) 是繼 Rythm 停止營運之後最棒的中文音樂機器人選擇，對於剛開始使用 Discord 的新朋友們很友善，擁有全中文的介面，點這裡 [馬上開始使用](https://yeecord.com/link)
-
-## 進階排解技巧
-
-### 如果是自己託管的機器人卡頓
-
-可以嘗試檢查一下自己的電腦 CPU 以及記憶體使用量，如果兩者的用量達到頂峰的時候也會造成音樂上的卡頓，
-
-在 NodeJS 上要查詢 CPU 使用量可以使用原生的 [`os-utils`](https://www.npmjs.com/package/os-utils) 模組來達成：
+以前機器龍就發生過[有的伺服器播得很順，有的卻一直斷](/zh-tw/blog/yeecord-music-lag-blog-ep1)的情況。回報時附上時間跟頻道，我們才知道該查哪一台主機。
 
 <Adsense />
+
+## 如果機器人是自己架的 [#進階排解技巧]
+
+### 把主機的用量和斷音時間對起來 [#如果是自己託管的機器人卡頓]
+
+先看斷音當下主機的 CPU、記憶體和網路流量。平常播得很順的時候也記一份，才有得比。
+
+如果機器人是用 Node.js 寫的，可以在機器人的程式裡加上這段，看看接下來一秒用了多少 CPU 時間，以及取樣結束時占了多少記憶體。
 
 ```js
-const os = require("os-utils");
+const bytesPerMiB = 1024 * 1024;
+const start = process.cpuUsage();
 
-os.cpuUsage((v) => console.log(`CPU Usage (%): ${v}`));
+setTimeout(() => {
+  const { user, system } = process.cpuUsage(start);
+  const { rss, heapUsed } = process.memoryUsage();
+
+  console.log({
+    time: new Date().toISOString(),
+    cpuMs: (user + system) / 1000,
+    rssMiB: rss / bytesPerMiB,
+    heapUsedMiB: heapUsed / bytesPerMiB,
+  });
+}, 1000);
 ```
 
-而查詢記憶體用量則是使用 [`process#memoryUsage`](https://nodejs.org/api/process.html#processmemoryusage) 來查詢：
+`cpuMs` 是[這段時間裡程式用掉的 CPU 毫秒數](https://nodejs.org/api/process.html#processcpuusagepreviousvalue)，同時用到多個核心時可以超過 1,000。它跟工作管理員裡的百分比是兩回事。
 
-> 參照 Stackoverflow https://stackoverflow.com/a/64550489
+`rssMiB` 是這個程序占用的實體記憶體，`heapUsedMiB` 則只算 V8 正在使用的堆積空間。兩個數字有重疊，不要加在一起。其他欄位可以查 [Node.js 的記憶體用量說明](https://nodejs.org/api/process.html#processmemoryusage)。
 
-```js
-const formatMemoryUsage = (data) =>
-  `${Math.round((data / 1024 / 1024) * 100) / 100} MB`;
-
-const memoryData = process.memoryUsage();
-
-const memoryUsage = {
-  rss: `${formatMemoryUsage(
-    memoryData.rss,
-  )} -> Resident Set Size - total memory allocated for the process execution`,
-  heapTotal: `${formatMemoryUsage(
-    memoryData.heapTotal,
-  )} -> total size of the allocated heap`,
-  heapUsed: `${formatMemoryUsage(
-    memoryData.heapUsed,
-  )} -> actual memory used during the execution`,
-  external: `${formatMemoryUsage(memoryData.external)} -> V8 external memory`,
-};
-
-console.log(memoryUsage);
-/*
-{
-    "rss": "177.54 MB -> Resident Set Size - total memory allocated for the process execution",
-    "heapTotal": "102.3 MB -> total size of the allocated heap",
-    "heapUsed": "94.3 MB -> actual memory used during the execution",
-    "external": "3.03 MB -> V8 external memory"
-}
-*/
-```
+這段程式只取樣一次，單獨開一個新檔案來跑，只會量到那個新程式的用量。
 
 <Adsense />

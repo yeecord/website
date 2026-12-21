@@ -23,19 +23,22 @@ const pages = [
     path: "/",
     component: HomePage,
     title: "YEE 式機器龍｜Discord 管理與小遊戲機器人",
-    description: "YEE 式機器龍是免費的 Discord 機器人，身分組選單、動態語音、歡迎訊息、抽獎和投票幫你管好伺服器，還能和群友組隊打鳶妖冒險。已有 35 萬個伺服器安裝。",
+    description:
+      "YEE 式機器龍是免費的 Discord 機器人，身分組選單、動態語音、歡迎訊息、抽獎和投票幫你管好伺服器，還能揪團出海打頭目，已有 35 萬個伺服器安裝",
   },
   {
     path: "/install",
     component: InstallPage,
     title: "安裝 YEE 式機器龍",
-    description: "權限自己勾，勾多少拿多少。也可以裝到自己的帳號上，私訊和任何伺服器都能用。",
+    description:
+      "權限自己勾，勾多少拿多少。也可以裝到自己的帳號上，私訊和任何伺服器都能用。",
   },
   {
     path: "/branding",
     component: BrandingPage,
     title: "YEE 式機器龍品牌素材",
-    description: "下載 YEE 式機器龍的頭像、字標和角色圖，也看看配色、各環境的版本和使用規範。",
+    description:
+      "下載 YEE 式機器龍的頭像、字標和角色圖，也看看配色、各環境的版本和使用規範。",
   },
   {
     path: "/dashboard",
@@ -91,20 +94,33 @@ export function staticPageHead(path: string): HeadTag[] | undefined {
     { tag: "title", children: title },
     { tag: "meta", attrs: { name: "description", content: description } },
     { tag: "meta", attrs: { property: "og:title", content: title } },
-    { tag: "meta", attrs: { property: "og:description", content: description } },
+    {
+      tag: "meta",
+      attrs: { property: "og:description", content: description },
+    },
     { tag: "meta", attrs: { property: "og:image", content: siteImage } },
     { tag: "link", attrs: { rel: "canonical", href: canonical } },
     { tag: "meta", attrs: { property: "og:url", content: canonical } },
     ...localeCodes.map((code): HeadTag => ({
       tag: "link",
-      attrs: { rel: "alternate", hreflang: locales[code].hreflang, href: href(code) },
+      attrs: {
+        rel: "alternate",
+        hreflang: locales[code].hreflang,
+        href: href(code),
+      },
     })),
     {
       tag: "link",
-      attrs: { rel: "alternate", hreflang: "x-default", href: href(defaultLocale) },
+      attrs: {
+        rel: "alternate",
+        hreflang: "x-default",
+        href: href(defaultLocale),
+      },
     },
     embedLink(staticPath(locale, page.path === "/" ? "" : page.path)),
-    ...(page.path === "/" ? [jsonLd(homeGraph(locale, canonical, description))] : []),
+    ...(page.path === "/"
+      ? [jsonLd(homeGraph(locale, canonical, description))]
+      : []),
   ];
 }
 

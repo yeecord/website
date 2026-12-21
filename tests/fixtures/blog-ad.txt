@@ -1,0 +1,1 @@
+<div class="not-prose my-6 has-[ins[data-ad-status=unfilled]]:hidden"><p class="mb-2 text-center text-sm text-fd-muted-foreground">廣告</p><div class="min-h-[280px]"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1801171681307308" data-ad-slot="7480799616" data-ad-format="auto" data-full-width-responsive="true"></ins></div></div>

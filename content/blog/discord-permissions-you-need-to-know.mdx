@@ -1,104 +1,86 @@
 ---
-title: 快檢查！他因「這權限沒關」被炸群！千人群主揭 Discord 必須懂的 3 個權限設定
+title: Discord 身分組權限，先查這三項
 authors: [kane]
-description: "Discord 能讓你透過設置身分組來管理整個伺服器或是頻道的權限，確保你的 Discord 伺服器及頻道安全，這篇文章將講述如何避免你的群組受到炸群機器人炸群的危險，並且提及到免費 Discord Nitro 所帶來的危害"
+description: 已經把 @everyone 的權限關掉了，怎麼還有人能標註全體？從機器龍社群的身分組清單，看哪裡還要檢查。
 tags: ["Discord", "dc", "炸群", "防炸群", "身分組", "權限", "機器人", "2022"]
 image: /blog/discord-permissions-you-need-to-know/cover.jpg
 date: 2023/1/18
 ---
 
-![banner](/blog/discord-permissions-you-need-to-know/cover.jpg)
+翻出以前的截圖才發現，光是機器龍的支援伺服器就有 36 個身分組。其中有個叫「萌新」的，裡面有 956 個人。
 
-## 為什麼要使用 Discord？
+假設我今天把 `@everyone` 標註全體的權限關掉，卻忘了「萌新」也有這個權限，會怎樣？
 
-[Discord](https://discord.com/) 是一個能讓每個人能夠和朋友聊天，或是經營自己的社群的軟體，特別的地方在於 Discord 能分散成許多不同的伺服器以及頻道，並且設定每個頻道的權限以及身分組，這也是這個平台和現今的各大社交聊天平台挺大的不同。
+**頻道沒另外設限，這 956 人照樣能標註全體。**
 
-像是大家每天上班使用的 Line，全部的訊息都只能擠在同一個頻道裡面，而 Discord 可以分類各種的頻道，像是一個是專門聊天的、一個是考試事項的、一個是 [使用機器人的](/blog/how-to-invite-bot) 等等
+![Yeecord Community 舊版身分組清單，「萌新」旁邊有 956 名成員](/blog/discord-permissions-you-need-to-know/roles-example.png)
 
-<Adsense />
+## 為什麼關了還能用？ [#為什麼要使用-discord]
 
-## 什麼是 Discord 身分組？
+<span id="什麼是-discord-身分組" />
 
-那當 Discord 這個平台這麼便利時，安全也是不能落後的！Discord 能讓你透過設置 **身分組** 來管理整個伺服器或是頻道的 **權限**，確保你的 Discord 伺服器安全。
+伺服器裡每個人都有 `@everyone`。如果你還有「萌新」和「活動組」，Discord 會把這幾個身分組在伺服器裡開放給你的權限合起來算。
 
-就像是給一個人戴上一頂帽子一樣，可以給予或是減少他的權限，一個人也可以有很多個身分組，當有許多身分組都增加或減少了同一個權限的時候，則會依照 **身分組順序的高低** 來決定最終的權限，位置越高的身分組權重越大。
+這篇原本寫「位置越高的身分組權重越大」，這裡得更正一下。就算把「萌新」拖到清單最下面，它給的權限也不會因此消失。
 
-![身分組範例](/blog/discord-permissions-you-need-to-know/roles-example.png)
+順序會影響的是誰能管理誰。比方說，機器龍想發「萌新」，除了要有「管理身分組」權限，它自己的身分組也得[排在「萌新」上面](/zh-tw/docs/basics#身分組的順序很重要)。
 
-## 「炸群」是什麼？
+如果只有某個頻道出問題，點頻道旁的齒輪，打開「權限」。假設你在這裡禁止「萌新」標註全體，卻允許「活動組」這麼做，同時有這兩個身分組的人就能標註全體。
 
-引用自 [1014 炸群範例影片](https://www.youtube.com/watch?v=VYQZnkJ1nrI)，俗稱的 「炸群」 其實是透過向 Discord 的 [API (應用程式介面)](https://zh.wikipedia.org/wiki/%E5%BA%94%E7%94%A8%E7%A8%8B%E5%BA%8F%E6%8E%A5%E5%8F%A3)，不斷地發送各樣形式的請求，常見的像是創建頻道，重複傳送含有 `@everyone` 的訊息來煩人。
-
-很多人會覺得炸群很猛很厲害，但其實只是呼叫 Discord 公開提供的端點，也不算是駭客行為。
-
-![創建訊息 API 端點](/blog/discord-permissions-you-need-to-know/create-message-endpoint.png)
+這時候，如果你單獨把小明的權限設成拒絕，就算他是活動組的一員，也不能在這裡標註全體。前提是小明沒有「管理員」權限。[Discord 的權限說明](https://docs.discord.com/developers/topics/permissions#permission-overwrites)有完整的判斷順序。
 
 <Adsense />
 
-## 最小權限原則
+## 半夜被「炸群」怎麼辦？ [#炸群是什麼]
 
-在我們講到確切設定身分組之前，我們先來談談什麼是「最小權限原則」，當我們在設計各種產品或是功能的時候，通常都會以最糟的情況來思考，當我遇到這種狀況的時候，有沒有辦法事先預防或是做最快速的復原，
+半夜手機響個不停，打開 Discord，整排頻道都有人在洗廣告，每則還附上 `@everyone`。這種情況，大家常叫它「炸群」。
 
-> 賦予每一個合法動作最小的權限，保護數據以及功能避免受到錯誤或者惡意行為的破壞。
+如果現在就有人在洗頻，可以照 [Discord 的防突襲指南](https://support.discord.com/hc/en-us/articles/10989121220631-How-to-Protect-Your-Server-from-Raids-101)，先用 AutoMod 擋下重複出現的廣告內容。
 
-上面節錄自 [維基百科](https://zh.wikipedia.org/wiki/%E6%9C%80%E5%B0%8F%E6%9D%83%E9%99%90%E5%8E%9F%E5%88%99) 我們來舉個簡單的例子：一間科技公司有著不同的部門，像是財務部門就只有查看帳目報表的權限，開發部門只有查看及編輯程式的權限等等，**只給予必要的最小權限**，開發部門不會有辦法動到帳目表、財務部門動不到程式。
+### 這個人平常需要做什麼？ [#最小權限原則]
 
-<Adsense />
+假設有人幫忙辦比賽，只需要在 `#賽程公告` 提醒選手準時上線。你可以只在這個頻道讓他標註全體，比賽結束就收回來。
 
-那當然這套原則也可以搬上 Discord 身分組的設定上，透過給予每一種身分的人最小的權限來達到絕對的安全，而不是管理員就該全開給他。
+這就是「最小權限原則」。邀請機器人時也一樣，先看你打算用哪些功能，再決定要給哪些權限。
 
-## 確切防範炸群的 3 個權限設定
+## 打開伺服器設定，先查這三項 [#確切防範炸群的-3-個權限設定]
 
-那上面講了那麼多為了要傳遞一個好的觀念給各位，接下來就來講講實際設定身分組時必須要注意的 3 個權限
+到 **伺服器設定 → 身分組**，先看 `@everyone`，再看新成員加入時會自動拿到哪些身分組，逐一檢查下面三項。
 
-### 管理 Webhooks
+### 提及 @everyone、@here 和所有身分組 [#提及everyonehere-和所有身分組]
 
-這個大家第一眼看到可能會很困惑 Webhook 是什麼東西而忽略掉了他，但他可是炸群很常見的攻擊武器！
+先把一般成員用不到的全體提及權限關掉。像上面的「萌新」，就算你已經改過 `@everyone`，還是得點進「萌新」再關一次。記得也檢查頻道裡有沒有另外開放。
 
-用一句話簡單概述 Webhook 就是透過程式和上方提及到的 [API](https://zh.wikipedia.org/wiki/%E5%BA%94%E7%94%A8%E7%A8%8B%E5%BA%8F%E6%8E%A5%E5%8F%A3) 進行炸群，而 Webhook 特別的點在於它不受 Discord 身分組的權限約束！
+![Discord 身分組設定中，提及 @everyone、@here 和所有身分組的開關已關閉](/blog/discord-permissions-you-need-to-know/mention-everyone.png)
 
-<Adsense />
+### 管理 Webhooks [#管理-webhooks]
 
-這表示說，我只要擁有了這個權限並且創建了一個 Webhook，就能透過他發送像是 `@everyone` 標記等等！同時也請確保不要洩漏出自己創建的 Webhook 密鑰讓他人有機會得逞。
+假設網站每次有新文章，Discord 的公告頻道就會自動貼出連結。這件事可以用 Webhook 來做，平常看公告的成員不需要有「管理 Webhooks」權限。
 
-![Discord Webhook 範例](/blog/discord-permissions-you-need-to-know/webhook-example.png)
+**已經建好的 Webhook 要另外檢查。** [拿到 Webhook 網址的人就能用它發訊息](https://discord.com/safety/using-webhooks-and-embeds)。如果網址外流，只關掉身分組的管理權限還不夠。
 
-### 提及@everyone、@here 和所有身分組
-
-這個我蠻好奇為什麼 Discord 預設會是開啟的給各位，擁有這個權限能夠標記所有人並讓他們收到通知，請確認在 `@everyone` 身分組的設定下他是被關閉的。
-
-![Discord 提及 Everyone 權限](/blog/discord-permissions-you-need-to-know/mention-everyone.png)
+到 [**伺服器設定 → 整合 → Webhooks**](https://support.discord.com/hc/en-us/articles/360045093012-Server-Integrations-Page)，確認是哪一個 Webhook，刪掉外流的那個。還要用的話，重新建立，再把新網址填回原本發公告的服務。
 
 ### 管理員
 
-<Adsense />
-
-這個就牽涉到和管理員信任的問題了，管理員權限能夠無視所有的身分組設定，通常會出問題就在這個地方，擁有這個權限還可以邀請機器人，而機器人也是炸群者們常用的工具，請在設定的時候先三思好。
-
-## 啟用 2FA
-
-[多因素驗證](https://zh.wikipedia.org/wiki/%E5%A4%9A%E9%87%8D%E8%A6%81%E7%B4%A0%E9%A9%97%E8%AD%89) 是保護你的帳號最直接的辦法，設定多因素驗證能確保駭客就算知道了你的密碼也不能直接登錄，而每次你在登錄的時候也需要輸入手機 App 上生出的 6 位數代碼，來確保登錄的是你本人。
-
-個人推薦使用 [Authy](https://play.google.com/store/apps/details?id=com.authy.authy&hl=zh_TW&gl=US) 這款 App，就算換手機還是能找回之前的帳號，備份功能也非常的健全
-
-![Discord 啟用 2FA](/blog/discord-permissions-you-need-to-know/enable-2fa.png)
+有「管理員」權限的人或機器人，可以[略過頻道的權限限制](https://support.discord.com/hc/zh-tw/articles/214836687)。如果你特地開了只有幹部看得到的頻道，也要記得檢查哪些人和機器人有這個權限。
 
 <Adsense />
 
-## 免費 Discord Nitro
+## 管理員換手機前，記得存好備份安全碼 [#啟用-2fa]
 
-近期在 Discord 因為疫情而使用人數大增之後，跟 Instagram 上乳房大軍一樣的機器人們也進軍 Discord 了，只是他們不是宣傳自己的「視頻」，而是藉由人類貪小便宜的弱點進行攻擊，送人們 **免費的 Discord Nitro**！
+在 Discord 的 **使用者設定 → 我的帳號** 開啟[多重認證](https://support.discord.com/hc/zh-tw/articles/219576828)。可以用密碼金鑰、安全性金鑰或認證應用程式。
 
-> 假的 Nitro 連結
+設好後，把備份安全碼存到安全的地方，確定手機不在手邊時也拿得到。每個安全碼只能用一次。
 
-![假的 Discord Nitro](/blog/discord-permissions-you-need-to-know/fake-discord-nitro.png)
+## 有人私訊送我免費 Nitro [#免費-discord-nitro]
 
-看到這個我當然也會很心動，但是等等！請確認網址是完全正確的 `discord.gift` 並且有跳出正確的嵌入頁面再點，不然最後得不償失 R！
+如果是陌生的機器人私訊你，要你點連結、把它加進伺服器才肯送 Nitro，請直接[向 Discord 檢舉](https://support.discord.com/hc/zh-tw/articles/360037660611)。
 
-> 真的 Nitro
+就算顯示的是朋友的名字，也可以先用平常聯絡他的方式問一句「剛才那份 Nitro 是你傳的嗎？」別只看預覽圖就點進去，也[別掃來路不明的 QR Code](https://discord.com/safety/protecting-users-from-scams-on-discord)。
 
-![Discord Nitro](/blog/discord-permissions-you-need-to-know/real-nitro.png)
+確認是朋友送的話，照 [Discord 的領取方式](https://support.discord.com/hc/zh-tw/articles/1500001829622)，可以直接在 Discord 的私訊或頻道裡打開禮物。
 
-最後，希望這篇文章有幫助到曾經被炸群過，或是只是路過的人，請把這篇文章分享出去幫助更多人保護他們的伺服器
+**如果已經在可疑網站輸入過密碼**，請直接打開 Discord 重設密碼，到「已授權應用程式」取消不認識的授權。登不進去的話，請照[帳號遭盜用的處理步驟](https://support.discord.com/hc/zh-tw/articles/24160905919511)聯絡 Discord。
 
 <Adsense />

@@ -104,9 +104,7 @@ export function BlogIndex({
         <a
           href="/rss.xml"
           target="_blank"
-          className={cn(
-            buttonVariants({ className: "ml-auto" }),
-          )}
+          className={cn(buttonVariants({ className: "ml-auto" }))}
           rel="noreferrer"
         >
           RSS
@@ -135,7 +133,10 @@ export function BlogPostPage({
       itemType="http://schema.org/Article"
       itemScope
     >
-      <h1 className="mb-2 font-bold text-3xl leading-normal" itemProp="name">
+      <h1
+        className="mb-2 text-balance font-bold text-3xl leading-normal"
+        itemProp="name"
+      >
         {page.data.title}
       </h1>
       <div className="mt-3 mb-6 flex flex-row flex-wrap items-center gap-1">
@@ -152,7 +153,10 @@ export function BlogPostPage({
 
         <p className="text-muted-foreground text-sm">
           <span className="mr-1">•</span>
-          <time itemProp="datePublished" dateTime={page.data.date.toISOString()}>
+          <time
+            itemProp="datePublished"
+            dateTime={page.data.date.toISOString()}
+          >
             {page.data.date.toLocaleDateString(locale, { dateStyle: "long" })}
           </time>
         </p>
@@ -179,22 +183,20 @@ function AdjacentPosts({
 
   return (
     <nav className="mt-6 grid gap-3 sm:grid-cols-2">
-      {[
-        [newer, t("上一篇")] as const,
-        [older, t("下一篇")] as const,
-      ].map(([target, label]) =>
-        target ? (
-          <Link
-            key={label}
-            href={target.url}
-            className="flex flex-col gap-1 rounded-xl border bg-card p-4 text-card-foreground transition-colors last:text-right hover:bg-accent"
-          >
-            <span className="text-muted-foreground text-xs">{label}</span>
-            <span className="font-medium">{target.data.title}</span>
-          </Link>
-        ) : (
-          <span key={label} />
-        ),
+      {[[newer, t("上一篇")] as const, [older, t("下一篇")] as const].map(
+        ([target, label]) =>
+          target ? (
+            <Link
+              key={label}
+              href={target.url}
+              className="flex flex-col gap-1 rounded-xl border bg-card p-4 text-card-foreground transition-colors last:text-right hover:bg-accent"
+            >
+              <span className="text-muted-foreground text-xs">{label}</span>
+              <span className="font-medium">{target.data.title}</span>
+            </Link>
+          ) : (
+            <span key={label} />
+          ),
       )}
     </nav>
   );

@@ -1,80 +1,88 @@
 ---
 title: 指令總覽
 seoTitle: YEE 式機器龍指令列表
-description: YEE 式機器龍的所有斜線指令，以及哪些指令可以在私訊使用。
+description: 查機器龍的指令、需要的伺服器權限，以及哪些功能可以在私訊裡用
 index: true
 ---
 
-在輸入框打 `/` 就會列出機器龍的指令，Discord 會提示每個參數的名稱跟說明，必填參數不填會直接擋下來。
+在 Discord 的訊息欄打 `/`，輸入幾個字就能找指令
+
+例如輸入 `/投票`，選「發起投票」，就能開啟[投票表單](./poll.mdx)
 
 <SlashCommand
   name="poll create"
-  description="輸入 / 之後選擇指令，Discord 會引導你填完參數"
+  description="發起投票，每個人預設可以投一票"
 />
 
-以前的 `&` 文字指令已經退役。輸入舊指令時，機器龍會告訴你對應的斜線指令是哪一個。
+在伺服器裡，`&status`、`&1a2b` 都還能直接用，其他指令可以查[新舊指令對照表](../whats-new.mdx#指令對照表)
 
 ## 在哪裡可以用
 
-把機器龍 [安裝到帳號](../index.mdx#兩種安裝方式) 之後，標了「到處可用」的指令在私訊、群組私訊、任何伺服器都能使用；其他指令只能在裝了機器龍的伺服器裡用。
+把機器龍[安裝到帳號](../index.mdx#兩種安裝方式)後，標示「到處可用」的指令就能在私訊、群組私訊和任何伺服器裡使用
+
+其他指令只能在裝了機器龍的伺服器裡用，例如你可以在私訊裡發起投票，但辦抽獎就得回到伺服器
 
 ## 伺服器管理
 
-| 指令 | 說明 | 需要權限 |
+表裡列的是你使用指令時需要的權限，點指令名稱就能看設定步驟
+
+| 指令 | 說明 | 你需要的權限 |
 | ---- | ---- | -------- |
 | [<Cmd name="auto-channels" />](./auto-channels.mdx) | 動態語音頻道 | 管理頻道 |
-| [<Cmd name="lock-channel" />](./lock-channel.mdx) | 密碼鎖定語音頻道 | 管理頻道 |
-| <Cmd name="afk-channel" /> | 設定 AFK 語音頻道 | 管理伺服器 |
-| [<Cmd name="clear" />](./clear.mdx) | 大量刪除訊息 | 管理訊息 |
-| [<Cmd name="bot-fight" />](./bot-fight.mdx) | 機器人防禦模式 | 封鎖成員 |
-| [<Cmd name="auto-role" />](./auto-role.mdx) | 新成員自動身分組 | 管理身分組 |
-| [<Cmd name="role-menu" />](./role-menu.mdx) | 自助領取身分組選單 | 管理身分組 |
+| [<Cmd name="lock-channel" />](./lock-channel.mdx) | 替語音頻道設密碼 | 管理頻道 |
+| [<Cmd name="afk-channel" />](./utility.mdx#待命頻道) | 指定機器龍平常待在哪個語音頻道 | 管理伺服器 |
+| [<Cmd name="clear" />](./clear.mdx) | 批次刪除訊息 | 管理訊息 |
+| [<Cmd name="bot-fight" />](./bot-fight.mdx) | 防範廣告和詐騙帳號 | 封鎖成員、管理訊息 |
+| [<Cmd name="auto-role" />](./auto-role.mdx) | 自動發給新成員指定的身分組 | 管理身分組 |
+| [<Cmd name="role-menu" />](./role-menu.mdx) | 讓成員自己選身分組 | 管理身分組 |
 | [<Cmd name="member-notification" />](./member-notification.mdx) | 成員加入／離開通知 | 管理伺服器 |
 | [<Cmd name="form" />](./form.mdx) | 表單與回報系統 | 管理頻道 |
-| <Cmd name="language" /> | 這個伺服器要用的語言，有廣東話 | 管理伺服器 |
-| [<Cmd name="settings" />](./utility.mdx#伺服器設定) | 這個伺服器開了哪些功能、哪些需要處理 | 管理伺服器 |
+| [<Cmd name="language" />](./utility.mdx#語言) | 設定機器龍在這個伺服器使用的語言，也支援廣東話 | 管理伺服器 |
+| [<Cmd name="settings" />](./utility.mdx#伺服器設定) | 查看已啟用的功能和機器龍缺少的權限 | 管理伺服器 |
 
 ## 活動
 
 | 指令 | 說明 | 到處可用 |
 | ---- | ---- | -------- |
-| [<Cmd name="poll" />](./poll.mdx) | 可設定匿名、開票和身分組權重的投票 | ✅ |
-| [<Cmd name="giveaway" />](./giveaway.mdx) | 建立、重發或提前結束抽獎 | |
+| [<Cmd name="poll" />](./poll.mdx) | 發起投票、設定匿名或匯出結果 | ✅ |
+| [<Cmd name="giveaway" />](./giveaway.mdx) | 辦抽獎或提前開獎，預設需要「管理伺服器」權限 | 僅限伺服器 |
 
 ## 遊戲
 
 | 指令 | 說明 | 到處可用 |
 | ---- | ---- | -------- |
-| <Cmd name="1a2b" /> | 1A2B 猜數字小遊戲 | ✅ |
-| [<Cmd name="adventure" />](./adventure.mdx) | 出海打頭目，一個人或兩個人 | |
-| [<Cmd name="expedition" />](./adventure.mdx#每週遠征) | 每週三關的遠征 | |
-| [<Cmd name="logbook" />](./adventure.mdx#伺服器航海日誌) | 伺服器本週的航程 | |
-| [<Cmd name="adventure-record" />](./adventure.mdx#戰績和成就) | 自己的冒險戰績、成就和稱號 | |
+| [<Cmd name="1a2b" />](./utility.mdx#娛樂) | 1A2B 猜數字小遊戲 | ✅ |
 | [<Cmd name="lol" />](./lol.mdx) | 英雄聯盟戰績查詢 | |
-| <Cmd name="minecraft" /> | 查詢 Minecraft 玩家／伺服器 | ✅ |
+| [<Cmd name="minecraft" />](./utility.mdx#查詢) | 查詢 Minecraft 玩家／伺服器 | ✅ |
+| [<Cmd name="adventure" />](./adventure.mdx) | 自己出海，或揪一位朋友一起打頭目 | |
+| [<Cmd name="expedition" />](./adventure.mdx#每週遠征) | 看本週的三關，選好隊友再挑戰 | |
+| [<Cmd name="adventure-record" />](./adventure.mdx#戰績和成就) | 看自己的戰績和最接近的目標 | |
+| [<Cmd name="achievements" />](./adventure.mdx#成就) | 查成就條件和進度，也能看跟隊友一起贏了幾天 | |
+| [<Cmd name="titles" />](./adventure.mdx#稱號) | 預覽、更換或隱藏稱號 | |
+| [<Cmd name="logbook" />](./adventure.mdx#伺服器航海日誌) | 看伺服器本週的共同目標和首次擊退紀錄 | |
 
 ## 實用工具
 
-詳細說明在 [實用小工具](./utility.mdx)。
+[實用小工具](./utility.mdx)裡有各個指令的用法
 
 | 指令 | 說明 | 到處可用 |
 | ---- | ---- | -------- |
-| <Cmd name="status" /> | 機器人狀態 | ✅ |
-| <Cmd name="guild" /> | 伺服器資訊 | |
-| <Cmd name="avatar" /> | 取得使用者頭貼 | ✅ |
-| <Cmd name="banner" /> | 取得使用者旗幟 | ✅ |
-| <Cmd name="quote" /> | 把訊息做成名言圖片 | |
-| <Cmd name="pick" /> | 幫你選一個答案 | ✅ |
-| <Cmd name="random" /> | 隨機抽數字或語音頻道成員 | ✅ |
-| <Cmd name="bullshit" /> | 道歉文、情書唬爛產生器 | ✅ |
-| <Cmd name="feedback" /> | 回報問題或提供建議 | ✅ |
-| <Cmd name="delete-data" /> | 刪除你的帳號綁定、遊戲資料和舊時代資料 | ✅ |
-| <Cmd name="help" /> | 依類別列出指令和以前的功能去向 | ✅ |
+| [<Cmd name="status" />](./utility.mdx#查詢) | 機器人狀態 | ✅ |
+| [<Cmd name="guild" />](./utility.mdx#查詢) | 伺服器資訊 | |
+| [<Cmd name="avatar" />](./utility.mdx#查詢) | 查看自己或其他成員的頭貼 | ✅ |
+| [<Cmd name="banner" />](./utility.mdx#查詢) | 查看個人檔案橫幅 | ✅ |
+| [<Cmd name="quote" />](./utility.mdx#圖片卡片) | 把訊息做成名言圖片 | |
+| [<Cmd name="pick" />](./utility.mdx#娛樂) | 幫你選一個答案 | ✅ |
+| [<Cmd name="random" />](./utility.mdx#娛樂) | 抽數字或從語音頻道抽人 | 只有抽數字 |
+| [<Cmd name="bullshit" />](./utility.mdx#娛樂) | 道歉文、情書唬爛產生器 | ✅ |
+| [<Cmd name="feedback" />](./utility.mdx#回報問題) | 回報問題或提供建議 | ✅ |
+| [<Cmd name="delete-data" />](./utility.mdx#刪除資料) | 移除帳號綁定、遊戲和舊版資料 | ✅ |
+| [<Cmd name="help" />](./utility.mdx#幫助) | 查指令和舊功能的替代用法 | ✅ |
 
 ## 圖片與趣味
 
 | 指令 | 說明 | 到處可用 |
 | ---- | ---- | -------- |
-| <Cmd name="fortune" /> | 取得今天的籤詩卡片 | ✅ |
-| <Cmd name="compat" /> | 產生兩人的相性卡片 | ✅ |
-| <Cmd name="fake" /> | 把文字做成新聞、聊天室、搜尋或獎狀風格的圖片 | ✅ |
+| [<Cmd name="fortune" />](./utility.mdx#圖片卡片) | 取得今天的籤詩卡片 | ✅ |
+| [<Cmd name="compat" />](./utility.mdx#圖片卡片) | 產生兩人的相性卡片 | ✅ |
+| [<Cmd name="fake" />](./utility.mdx#圖片卡片) | 把文字做成新聞、聊天室、搜尋或獎狀風格的圖片 | ✅ |

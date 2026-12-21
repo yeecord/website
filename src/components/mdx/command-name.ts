@@ -1,7 +1,7 @@
 import type { Locale } from "~/i18n";
 import { SLASH_NAMES } from "./slash-names";
 
-// The docs page for /auto-roles has the slug auto-role
+// Discord registers /auto-role, but the localization table uses auto-roles.
 const ALIASES: Record<string, string> = { "auto-role": "auto-roles" };
 
 function lookup(path: string, locale: Locale) {
@@ -31,11 +31,18 @@ export function optionName(command: string, option: string, locale: Locale) {
   const parts = command.split(" ");
 
   for (let length = parts.length; length > 0; length--) {
-    const name = lookup(`${parts.slice(0, length).join(" ")} ${option}`, locale);
+    const name = lookup(
+      `${parts.slice(0, length).join(" ")} ${option}`,
+      locale,
+    );
 
     if (name) {
       return name;
     }
+  }
+
+  if (parts[0] === "poll" || parts[0] === "giveaway") {
+    return lookup(`event ${option}`, locale) ?? option;
   }
 
   return option;
