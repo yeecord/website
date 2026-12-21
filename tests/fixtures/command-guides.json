@@ -96,7 +96,9 @@
       "/giveaway /抽獎",
       "/抽獎 建立 獲獎人數 3 標題 Nitro 抽獎 結束時間 7d",
       "/抽獎 結束抽獎 抽獎活動 Nitro 抽獎",
-      "原本的得獎者都會留在名單上"
+      "原本的得獎者都會留在名單上",
+      "開獎前都能按「重新參加」",
+      "按「退出抽獎」"
     ]
   },
   "zh-tw/docs/commands/lock-channel": {
@@ -134,12 +136,18 @@
     "samples": [
       "/role-menu /建立身分組選單",
       "/建立身分組選單",
-      "最多 3,500 字"
+      "最多 3,500 字",
+      "選錯了就按「復原」",
+      "直接在原本的選單改選"
     ]
   },
   "zh-tw/docs/templates": {
     "preview": "## [範本](https://yeecord.com/zh-tw/docs/templates)\n在歡迎訊息裡標註新成員、顯示人數，或用房主的暱稱替語音頻道取名",
-    "samples": ["每個範本最多 50 個變數"]
+    "samples": [
+      "每個範本最多 50 個變數",
+      "範例會顯示你的名字",
+      "展開「Discord 帳號」"
+    ]
   },
   "zh-cn/docs/commands/auto-channels": {
     "preview": "## [动态语音频道](https://yeecord.com/zh-cn/docs/commands/auto-channels)\n有人进入语音大厅，机器龙就会帮他开一个房间，最后一个人离开后自动删除",
@@ -206,7 +214,9 @@
       "/giveaway /抽奖",
       "/抽奖 创建 获奖人数 3 标题 Nitro 抽奖 结束时间 7d",
       "/抽奖 结束抽奖 抽奖活动 Nitro 抽奖",
-      "原来的中奖者都会留在名单上"
+      "原来的中奖者都会留在名单上",
+      "开奖前都能点“重新参加”",
+      "点“退出抽奖”"
     ]
   },
   "zh-cn/docs/commands/lock-channel": {
@@ -244,12 +254,18 @@
     "samples": [
       "/role-menu /创建身份组菜单",
       "/创建身份组菜单",
-      "最多 3,500 字"
+      "最多 3,500 字",
+      "选错了就点“撤销”",
+      "直接在原菜单里改选"
     ]
   },
   "zh-cn/docs/templates": {
     "preview": "## [模板](https://yeecord.com/zh-cn/docs/templates)\n在欢迎消息里提及新成员、显示人数，或用房主的昵称给语音频道取名",
-    "samples": ["每个模板最多 50 个变量"]
+    "samples": [
+      "每个模板最多 50 个变量",
+      "示例会显示你的名字",
+      "展开“Discord 账号”"
+    ]
   },
   "en/docs/commands/auto-channels": {
     "preview": "## [動態語音頻道](https://yeecord.com/en/docs/commands/auto-channels)\n有人進語音大廳，機器龍就會幫他開一間房，最後一個人離開後自動刪除",

@@ -1,5 +1,10 @@
 import { Gift, Hash, SmilePlus } from "lucide-react";
-import { Fragment, isValidElement, type ReactNode } from "react";
+import {
+  Fragment,
+  isValidElement,
+  type MouseEventHandler,
+  type ReactNode,
+} from "react";
 import {
   AlertCircleIcon,
   DownloadIcon,
@@ -23,18 +28,24 @@ export {
 // Discord's panels carry no hairline border; they separate by sitting darker than what
 // is behind them. Every demo shares this shell so none of them drifts back to a card.
 export function DiscordSurface({
+  label,
   channel,
   topic,
   className,
   children,
 }: {
+  label?: string;
   channel?: string;
   topic?: string;
   className?: string;
   children: ReactNode;
 }) {
   return (
-    <div className="not-prose my-4 overflow-hidden rounded-xl border border-black/40 bg-discord-bg font-discord text-discord-text shadow-lg">
+    <div
+      role={label ? "group" : undefined}
+      aria-label={label}
+      className="not-prose my-4 overflow-hidden rounded-xl border border-black/40 bg-discord-bg font-discord text-discord-text shadow-lg"
+    >
       {channel ? (
         <div className="flex items-center gap-2 border-b border-black/30 px-4 py-2.5 text-sm">
           <Hash className="size-4 shrink-0 text-discord-muted" />
@@ -143,6 +154,7 @@ export interface CommandUse {
 export interface EphemeralNote {
   note: string;
   dismiss: string;
+  onDismiss?: () => void;
 }
 
 /// The APP tag after a bot's name, in Discord's chat-scaled size.
@@ -222,9 +234,17 @@ export function DiscordMessage({
             <EyeIcon className="mr-1 inline size-4 align-text-bottom" />
             {ephemeral.note}
             <span aria-hidden> • </span>
-            <span className="cursor-pointer text-discord-link hover:underline">
-              {ephemeral.dismiss}
-            </span>
+            {ephemeral.onDismiss ? (
+              <button
+                type="button"
+                onClick={ephemeral.onDismiss}
+                className="cursor-pointer rounded-sm text-discord-link hover:underline focus-visible:outline-2"
+              >
+                {ephemeral.dismiss}
+              </button>
+            ) : (
+              <span className="text-discord-link">{ephemeral.dismiss}</span>
+            )}
           </p>
         ) : null}
       </div>
@@ -538,6 +558,7 @@ export function DiscordButton({
   disabled,
   loading,
   pressed,
+  selected,
   onClick,
   className,
   children,
@@ -551,7 +572,8 @@ export function DiscordButton({
   loading?: boolean;
   /** Holds the pressed look, for a demo that shows where a click lands. */
   pressed?: boolean;
-  onClick?: () => void;
+  selected?: boolean;
+  onClick?: MouseEventHandler<HTMLButtonElement>;
   className?: string;
   children?: ReactNode;
 }) {
@@ -587,7 +609,12 @@ export function DiscordButton({
   }
 
   return (
-    <button type="button" {...look} onClick={disabled ? undefined : onClick}>
+    <button
+      type="button"
+      {...look}
+      aria-pressed={selected}
+      onClick={disabled ? undefined : onClick}
+    >
       {content}
     </button>
   );

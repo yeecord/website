@@ -1,0 +1,55 @@
+import { deepStrictEqual, ok } from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { test } from "node:test";
+
+interface Example {
+  label: string;
+  buttons: string[];
+  text: string[];
+}
+
+const examples: Record<string, Record<string, Example>> = JSON.parse(
+  readFileSync("tests/fixtures/member-demos.json", "utf8"),
+);
+
+function checkDemo(path: string, expected: Example) {
+  const source = readFileSync(path, "utf8").replaceAll("<!-- -->", "");
+  const start = source.indexOf(
+    'role="group" aria-label="' + expected.label + '"',
+  );
+  const end = source.indexOf('aria-live="polite" aria-atomic="true"', start);
+
+  ok(start >= 0 && end > start, expected.label);
+
+  const demo = source.slice(start, end);
+  const buttons = Array.from(
+    demo.matchAll(/<button\b[^>]*>(.*?)<\/button>/gs),
+    ([, content]) =>
+      content
+        .replaceAll(/<[^>]+>/g, "")
+        .replaceAll(/\s+/g, " ")
+        .trim(),
+  );
+
+  deepStrictEqual(buttons, expected.buttons);
+  for (const text of expected.text) {
+    ok(demo.includes(text), text);
+  }
+}
+
+for (const [locale, demos] of Object.entries(examples)) {
+  const root = locale === "zh-tw" ? "" : "/" + locale;
+
+  for (const [command, expected] of Object.entries(demos)) {
+    test(
+      locale + " " + command + " controls on the home page and in the guide",
+      () => {
+        checkDemo("dist/public" + root + "/index.html", expected);
+        checkDemo(
+          "dist/public/" + locale + "/docs/commands/" + command + "/index.html",
+          expected,
+        );
+      },
+    );
+  }
+}
