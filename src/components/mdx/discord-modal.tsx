@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { type ReactNode, useId } from "react";
 import { BotAvatar, DiscordButton } from "~/components/mdx/discord";
 import {
   AlertTriangleIcon,
@@ -213,56 +213,67 @@ export interface ChoiceOption {
 
 function Choice({
   checked,
-  mark,
+  disabled,
   option,
-  strong,
+  radioGroup,
+  required,
   onPick,
 }: {
   checked: boolean;
-  mark: ReactNode;
+  disabled?: boolean;
   option: ChoiceOption;
-  /** Checkbox labels use the strong text colour, radio labels the normal one. */
-  strong?: boolean;
+  radioGroup?: string;
+  required?: boolean;
   onPick?: () => void;
 }) {
+  const Row = onPick ? "label" : "div";
+
   return (
-    <div
-      role={onPick ? "button" : undefined}
-      aria-pressed={onPick ? checked : undefined}
-      tabIndex={onPick ? 0 : undefined}
-      onClick={onPick}
-      onKeyDown={
-        onPick
-          ? (event) => {
-              if (event.key === "Enter" || event.key === " ") {
-                event.preventDefault();
-                onPick();
-              }
-            }
-          : undefined
-      }
+    <Row
       className={cn(
-        "group flex items-start gap-3 rounded-lg",
-        onPick && "cursor-pointer",
+        "group relative -mx-1.5 flex items-start gap-3 rounded-lg p-1.5 has-focus-visible:outline-2 has-focus-visible:outline-discord-strong",
+        disabled && "opacity-50",
       )}
     >
-      {mark}
-      <div className="min-w-0">
-        <p
+      {onPick ? (
+        <input
+          type={radioGroup ? "radio" : "checkbox"}
+          name={radioGroup}
+          value={option.value}
+          checked={checked}
+          required={required}
+          disabled={disabled}
+          onChange={onPick}
+          onKeyDown={(event) => {
+            if (event.key === "Enter" && !event.repeat) {
+              event.preventDefault();
+              event.currentTarget.click();
+            }
+          }}
+          className="absolute inset-0 size-full cursor-pointer opacity-0 disabled:cursor-not-allowed"
+        />
+      ) : null}
+      {radioGroup ? (
+        <RadioMark checked={checked} />
+      ) : (
+        <CheckboxMark checked={checked} />
+      )}
+      <span className="min-w-0">
+        <span
           className={cn(
-            "m-0 text-base leading-5",
-            strong ? "text-discord-strong" : "text-discord-text",
+            "block text-base leading-5",
+            radioGroup ? "text-discord-text" : "text-discord-strong",
           )}
         >
           {option.label}
-        </p>
+        </span>
         {option.description ? (
-          <p className="m-0 mt-1 text-sm leading-[18px] text-discord-subtle">
+          <span className="mt-1 block text-sm leading-[18px] text-discord-subtle">
             {option.description}
-          </p>
+          </span>
         ) : null}
-      </div>
-    </div>
+      </span>
+    </Row>
   );
 }
 
@@ -287,40 +298,54 @@ function RadioMark({ checked }: { checked: boolean }) {
 }
 
 export function DiscordRadioGroup({
+  label,
+  required,
   options,
   value,
   clear,
   onChange,
 }: {
+  label: string;
+  required?: boolean;
   options: ChoiceOption[];
   value?: string;
   /** The clear button's label, shown when the group is optional and has a pick. */
   clear?: string;
   onChange?: (value: string | undefined) => void;
 }) {
+  const name = useId();
+
   return (
-    <div className="pt-2 pb-1">
-      <div className="flex flex-col gap-4">
-        {options.map((option) => (
-          <Choice
-            key={option.value}
-            option={option}
-            checked={option.value === value}
-            mark={<RadioMark checked={option.value === value} />}
-            onPick={onChange ? () => onChange(option.value) : undefined}
-          />
-        ))}
-      </div>
-      {clear && value ? (
-        <div className="mt-1 flex justify-end">
-          <DiscordButton
-            onClick={onChange ? () => onChange(undefined) : undefined}
-          >
-            {clear}
-          </DiscordButton>
+    <DiscordLabel label={label} required={required}>
+      <div>
+        <div
+          role={onChange ? "radiogroup" : undefined}
+          aria-label={onChange ? label : undefined}
+          aria-required={onChange ? required : undefined}
+          className="flex flex-col gap-1"
+        >
+          {options.map((option) => (
+            <Choice
+              key={option.value}
+              option={option}
+              checked={option.value === value}
+              radioGroup={name}
+              required={required}
+              onPick={onChange ? () => onChange(option.value) : undefined}
+            />
+          ))}
         </div>
-      ) : null}
-    </div>
+        {clear && value ? (
+          <div className="mt-1 flex justify-end">
+            <DiscordButton
+              onClick={onChange ? () => onChange(undefined) : undefined}
+            >
+              {clear}
+            </DiscordButton>
+          </div>
+        ) : null}
+      </div>
+    </DiscordLabel>
   );
 }
 
@@ -336,40 +361,34 @@ export function DiscordCheckboxGroup({
   onChange?: (values: string[]) => void;
 }) {
   return (
-    <div className="flex flex-col gap-4 pt-2 pb-1">
+    <div className="flex flex-col gap-1">
       {options.map((option) => {
         const checked = values.includes(option.value);
         const blocked = !checked && values.length >= max;
 
         return (
-          <div
+          <Choice
             key={option.value}
-            className={blocked ? "opacity-50" : undefined}
-          >
-            <Choice
-              strong
-              option={option}
-              checked={checked}
-              mark={<CheckboxMark checked={checked} />}
-              onPick={
-                onChange && !blocked
-                  ? () =>
-                      onChange(
-                        checked
-                          ? values.filter((item) => item !== option.value)
-                          : [...values, option.value],
-                      )
-                  : undefined
-              }
-            />
-          </div>
+            option={option}
+            checked={checked}
+            disabled={blocked}
+            onPick={
+              onChange
+                ? () =>
+                    onChange(
+                      checked
+                        ? values.filter((item) => item !== option.value)
+                        : [...values, option.value],
+                    )
+                : undefined
+            }
+          />
         );
       })}
     </div>
   );
 }
 
-/// A lone Checkbox, which takes its text from the Label around it and draws no Label itself.
 export function DiscordCheckbox({
   checked = false,
   onChange,
@@ -380,10 +399,8 @@ export function DiscordCheckbox({
 }) {
   return (
     <Choice
-      strong
       option={option}
       checked={checked}
-      mark={<CheckboxMark checked={checked} />}
       onPick={onChange ? () => onChange(!checked) : undefined}
     />
   );
