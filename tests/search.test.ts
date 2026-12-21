@@ -1,11 +1,17 @@
-import { deepStrictEqual, ok, strictEqual } from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import {
+  deepStrictEqual,
+  doesNotMatch,
+  ok,
+  strictEqual,
+} from "node:assert/strict";
+import { globSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import type {
   SearchResultRecord,
   SearchResultItem,
 } from "fumadocs-core/search/client";
 import { localeCodes } from "../src/i18n/locales";
+import { markdownLinks } from "../src/markdown";
 import { searchIndexPath } from "../src/search-index";
 import { searchItems } from "../src/search-results";
 
@@ -48,6 +54,61 @@ for (const locale of localeCodes) {
     );
   });
 }
+
+const copied: Record<string, string[]> = JSON.parse(
+  readFileSync("tests/fixtures/copied-markdown.json", "utf8"),
+);
+
+for (const [path, fragments] of Object.entries(copied)) {
+  test(`copied Markdown for ${path}`, () => {
+    const markdown = readFileSync(`dist/public/${path}.md`, "utf8");
+
+    for (const fragment of fragments) {
+      ok(markdown.includes(fragment), fragment);
+    }
+  });
+}
+
+test("copying docs keeps commands, links and warnings free of component markup", () => {
+  const files = globSync("dist/public/*/docs/**/*.md");
+
+  ok(files.length > 0);
+
+  for (const file of files) {
+    const text = readFileSync(file, "utf8");
+
+    doesNotMatch(
+      text,
+      /<\/?[A-Z][\w.]*(?:\s|\/?>)|\]\((?:\.{1,2}\/|\/|#)|^#{1,6} .*\[#.*\]$/m,
+      file,
+    );
+  }
+});
+
+test("copying Markdown changes link destinations but leaves code examples alone", () => {
+  const text = [
+    "[準備](./poll.mdx#發起投票) [範例](#範例)",
+    "![操作畫面](/images/poll.png)",
+    "[Discord](https://discord.com) [CDN](//cdn.example.org/file)",
+    "`[示範](./poll.mdx)`",
+    "",
+    "```md",
+    "[示範](../example.mdx)",
+    "```",
+    "",
+    "[intro]: ../index.mdx",
+  ];
+
+  strictEqual(
+    markdownLinks(text.join("\n"), (href) => `<${href}>`),
+    [
+      "[準備](<./poll.mdx#發起投票>) [範例](<#範例>)",
+      "![操作畫面](</images/poll.png>)",
+      ...text.slice(2, -1),
+      "[intro]: <../index.mdx>",
+    ].join("\n"),
+  );
+});
 
 function record(
   url: string,

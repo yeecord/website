@@ -16,7 +16,7 @@ export function commandText(name: string, locale: Locale) {
 
 export function createCmd(locale: Locale) {
   return function Cmd({ name }: { name: string }) {
-    if (asMarkdown() === "search") {
+    if (asMarkdown()) {
       return commandText(name, locale);
     }
 

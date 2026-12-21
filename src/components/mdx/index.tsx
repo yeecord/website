@@ -38,6 +38,7 @@ import { FormBuilderDemo, FormFlowDemo } from "~/components/mdx/form-flow";
 import { LinkButton } from "~/components/mdx/LinkButton";
 import type { Locale } from "~/i18n";
 import { commandText } from "./cmd";
+import { optionName } from "./command-name";
 import { SlashCommandTour } from "~/components/mdx/slash-tour";
 
 export * from "./Adsense";
@@ -84,12 +85,29 @@ export const mdxComponents = {
 export function localeMdxComponents(locale: Locale) {
   return {
     AutoChannelsDemo: () => <AutoChannelsDemo locale={locale} />,
-    Card: (props: ComponentProps<typeof defaultMdxComponents.Card>) => {
-      if (asMarkdown() === "search") {
+    Callout: (props: ComponentProps<typeof defaultMdxComponents.Callout>) => {
+      if (asMarkdown()) {
         return (
-          <>
-            {props.title} {props.description}
-          </>
+          <blockquote>
+            {props.title && (
+              <p>
+                <strong>{props.title}</strong>
+              </p>
+            )}
+            {props.children}
+          </blockquote>
+        );
+      }
+
+      return <defaultMdxComponents.Callout {...props} />;
+    },
+    Card: (props: ComponentProps<typeof defaultMdxComponents.Card>) => {
+      if (asMarkdown()) {
+        return (
+          <p>
+            <a href={props.href}>{props.title}</a> {props.description}
+            {props.children}
+          </p>
         );
       }
 
@@ -97,7 +115,27 @@ export function localeMdxComponents(locale: Locale) {
     },
     ChannelPermissionDemo: (
       props: ComponentProps<typeof ChannelPermissionDemo>,
-    ) => <ChannelPermissionDemo locale={locale} {...props} />,
+    ) => {
+      if (asMarkdown()) {
+        return (
+          <>
+            {props.title}
+            {props.permissions && (
+              <ul>
+                {props.permissions.map(({ name, enabled }) => (
+                  <li key={name}>
+                    {enabled ? "✅" : "❌"} {name}
+                  </li>
+                ))}
+              </ul>
+            )}
+            {props.caption}
+          </>
+        );
+      }
+
+      return <ChannelPermissionDemo locale={locale} {...props} />;
+    },
     CommandPermissionsDemo: () => <CommandPermissionsDemo locale={locale} />,
     FormBuilderDemo: () => <FormBuilderDemo locale={locale} />,
     FormFlowDemo: () => <FormFlowDemo locale={locale} />,
@@ -107,10 +145,27 @@ export function localeMdxComponents(locale: Locale) {
     RoleMenuDemo: () => <RoleMenuDemo locale={locale} />,
     RoleOrderDemo: () => <RoleOrderDemo locale={locale} />,
     SlashCommand: (props: ComponentProps<typeof SlashCommand>) => {
-      if (asMarkdown() === "search") {
+      const target = asMarkdown();
+
+      if (target) {
         return (
           <>
-            {commandText(props.name, locale)} {props.description}
+            {commandText(props.name, locale)}
+            {target === "markdown" &&
+              props.options?.map((option) => (
+                <span key={option.name}>
+                  {" "}
+                  <code>
+                    {optionName(props.name, option.name, locale)}
+                    {option.value
+                      ? ` ${option.value}`
+                      : option.required
+                        ? ""
+                        : "?"}
+                  </code>
+                </span>
+              ))}{" "}
+            {props.description}
           </>
         );
       }
