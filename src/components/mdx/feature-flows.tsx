@@ -111,6 +111,7 @@ const T = {
       bonusNotice: "恭喜 {winner} 在補抽時抽中「{title}」",
       host: "由 {creator} 發起",
       date: "10月26日 21:30",
+      early: "剛剛",
       relative: "7 天後",
       entries: "3 個名額",
       join: "參加抽獎",
@@ -215,6 +216,7 @@ const T = {
       bonusNotice: "恭喜 {winner} 在补抽时抽中“{title}”",
       host: "由 {creator} 发起",
       date: "10月26日 21:30",
+      early: "刚刚",
       relative: "7 天后",
       entries: "3 个名额",
       join: "参加抽奖",
@@ -553,14 +555,16 @@ type GiveawayReceipt =
 export function GiveawayFlowDemo({ locale = "zh-tw", time }: DemoProps) {
   const t = localized(T, locale).giveaway;
   const chat = chatCopy(locale, time);
-  const [step, setStep] = useState(0);
+  const [draw, setDraw] = useState<"open" | "early" | "scheduled">("open");
   const [entered, setEntered] = useState(false);
   const [extra, setExtra] = useState(0);
   const [sentAgain, setSentAgain] = useState(false);
   const [page, setPage] = useState(0);
-  const { receipt, setReceipt, show, dismiss } = useReceipt<GiveawayReceipt>();
+  const { receipt, setReceipt, show, restoreFocus, dismiss } =
+    useReceipt<GiveawayReceipt>();
   const count = entered ? 49 : 48;
-  const ended = step === 1;
+  const ended = draw !== "open";
+  const drawnAt = draw === "early" ? t.early : t.date;
   const relative = <Timestamp>{t.relative}</Timestamp>;
   const channel = <Mention>#{t.channel}</Mention>;
   const creator = (
@@ -595,12 +599,12 @@ export function GiveawayFlowDemo({ locale = "zh-tw", time }: DemoProps) {
     </DiscordText>
   );
 
-  function pick(next: number) {
-    if (next === step) {
+  function pick(next: typeof draw) {
+    if (next === draw) {
       return;
     }
     setReceipt(null);
-    setStep(next);
+    setDraw(next);
     setExtra(0);
     setSentAgain(false);
   }
@@ -666,6 +670,7 @@ export function GiveawayFlowDemo({ locale = "zh-tw", time }: DemoProps) {
       emoji="party_popper"
       onClick={(event) => {
         if (receipt === "open") {
+          restoreFocus();
           setEntered(true);
           setReceipt("joined");
         } else {
@@ -693,7 +698,7 @@ export function GiveawayFlowDemo({ locale = "zh-tw", time }: DemoProps) {
             count,
             time: (
               <span className="whitespace-nowrap">
-                <Timestamp>{t.date}</Timestamp>
+                <Timestamp>{drawnAt}</Timestamp>
               </span>
             ),
           }}
@@ -785,7 +790,7 @@ export function GiveawayFlowDemo({ locale = "zh-tw", time }: DemoProps) {
                   if (bonus) {
                     setExtra(extra + 1);
                   } else {
-                    pick(1);
+                    pick("early");
                   }
                 }}
               >
@@ -843,7 +848,11 @@ export function GiveawayFlowDemo({ locale = "zh-tw", time }: DemoProps) {
 
   return (
     <InteractiveDemo label={t.label}>
-      <StepDots labels={t.steps} step={step} onPick={pick} />
+      <StepDots
+        labels={t.steps}
+        step={ended ? 1 : 0}
+        onPick={(index) => pick(index === 0 ? "open" : "scheduled")}
+      />
       {sentAgain ? (
         <DiscordMessage
           time={chat.time}
@@ -934,7 +943,7 @@ export function GiveawayFlowDemo({ locale = "zh-tw", time }: DemoProps) {
       </div>
       {ended ? (
         <MessageEnter key={extra} className="mt-4">
-          <DiscordMessage time={t.date}>
+          <DiscordMessage time={drawnAt}>
             <DiscordText className="text-pretty [word-break:keep-all]">
               <p>
                 <AppEmoji name="party_popper" />{" "}
