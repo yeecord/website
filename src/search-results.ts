@@ -145,15 +145,29 @@ function pageRank(
     return 1;
   }
 
+  let rank = 5;
+
   for (const item of items) {
     const rows = item.type === "table" ? item.rows : [item];
 
-    if (rows.some((row) => row.content.toLowerCase().includes(term))) {
-      return page.url.includes("/docs") ? 2 : 3;
+    for (const row of rows) {
+      if (!row.content.toLowerCase().includes(term)) {
+        continue;
+      }
+
+      if (!page.url.includes("/docs")) {
+        return 4;
+      }
+
+      if (row.type === "heading" || row.url === page.url) {
+        return 2;
+      }
+
+      rank = 3;
     }
   }
 
-  return 4;
+  return rank;
 }
 
 export function searchItems({ query, items }: SearchResult) {

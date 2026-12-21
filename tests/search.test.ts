@@ -38,7 +38,7 @@ for (const locale of localeCodes) {
         locale,
         url,
         type,
-        content,
+        content: content.match(/^`[^`]+`(?:（`[^`]+`）)?/)?.[0],
       }));
 
     strictEqual(commands.length, 1);
@@ -156,5 +156,29 @@ test("questions containing a guide title find that guide before incidental menti
 
     ok(first.type !== "table");
     strictEqual(first.url, expected);
+  }
+});
+
+test("a heading or introduction leads readers to instructions before cross-references", () => {
+  const guide = record("/zh-tw/docs/basics", "Discord 新手入門");
+  const headings: SearchResultRecord = {
+    ...record(guide.url + "#頻道權限", "頻道權限怎麼設？", 2),
+    type: "heading",
+  };
+  const items = [
+    archive,
+    record(archive.url, "機器人權限和頻道權限", 0),
+    poll,
+    record(poll.url + "#設定", "請參考機器人權限和頻道權限的教學", 6),
+    guide,
+    record(guide.url, "先檢查機器人權限", 0),
+    headings,
+  ];
+
+  for (const query of ["頻道權限", "機器人權限"]) {
+    const result = searchItems({ query, items });
+
+    strictEqual(result[0]?.id, guide.id);
+    strictEqual(result.length, items.length);
   }
 });

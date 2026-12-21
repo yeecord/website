@@ -115,7 +115,11 @@ export default function DefaultSearchDialog(props: SharedProps) {
   });
 
   return (
-    <SearchDialog {...search} {...props}>
+    <SearchDialog
+      {...search}
+      {...props}
+      error={search.isLoading ? undefined : search.error}
+    >
       <SearchDialogOverlay />
       <SearchContent />
     </SearchDialog>

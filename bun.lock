@@ -41,6 +41,9 @@
       },
     },
   },
+  "patchedDependencies": {
+    "fumadocs-core@17.0.1": "patches/fumadocs-core@17.0.1.patch",
+  },
   "packages": {
     "@babel/runtime": ["@babel/runtime@8.1.5", "", {}, "sha512-XR0q8unX25uRjgbf0N34x/Tn8KCOkRnipHql9RNQZZ9pAgkmrps/C/sdnKPeNj9jIXQjE/cwQOBXRXB8b/LtRA=="],
 
