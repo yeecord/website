@@ -1,0 +1,6 @@
+<div role="radiogroup" aria-label="結果" aria-required="true">
+<input type="radio" required="" name="{group}" value="yes"/>
+<input type="radio" required="" name="{group}" value="no"/>
+<input type="checkbox" checked="" value="required"/>
+<input type="checkbox" checked="" value="am"/>
+<input type="checkbox" disabled="" value="pm"/>

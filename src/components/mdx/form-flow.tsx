@@ -16,7 +16,6 @@ import {
   Mention,
 } from "~/components/mdx/discord";
 import {
-  DiscordLabel,
   DiscordModal,
   DiscordRadioGroup,
   DiscordTextFields,
@@ -66,12 +65,16 @@ export function FormFlowDemo({ locale = "zh-tw", time }: DemoProps) {
   const reviewer = <Mention>{t.reviewer}</Mention>;
   const ready = answers.every(({ answer }) => answer.trim().length > 0);
 
-  function navigate(index: number) {
-    setDenied(false);
-    setClaimed(false);
+  function cancelReview() {
     setStatus("open");
     setNote("");
     setResult(undefined);
+  }
+
+  function navigate(index: number) {
+    setDenied(false);
+    setClaimed(false);
+    cancelReview();
     if (index === 0 || !ready) {
       setAnswers(t.answers);
     }
@@ -168,21 +171,21 @@ export function FormFlowDemo({ locale = "zh-tw", time }: DemoProps) {
           warning={t.caption}
           cancel={t.cancel}
           submit={t.submit}
-          onCancel={() => setStatus("open")}
+          onCancel={cancelReview}
           onSubmit={() => setStatus("closed")}
           submitDisabled={!result}
           className="mx-auto"
         >
-          <DiscordLabel label={t.result} required>
-            <DiscordRadioGroup
-              options={[
-                { label: t.pass, value: "yes" },
-                { label: t.reject, value: "no" },
-              ]}
-              value={result}
-              onChange={setResult}
-            />
-          </DiscordLabel>
+          <DiscordRadioGroup
+            label={t.result}
+            required
+            options={[
+              { label: t.pass, value: "yes" },
+              { label: t.reject, value: "no" },
+            ]}
+            value={result}
+            onChange={setResult}
+          />
           <DiscordTextFields
             fields={[{ label: t.reason, paragraph: true, value: note }]}
             edit={{ maxLength: 1000, onChange: (_, value) => setNote(value) }}
