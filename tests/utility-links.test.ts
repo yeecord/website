@@ -10,10 +10,6 @@ for (const [locale, commands] of Object.entries(shortcuts)) {
   test(`command shortcuts in ${locale}`, () => {
     const base = `/${locale}/docs/commands`;
     const overview = readFileSync(`dist/public${base}/index.html`, "utf8");
-    const utility = readFileSync(
-      `dist/public${base}/utility/index.html`,
-      "utf8",
-    );
     const links = new Map<string, string>();
 
     for (const [, href, label] of overview.matchAll(
@@ -22,9 +18,20 @@ for (const [locale, commands] of Object.entries(shortcuts)) {
       links.set(label.replaceAll("<!-- -->", ""), decodeURIComponent(href));
     }
 
-    for (const [command, id] of Object.entries(commands)) {
-      strictEqual(links.get(command), `${base}/utility#${id}`, command);
-      ok(utility.includes(` id="${id}"`), id);
+    const pages = new Map<string, string>();
+
+    for (const [command, destination] of Object.entries(commands)) {
+      strictEqual(links.get(command), `${base}/${destination}`, command);
+      const [page, id] = destination.split("#");
+      let html = pages.get(page);
+
+      if (!html) {
+        html = readFileSync(`dist/public${base}/${page}/index.html`, "utf8");
+        pages.set(page, html);
+      }
+      if (id) {
+        ok(html.includes(` id="${id}"`), destination);
+      }
     }
   });
 }
