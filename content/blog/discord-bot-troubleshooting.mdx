@@ -1,81 +1,85 @@
 ---
-title: Discord 音樂機器人沒聲音、錯誤、無法邀請？「5 方法」排解機器人問題！
+title: Discord 機器人沒反應，先從哪裡查？
 authors: [kane]
-description: "你有沒有遇過想要使用 Discord 音樂機器人播放 YouTube 上的音樂時，發現機器人出現錯誤、沒有反應、進去了語音頻道卻沒聲音、按了按鈕之後出現一行紅字？這篇文章將教你五個方法快速的排解這類問題，並且如何跟開發者來回報。"
+description: 邀請時找不到伺服器、打了指令沒反應，或是機器人進了語音頻道卻沒聲音，這幾種情況要查的地方都不一樣。
 tags: ["Discord", "dc", "音樂", "機器人", "錯誤", "沒聲音", "沒反應", "2022"]
 date: 2022-05-07T13:21:30
 image: /blog/discord-bot-troubleshooting/discord-bot-troubleshooting.jpeg
 ---
 
-![discord bot troubleshooting](/blog/discord-bot-troubleshooting/discord-bot-troubleshooting.jpeg)
+同一個指令，在閒聊區可以用，換到社團幹部的頻道就沒反應。這時候就算把機器人踢掉再邀一次，也可能一點用都沒有。
 
-你有沒有遇過想要使用 Discord 音樂機器人播放 YouTube 上的音樂時，發現機器人出現錯誤、沒有反應、進去了語音頻道卻沒聲音、按了按鈕之後出現一行紅字？
+先看你卡在哪一步。
 
-這篇文章將教你五個方法快速的排解這類問題，並且如何跟開發者來回報。
+- [邀請時找不到伺服器，或 Discord 要我驗證信箱](#無法邀請機器人)
+- [看不到指令、按了沒反應，或按鈕下方出現紅字](#機器人沒反應)
+- [機器人進了語音頻道，卻聽不到聲音](#機器人進了語音頻道卻沒聲音)
 
-<Callout title="告知你一下">
-  如果想了解排解音樂機器人 LAG 的問題可以閱讀這篇：[《Discord 音樂機器人「5
-  步驟」解決聽音樂卡頓 LAG 問題》](/blog/fix-music-lag/)
-</Callout>
-
-## Discord 機器人是怎麼運作的？
-
-Discord 上各種五花八門的機器人都是背後有一群開發者們，用愛發電所完成的成品，並且將完成的機器人程式放上一台「託管」的主機，讓他全天運行。
-
-那當然在運行機器人也有可能因為自然災害像是電力、網路中斷，或是開發者寫的代碼有臭蟲而無法執行，那也是要開發者三不五時地去關注自己的機器人是否有正常的在運作。
+如果用的是機器龍，只有 `&play` 或 `&p` 不能點歌，原因是[點歌功能已經停用](/zh-tw/blog/thats-why-i-gave-up-on-music)。
 
 <Adsense />
 
-## 無法邀請機器人
+## 邀請時就卡住了 [#無法邀請機器人]
 
-### 需要驗證 Email
+### 找不到想加的伺服器 [#沒有邀請權限]
 
-如果在授權給機器人介面時出現 `You need to verify your e-mail address in order to add this bot to a server.` 錯誤，
+先看授權畫面顯示的是哪個 Discord 帳號。電腦上的 Discord 跟瀏覽器可以登入不同帳號。
 
-![You need to verify your e-mail address in order to add this bot to a server. Error](/blog/discord-bot-troubleshooting/oauth-error.jpg)
+如果帳號沒錯，請伺服器擁有者或有「管理伺服器」權限的人[把機器人加進來](https://support.discord.com/hc/zh-tw/articles/21334461140375-%E4%BD%BF%E7%94%A8-Discord-%E4%B8%8A%E7%9A%84%E6%87%89%E7%94%A8%E7%A8%8B%E5%BC%8F)。
 
-請先回到 Discord 客戶端，點選左下角使用者設定，確認有設置一個 Email，如果沒有的話可以填入你的 Gmail 帳號，
+### Discord 要我驗證信箱 [#需要驗證-email]
 
-![Discord 使用者設定](/blog/discord-bot-troubleshooting/user-settings.jpg)
+看到下面這個畫面，先到 Discord「使用者設定」確認電子郵件地址，再到信箱裡開啟 Discord 寄來的驗證信。
 
-之後到你的信箱去收一封 Discord 的帳號驗證信，來確認你是 Email 使用者本人，驗證完成後再重新邀請。
+![Discord 在授權畫面要求先驗證電子郵件地址](/blog/discord-bot-troubleshooting/oauth-error.jpg)
+
+沒收到信，可以請 Discord [再寄一封驗證信](https://support.discord.com/hc/zh-tw/articles/213219267-%E9%87%8D%E6%96%B0%E5%82%B3%E9%80%81%E9%A9%97%E8%AD%89%E9%9B%BB%E5%AD%90%E9%83%B5%E4%BB%B6)。驗證完再回來授權。
 
 <Adsense />
-
-### 沒有邀請權限
-
-如果你不是伺服器的擁有者，請先向有管理身分組權限的人取得 `管理伺服器` 權限來邀請機器人，或是也可以請有權限的人來執行。
-
-![管理伺服器 權限](/blog/discord-bot-troubleshooting/manage-server-permission.png)
 
 ## 機器人沒反應
 
-### 權限不足
+### 只有某個頻道不能用 [#權限不足]
 
-請確認在邀請的時候有勾選到正確的權限需求，如果沒有勾選到的話，可以到伺服器設定，選擇機器人名字的身分組，並確認至少有勾選 `檢視頻道`、`發送訊息`、`讀取訊息歷史` 之類的基本權限。
+換到另一個頻道，試試同一個指令。如果換了頻道就好了，請管理員檢查兩個地方。
 
-<Adsense />
+1. 在原本的頻道裡，機器人能不能[看見頻道、傳送訊息](/zh-tw/docs/basics#頻道權限怎麼設)？
+2. 在「伺服器設定 → 整合」裡，這個指令有沒有[限制誰能用、在哪裡用](/zh-tw/docs/permissions)？
 
-![機器人 身分組](/blog/discord-bot-troubleshooting/bot-role.png)
-
-### 按鈕出現紅字
-
-舊版的 Discord 手機版用戶端還沒有支援到像是按鈕、斜線指令等操作，會出現 `Invalid Form Body` 的錯誤，請到 [Google Play](https://play.google.com/store/apps/details?id=com.discord) 或是 [ios](https://apps.apple.com/hk/app/discord-%E8%81%8A%E5%A4%A9-%E9%80%9A%E8%A9%B1%E8%88%87%E8%81%9A%E6%9C%83/id985746746) 上更新應用程式。
-
-![Google Play 更新 Discord](/blog/discord-bot-troubleshooting/update-discord.jpg)
+如果用的是機器龍，有「管理伺服器」權限的人也可以打 <Cmd name="settings" />，查看[還缺哪些權限](/zh-tw/docs/commands/utility#伺服器設定)。
 
 <Adsense />
 
-### 正在維護或是重啟
+### 按鈕下方出現紅字 [#按鈕出現紅字]
 
-可能你正在使用的機器人正在進行重啟，可以到機器人的 [支援群組](https://discord.gg/yeecord) 去關注最新進度。
+先留著原本的訊息，看一下錯誤提示寫了什麼。假如只有很久以前的按鈕按不下去，找一則較新的訊息試試看。
 
-![機器人公告](/blog/discord-bot-troubleshooting/bot-announcement.png)
+機器龍改版後，有些舊按鈕仍然能用，有些功能已經停用。可以到[常見問題](/zh-tw/docs/faq)對照你看到的提示。
 
-## 你有更好的選擇
+### 每個頻道都沒反應 [#正在維護或是重啟]
 
-[YEE 式機器龍](/) 能夠有效率的幫助您管理伺服器的運作，並且也配有順暢的音樂系統，目前有三萬個伺服器正在使用他，
+<span id="discord-機器人是怎麼運作的" />
 
-想了解更多可以繼續閱讀 [《2022 年 Discord 還可以播 YouTube 的高品質免費音樂機器人》](/blog/how-to-invite-bot)。
+請朋友也試一次。如果大家都叫不動機器龍，先看[機器龍服務狀態](https://status.yeecord.com/)和[支援伺服器](https://discord.gg/yeecord)有沒有維護公告。連其他機器人也一起沒反應時，再查 [Discord 服務狀態](https://discordstatus.com/)。
+
+<Adsense />
+
+## 機器人進了語音頻道，卻沒聲音 [#機器人進了語音頻道卻沒聲音]
+
+先問同一個頻道的人聽不聽得到。
+
+**只有你聽不到**，在電腦上對機器人按右鍵，手機上則長按。看看有沒有把它靜音，或不小心把音量拉到最低。如果連朋友講話都聽不到，再查 [Discord 的輸出裝置](https://support.discord.com/hc/zh-tw/articles/360045138471-Discord-%E8%A6%96%E8%A8%8A%E8%88%87%E8%AA%9E%E9%9F%B3%E6%95%85%E9%9A%9C%E6%8E%92%E9%99%A4%E6%8C%87%E5%8D%97)。
+
+**大家都聽不到**，請管理員確認機器人在那個語音頻道有「連接」和「說話」的權限，也看看有沒有人把它設成「伺服器端靜音」。
+
+有聲音卻一直斷，可以接著看[怎麼找出聲音斷斷續續的原因](/zh-tw/blog/fix-music-lag)。
+
+## 回報時要附什麼？ [#你有更好的選擇]
+
+告訴我們出問題的時間、在哪個頻道、做了什麼，以及換個頻道還會不會遇到。像下面這樣就很夠用了。
+
+> 晚上八點左右，我在社團的幹部頻道打 `/投票`，選了「發起投票」卻沒跳出表單。換到閒聊區就正常，另一位幹部試也是一樣。
+
+如果有錯誤提示，附上截圖或原文，記得先遮掉私訊跟個人資料。機器龍的問題可以到[支援伺服器](https://discord.gg/yeecord)回報。
 
 <Adsense />
