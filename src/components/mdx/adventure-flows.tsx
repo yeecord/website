@@ -31,8 +31,8 @@ const T = {
       steps: ["開船", "阿海上船就開打"],
       caption: "指定阿海當隊友後，只有他能按「上船」",
       title: "小龍要出海打赤尾鳶",
-      invited: "上船就開船",
-      timer: "每回合有 45 秒可以出招，來不及選就會自動防禦",
+      waiting: "等",
+      timer: "每回合 45 秒，逾時自動防禦",
       tide: "今天風平浪靜",
       board: "上船",
       solo: "一個人出發",
@@ -50,6 +50,9 @@ const T = {
       energy: "格能量",
       boss: "赤尾鳶剩",
       hp: "點血",
+      previous: (name: string) => `上次用「${name}」`,
+      hpChange: "血量",
+      energyChange: "能量",
     },
     breaking: {
       caption: "兩個人在同一次俯衝都按破甲，才能中斷並拆掉一層羽甲",
@@ -62,8 +65,8 @@ const T = {
       steps: ["开船", "阿海上船就开打"],
       caption: "指定阿海为队友后，只有他能点“上船”",
       title: "小龙要出海打赤尾鸢",
-      invited: "上船就开船",
-      timer: "每回合有 45 秒可以出招，没选就会自动防御",
+      waiting: "等",
+      timer: "每回合 45 秒，超时自动防御",
       tide: "今天风平浪静",
       board: "上船",
       solo: "一个人出发",
@@ -81,6 +84,9 @@ const T = {
       energy: "格能量",
       boss: "赤尾鸢还剩",
       hp: "点血",
+      previous: (name: string) => `上次用“${name}”`,
+      hpChange: "血量",
+      energyChange: "能量",
     },
     breaking: {
       caption: "两个人在同一次俯冲都按破甲，才能打断并拆掉一层羽甲",
@@ -96,16 +102,32 @@ const outcomes = {
   counter: { health: 85, energy: 0, boss: 53 },
 };
 
-const choices: (keyof Omit<typeof outcomes, "opening">)[] = [
-  "attack",
-  "defend",
-  "counter",
-];
+type Move = keyof Omit<typeof outcomes, "opening">;
+
+const choices: Move[] = ["attack", "defend", "counter"];
 
 export function PracticeTurn({ locale = "zh-tw" }: { locale?: Locale }) {
   const t = localized(T, locale).practice;
-  const [move, setMove] = useState<keyof typeof outcomes>("opening");
+  const [{ move, previous }, setTurn] = useState<{
+    move: keyof typeof outcomes;
+    previous?: Move;
+  }>({ move: "opening" });
   const result = outcomes[move];
+  const before = previous && previous !== move ? outcomes[previous] : undefined;
+  const changes: string[] = [];
+
+  if (before && move !== "opening") {
+    if (before.health !== result.health) {
+      changes.push(`${t.hpChange} ${before.health} → ${result.health}`);
+    }
+    if (before.energy !== result.energy) {
+      changes.push(`${t.energyChange} ${before.energy} → ${result.energy}`);
+    }
+  }
+
+  function choose(next: keyof typeof outcomes) {
+    setTurn({ move: next, previous: move === "opening" ? previous : move });
+  }
 
   return (
     <DiscordChat>
@@ -118,11 +140,26 @@ export function PracticeTurn({ locale = "zh-tw" }: { locale?: Locale }) {
           </DiscordText>
           <div role="status" aria-atomic="true" className="tabular-nums">
             <DiscordText>
-              {move === "opening" ? t.opening : <strong>{t[move]}</strong>}
+              {move === "opening" ? (
+                t.opening
+              ) : (
+                <strong>
+                  {before && previous ? `${t[previous]} → ` : null}
+                  {t[move]}
+                </strong>
+              )}
               <br />
               {t.health} {result.health} {t.hp} · {result.energy} {t.energy}
               <br />
               {t.boss} {result.boss} {t.hp}
+              {previous && before && (
+                <>
+                  <br />
+                  {move === "opening"
+                    ? `${t.previous(t[previous])} ${before.health} ${t.hp} · ${before.energy} ${t.energy}`
+                    : changes.join(" · ")}
+                </>
+              )}
             </DiscordText>
           </div>
           <DiscordRow>
@@ -130,7 +167,7 @@ export function PracticeTurn({ locale = "zh-tw" }: { locale?: Locale }) {
               <DiscordButton
                 key={action}
                 variant={action === move ? "primary" : "secondary"}
-                onClick={() => setMove(action)}
+                onClick={() => choose(action)}
               >
                 {t[action]}
               </DiscordButton>
@@ -139,7 +176,7 @@ export function PracticeTurn({ locale = "zh-tw" }: { locale?: Locale }) {
           <DiscordRow>
             <DiscordButton
               disabled={move === "opening"}
-              onClick={() => setMove("opening")}
+              onClick={() => choose("opening")}
             >
               {t.undo}
             </DiscordButton>
@@ -182,9 +219,10 @@ export function AdventureBoardingDemo({
                 </DiscordText>
                 <DiscordText>
                   <small>
-                    <Mention>@{t.partner}</Mention> {t.boarding.invited}
+                    {t.boarding.waiting} <Mention>@{t.partner}</Mention>{" "}
+                    {t.boarding.board}
                     <br />
-                    {t.boarding.timer}
+                    <span className="inline-block">{t.boarding.timer}</span>
                     <br />
                     {t.boarding.tide}
                   </small>
