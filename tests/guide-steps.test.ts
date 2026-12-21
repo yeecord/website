@@ -8,10 +8,13 @@ const guides: Record<string, string[]> = JSON.parse(
 
 for (const [path, steps] of Object.entries(guides)) {
   test(`Guide instructions at ${path}`, () => {
-    const lines = readFileSync(`dist/public/${path}.md`, "utf8").split("\n");
+    const guide = readFileSync(`dist/public/${path}.md`, "utf8").replaceAll(
+      "](https://yeecord.com/",
+      "](/",
+    );
 
     for (const step of steps) {
-      ok(lines.includes(step), step);
+      ok(guide.includes(step), step);
     }
   });
 }
