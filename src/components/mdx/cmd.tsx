@@ -15,7 +15,13 @@ export function commandText(name: string, locale: Locale) {
 }
 
 export function createCmd(locale: Locale) {
-  return function Cmd({ name }: { name: string }) {
+  return function Cmd({
+    name,
+    inline = false,
+  }: {
+    name: string;
+    inline?: boolean;
+  }) {
     if (asMarkdown()) {
       return commandText(name, locale);
     }
@@ -24,6 +30,14 @@ export function createCmd(locale: Locale) {
 
     if (display === name) {
       return <code>/{name}</code>;
+    }
+
+    if (inline) {
+      return (
+        <>
+          <code>/{name}</code>（<code>/{display}</code>）
+        </>
+      );
     }
 
     const label =

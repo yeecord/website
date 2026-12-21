@@ -5,7 +5,8 @@
       ["/zh-tw/docs/commands/form", "表單 看使用教學"],
       ["/zh-tw/docs/commands/giveaway", "抽獎 看使用教學"],
       ["/zh-tw/docs/commands/poll", "投票 看使用教學"],
-      ["/zh-tw/docs/commands/auto-channels", "動態語音頻道 看使用教學"]
+      ["/zh-tw/docs/commands/auto-channels", "動態語音頻道 看使用教學"],
+      ["/zh-tw/docs/commands/adventure", "看冒險攻略"]
     ],
     "steps": [
       "1. 點按鈕領取",
@@ -42,7 +43,8 @@
       ["/zh-cn/docs/commands/form", "表单 看使用教程"],
       ["/zh-cn/docs/commands/giveaway", "抽奖 看使用教程"],
       ["/zh-cn/docs/commands/poll", "投票 看使用教程"],
-      ["/zh-cn/docs/commands/auto-channels", "动态语音频道 看使用教程"]
+      ["/zh-cn/docs/commands/auto-channels", "动态语音频道 看使用教程"],
+      ["/zh-cn/docs/commands/adventure", "查看冒险攻略"]
     ],
     "steps": [
       "1. 点按钮领取",
@@ -82,7 +84,8 @@
       [
         "/en/docs/commands/auto-channels",
         "Dynamic voice channels Read the docs"
-      ]
+      ],
+      ["/en/docs/commands/adventure", "Adventure guide"]
     ],
     "steps": [
       "1. 點按鈕領取",

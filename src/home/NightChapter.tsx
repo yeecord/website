@@ -1,10 +1,13 @@
 "use client";
 
 import clsx from "clsx";
+import Link from "fumadocs-core/link";
+import { ArrowRight } from "lucide-react";
 import { useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
-import { AdventureDemo } from "~/home/AdventureDemo";
-import type { Locale } from "~/i18n";
+import { AdventureDemo, adventureSteps } from "~/home/AdventureDemo";
+import { contentPath, type Locale } from "~/i18n";
+import { translator } from "~/i18n/translate";
 
 type NightChapterProps = {
   id: string;
@@ -12,27 +15,51 @@ type NightChapterProps = {
   time: string;
   title: string;
   sentence: string;
-  beatLabels: [string, string, string, string];
 };
 
-/* 夜晚的「鳶妖冒險」跳脫白天雙欄管理功能的節奏，寬螢幕固定在畫面中央並由捲動推進一整回合；
-   窄螢幕與減少動態模式則不鎖定畫面，改以按鈕或自然捲動逐步檢視四個戰況節拍 */
 export function NightChapter({
   id,
   locale,
   time,
   title,
   sentence,
-  beatLabels,
 }: NightChapterProps) {
   const [beat, setBeat] = useState(0);
+  const [pinned, setPinned] = useState(false);
+  const t = translator(locale);
+  const beatLabels = adventureSteps(locale);
   const trackRef = useRef<HTMLElement | null>(null);
   const progressRef = useRef<HTMLSpanElement | null>(null);
-  const stageRef = useRef<HTMLDivElement | null>(null);
+  const panelRef = useRef<HTMLDivElement | null>(null);
   const reduce = useReducedMotion();
 
   useEffect(() => {
+    const panel = panelRef.current;
+
+    if (!panel) {
+      return;
+    }
+
     const wide = matchMedia("(min-width: 48rem)");
+    const measure = () => {
+      setPinned(!reduce && wide.matches && panel.offsetHeight <= innerHeight);
+    };
+    const observer = new ResizeObserver(measure);
+
+    observer.observe(panel);
+    addEventListener("resize", measure);
+
+    return () => {
+      observer.disconnect();
+      removeEventListener("resize", measure);
+    };
+  }, [reduce]);
+
+  useEffect(() => {
+    if (!pinned) {
+      return;
+    }
+
     let frame = 0;
 
     const update = () => {
@@ -40,47 +67,25 @@ export function NightChapter({
 
       const track = trackRef.current;
 
-      if (!track || reduce) {
+      if (!track) {
         return;
       }
 
       const rect = track.getBoundingClientRect();
 
-      if (wide.matches) {
-        const scrollable = Math.max(1, rect.height - innerHeight);
-        const progress = Math.min(Math.max(-rect.top / scrollable, 0), 1);
-
-        if (progressRef.current) {
-          progressRef.current.style.transform = `scaleX(${progress})`;
-        }
-
-        const next = Math.min(
-          beatLabels.length - 1,
-          Math.floor(progress * beatLabels.length),
-        );
-
-        setBeat((now) => (now === next ? now : next));
-        return;
-      }
-
-      /* 窄螢幕跟著戰鬥卡片本身推進節拍：卡片頂端從畫面 85% 捲到 25% 時播完一回合，播放時卡片一直在畫面裡 */
-      const stageTop =
-        stageRef.current?.getBoundingClientRect().top ?? rect.top;
-      const mobileProgress = Math.min(
-        Math.max((innerHeight * 0.85 - stageTop) / (innerHeight * 0.6), 0),
-        1,
-      );
+      const scrollable = Math.max(1, rect.height - innerHeight);
+      const progress = Math.min(Math.max(-rect.top / scrollable, 0), 1);
 
       if (progressRef.current) {
-        progressRef.current.style.transform = `scaleX(${mobileProgress})`;
+        progressRef.current.style.transform = `scaleX(${progress})`;
       }
 
       const next = Math.min(
         beatLabels.length - 1,
-        Math.floor(mobileProgress * beatLabels.length),
+        Math.floor(progress * beatLabels.length),
       );
 
-      setBeat((now) => (now === next ? now : next));
+      setBeat(next);
     };
 
     const schedule = () => {
@@ -96,13 +101,12 @@ export function NightChapter({
       removeEventListener("scroll", schedule);
       removeEventListener("resize", schedule);
     };
-  }, [beatLabels.length, reduce]);
+  }, [beatLabels.length, pinned]);
 
   const jumpToBeat = (index: number) => {
     const track = trackRef.current;
-    const wide = matchMedia("(min-width: 48rem)");
 
-    if (!track || !wide.matches || reduce) {
+    if (!track || !pinned) {
       setBeat(index);
       return;
     }
@@ -118,17 +122,24 @@ export function NightChapter({
   };
 
   const advance = () => {
-    jumpToBeat((beat + 1) % beatLabels.length);
+    jumpToBeat(beat + 1);
   };
 
   return (
     <section
       id={id}
       ref={trackRef}
-      className="relative motion-safe:md:h-[260svh]"
+      className={clsx("relative", pinned && "h-[260svh]")}
     >
-      <div className="mx-auto flex w-full max-w-[920px] flex-col items-center justify-center gap-6 px-4 py-16 text-center md:px-6 motion-safe:md:sticky motion-safe:md:top-0 motion-safe:md:h-svh motion-safe:md:gap-7 motion-safe:md:py-14">
-        <header className="flex flex-col items-center gap-2.5 md:gap-3">
+      <div
+        ref={panelRef}
+        className={clsx(
+          "mx-auto flex w-full max-w-[920px] flex-col items-center justify-center gap-6 px-4 py-16 text-center md:min-h-svh md:px-6 md:pt-24 md:pb-12",
+          "short:lg:grid short:lg:max-w-[1160px] short:lg:grid-cols-[2fr_3fr] short:lg:content-center short:lg:gap-x-12 short:lg:gap-y-4 short:lg:pt-20 short:lg:pb-8 short:lg:text-left",
+          pinned && "sticky top-0",
+        )}
+      >
+        <header className="flex flex-col items-center gap-2.5 md:gap-3 short:lg:row-span-2 short:lg:items-start">
           <p className="font-bold text-5xl text-white/35 tabular-nums tracking-tight sm:text-6xl lg:text-7xl">
             {time}
           </p>
@@ -138,18 +149,27 @@ export function NightChapter({
           <p className="max-w-xl text-pretty text-base text-white/75 sm:text-lg">
             {sentence}
           </p>
+          <Link
+            href={contentPath(locale, "/docs/commands/adventure")}
+            className="inline-flex min-h-10 w-fit items-center gap-1.5 text-sm font-semibold text-white underline-offset-4 hover:underline"
+          >
+            {t("看冒險攻略")} <ArrowRight className="size-4" aria-hidden />
+          </Link>
         </header>
 
         <div
-          ref={stageRef}
           data-night-stage
           className="w-full max-w-[680px] rounded-xl text-left shadow-2xl shadow-black/50 [&>*]:my-0"
         >
-          <AdventureDemo locale={locale} beat={beat} onAdvance={advance} />
+          <AdventureDemo
+            locale={locale}
+            beat={beat}
+            onAdvance={beat < beatLabels.length - 1 ? advance : undefined}
+          />
         </div>
 
         <div className="flex w-full max-w-[680px] flex-col items-center gap-2.5">
-          <div className="flex flex-wrap items-center justify-center gap-1.5">
+          <div className="flex max-w-full flex-wrap items-center justify-center gap-1 rounded-2xl border border-white/10 bg-discord-bg p-1">
             {beatLabels.map((label, index) => (
               <button
                 key={label}
@@ -157,10 +177,10 @@ export function NightChapter({
                 aria-current={index === beat ? "step" : undefined}
                 onClick={() => jumpToBeat(index)}
                 className={clsx(
-                  "cursor-pointer rounded-full px-3 py-1 font-semibold text-xs transition-[background-color,color,transform] duration-180 ease-out active:scale-[0.97] sm:text-sm",
+                  "min-h-9 cursor-pointer rounded-xl px-3 py-1 font-semibold text-xs transition-[background-color,color,transform] duration-180 ease-out active:scale-[0.97] sm:text-sm",
                   index === beat
-                    ? "bg-white/18 text-white"
-                    : "text-white/50 hover:text-white/85",
+                    ? "bg-discord-blurple text-white"
+                    : "text-discord-subtle hover:text-white",
                 )}
               >
                 {label}
@@ -169,7 +189,8 @@ export function NightChapter({
           </div>
           <div
             aria-hidden
-            className="h-0.5 w-full max-w-[260px] overflow-hidden rounded-full bg-white/15 motion-reduce:hidden"
+            className="h-0.5 w-full max-w-[260px] overflow-hidden rounded-full bg-discord-bg"
+            hidden={!pinned}
           >
             <span
               ref={progressRef}

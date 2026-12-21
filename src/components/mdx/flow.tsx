@@ -266,10 +266,12 @@ export function ClickHint({ className }: { className?: string }) {
 
 /// A button with the demo cursor on it, pressed on the flow's beat.
 export function HintedButton({
+  onClick,
   variant,
   emoji,
   children,
 }: {
+  onClick?: () => void;
   variant?: DiscordButtonVariant;
   emoji?: string;
   children: ReactNode;
@@ -278,7 +280,12 @@ export function HintedButton({
 
   return (
     <span className="relative inline-flex">
-      <DiscordButton variant={variant} emoji={emoji} pressed={pressing}>
+      <DiscordButton
+        variant={variant}
+        emoji={emoji}
+        pressed={pressing}
+        onClick={onClick}
+      >
         {children}
       </DiscordButton>
       <ClickHint className="-right-1 -bottom-1" />
