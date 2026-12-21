@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import { Lock, Volume2, X } from "lucide-react";
+import { useRef, useState } from "react";
 import {
   AppEmoji,
   DiscordButton,
@@ -9,6 +10,7 @@ import {
   DiscordMessage,
   DiscordRow,
   DiscordStatus,
+  DiscordSurface,
   DiscordText,
   Interpolate,
   Mention,
@@ -27,6 +29,7 @@ import {
   HintedButton,
   MessageEnter,
   Scene,
+  StepDots,
   useFlow,
 } from "~/components/mdx/flow";
 import { PollCard } from "~/components/mdx/poll-card";
@@ -63,41 +66,38 @@ const T = {
       goto: "前往頻道",
     },
     roleMenu: {
-      steps: ["點按鈕領取", "再點一次取消"],
-      caption: "想取消「活動通知」，再按一次同一個按鈕就好",
-      member: "阿貓",
-      content: ["歡迎來到遊戲同好會！", "點下方選項獲得身分組"],
+      label: "試用身分組選單",
+      content: "揪團時會標註「遊戲玩家」",
       hint: "再按一次可以移除",
       roles: ["活動通知", "遊戲玩家"],
       added: "已取得 {role}",
-      addedNote: "再按一次「{name}」可以移除",
       removed: "已移除 {role}",
-      removedNote: "再按一次「{name}」可以取回",
       undo: "復原",
     },
     giveaway: {
-      steps: ["報名", "確認參加", "開獎"],
-      caption: "報名後想退出，按確認訊息裡的「退出抽獎」",
+      label: "試玩抽獎",
+      steps: ["報名中", "開獎後"],
       creator: "團長",
       title: "Nitro 抽獎",
       channel: "抽獎區",
       rules: "抽出 3 位得獎者 · 抽獎會在 {date} ({time}) 結束",
-      date: "2026年10月26日 星期一 21:30",
-      shortDate: "2026年10月26日 21:30",
+      date: "10月26日 21:30",
       relative: "7 天後",
       entries: "目前 {count} 人參加",
-      join: "點我參加",
+      join: "參加抽獎",
       joined: "已參加「{title}」",
-      joinedNote:
-        "目前 {count} 人參加，{time}抽出 3 位得獎者，結果會公布在 {channel}",
+      joinedNote: "{count} 人參加，{time} 在 {channel} 抽出 3 位",
+      already: "你已經參加「{title}」了",
+      alreadyNote: "{time} 抽獎，目前 {count} 人參加",
       leave: "退出抽獎",
+      left: "已退出「{title}」",
+      rejoin: "重新參加",
       winners: ["@阿貓", "@小龍", "@路過的"],
       separator: "、",
       won: "{winners} 抽中了",
       ended: "{count} 人參加，{time} 結束",
       announcement: "恭喜 {winners} 抽中「{title}」",
       announcementNote: "從 {count} 位參加者中抽出，由 {creator} 發起",
-      view: "查看抽獎",
     },
     poll: {
       steps: ["發起投票", "投票", "看票數"],
@@ -158,41 +158,38 @@ const T = {
       goto: "前往频道",
     },
     roleMenu: {
-      steps: ["点按钮领取", "再点一次取消"],
-      caption: "想取消“活动通知”，再点一次同一个按钮就行",
-      member: "阿猫",
-      content: ["欢迎来到游戏同好会！", "点下方选项获得身份组"],
+      label: "试用身份组菜单",
+      content: "组队时会提及“游戏玩家”",
       hint: "再按一次可以移除",
       roles: ["活动通知", "游戏玩家"],
       added: "已获得 {role}",
-      addedNote: "再按一次「{name}」可以移除",
       removed: "已移除 {role}",
-      removedNote: "再按一次「{name}」可以取回",
       undo: "撤销",
     },
     giveaway: {
-      steps: ["报名", "确认参加", "开奖"],
-      caption: "报名后想退出，点确认消息里的“退出抽奖”",
+      label: "试玩抽奖",
+      steps: ["报名中", "开奖后"],
       creator: "团长",
       title: "Nitro 抽奖",
       channel: "抽奖区",
       rules: "抽出 3 位得奖者 · 抽奖会在 {date} ({time}) 结束",
-      date: "2026年10月26日 星期一 21:30",
-      shortDate: "2026年10月26日 21:30",
+      date: "10月26日 21:30",
       relative: "7 天后",
       entries: "目前 {count} 人参加",
-      join: "点我参加",
+      join: "参加抽奖",
       joined: "已参加“{title}”",
-      joinedNote:
-        "目前 {count} 人参加，{time}抽出 3 位得奖者，结果会公布在 {channel}",
+      joinedNote: "{count} 人参加，{time} 在 {channel} 抽出 3 位",
+      already: "你已经参加“{title}”了",
+      alreadyNote: "{time} 抽奖，目前 {count} 人参加",
       leave: "退出抽奖",
+      left: "已退出“{title}”",
+      rejoin: "重新参加",
       winners: ["@阿猫", "@小龙", "@路过的"],
       separator: "、",
       won: "{winners} 抽中了",
       ended: "{count} 人参加，{time} 结束",
       announcement: "恭喜 {winners} 抽中“{title}”",
       announcementNote: "从 {count} 位参加者中抽出，由 {creator} 发起",
-      view: "查看抽奖",
     },
     poll: {
       steps: ["发起投票", "投票", "看票数"],
@@ -397,67 +394,120 @@ export function LockChannelDemo({ locale = "zh-tw" }: { locale?: Locale }) {
 
 const ROLE_COLOR = "#f0b232";
 
+function useReceipt<T>() {
+  const [receipt, setReceipt] = useState<T | null>(null);
+  const source = useRef<HTMLButtonElement | null>(null);
+
+  function show(button: HTMLButtonElement, value: T) {
+    source.current = button;
+    setReceipt(value);
+  }
+
+  function restoreFocus() {
+    source.current?.focus({ preventScroll: true });
+  }
+
+  function dismiss() {
+    setReceipt(null);
+    restoreFocus();
+  }
+
+  return { receipt, setReceipt, restoreFocus, show, dismiss };
+}
+
 export function RoleMenuDemo({ locale = "zh-tw", time }: DemoProps) {
   const t = localized(T, locale).roleMenu;
   const chat = chatCopy(locale, time);
-  const flow = useFlow(locale, t.steps, 3200);
-  const { step } = flow;
-  const [role] = t.roles;
-  const added = step === 0;
+  const [held, setHeld] = useState<string[]>([]);
+  const { receipt, show, setReceipt, restoreFocus, dismiss } = useReceipt<{
+    role: string;
+    undo: boolean;
+  }>();
+
+  function toggle(role: string) {
+    setHeld((current) =>
+      current.includes(role)
+        ? current.filter((heldRole) => heldRole !== role)
+        : [...current, role],
+    );
+  }
 
   return (
-    <FlowFrame {...flow} caption={t.caption} minHeightClass="min-h-72">
+    <DiscordSurface label={t.label} className="text-sm">
       <DiscordMessage time={chat.time}>
         <DiscordContainer accent>
           <DiscordText>
-            {t.content.map((line) => (
-              <p key={line}>{line}</p>
-            ))}
+            <p>{t.content}</p>
           </DiscordText>
           <DiscordText>
             <small>{t.hint}</small>
           </DiscordText>
           <DiscordRow>
-            <HintedButton>{role}</HintedButton>
-            {t.roles.slice(1).map((other) => (
-              <DiscordButton key={other}>{other}</DiscordButton>
+            {t.roles.map((role) => (
+              <DiscordButton
+                key={role}
+                selected={held.includes(role)}
+                onClick={(event) => {
+                  toggle(role);
+                  show(event.currentTarget, { role, undo: true });
+                }}
+              >
+                {role}
+              </DiscordButton>
             ))}
           </DiscordRow>
         </DiscordContainer>
       </DiscordMessage>
-      <MessageEnter key={step} className="mt-4">
-        <DiscordMessage time={chat.time} ephemeral={chat.ephemeral}>
-          <DiscordStatus
-            emoji="check"
-            title={
-              <Interpolate
-                text={added ? t.added : t.removed}
-                values={{ role: <Mention color={ROLE_COLOR}>@{role}</Mention> }}
+      <div aria-live="polite" aria-atomic="true">
+        {receipt ? (
+          <div className="mt-4">
+            <DiscordMessage
+              time={chat.time}
+              ephemeral={{ ...chat.ephemeral, onDismiss: dismiss }}
+            >
+              <DiscordStatus
+                emoji="check"
+                title={
+                  <Interpolate
+                    text={held.includes(receipt.role) ? t.added : t.removed}
+                    values={{
+                      role: (
+                        <Mention color={ROLE_COLOR}>@{receipt.role}</Mention>
+                      ),
+                    }}
+                  />
+                }
               />
-            }
-            notes={[
-              <Interpolate
-                key="note"
-                text={added ? t.addedNote : t.removedNote}
-                values={{ name: role }}
-              />,
-            ]}
-          />
-          <DiscordRow>
-            <DiscordButton>{t.undo}</DiscordButton>
-          </DiscordRow>
-        </DiscordMessage>
-      </MessageEnter>
-    </FlowFrame>
+              {receipt.undo ? (
+                <DiscordRow>
+                  <DiscordButton
+                    onClick={() => {
+                      toggle(receipt.role);
+                      setReceipt({ role: receipt.role, undo: false });
+                      restoreFocus();
+                    }}
+                  >
+                    {t.undo}
+                  </DiscordButton>
+                </DiscordRow>
+              ) : null}
+            </DiscordMessage>
+          </div>
+        ) : null}
+      </div>
+    </DiscordSurface>
   );
 }
 
 export function GiveawayFlowDemo({ locale = "zh-tw", time }: DemoProps) {
   const t = localized(T, locale).giveaway;
   const chat = chatCopy(locale, time);
-  const flow = useFlow(locale, t.steps, 3600);
-  const { step } = flow;
-  const count = step === 0 ? 48 : 49;
+  const [step, setStep] = useState(0);
+  const [entered, setEntered] = useState(false);
+  const { receipt, setReceipt, show, dismiss } = useReceipt<
+    "joined" | "already" | "left"
+  >();
+  const count = entered ? 49 : 48;
   const relative = <Timestamp>{t.relative}</Timestamp>;
   const channel = <Mention>#{t.channel}</Mention>;
   const winners = t.winners.flatMap((winner, index) => [
@@ -466,7 +516,17 @@ export function GiveawayFlowDemo({ locale = "zh-tw", time }: DemoProps) {
   ]);
 
   return (
-    <FlowFrame {...flow} caption={t.caption} minHeightClass="min-h-96">
+    <DiscordSurface label={t.label} className="text-sm">
+      <StepDots
+        labels={t.steps}
+        step={step}
+        onPick={(next) => {
+          if (next !== step) {
+            setReceipt(null);
+            setStep(next);
+          }
+        }}
+      />
       <DiscordMessage
         time={chat.time}
         command={chat.command(t.creator, "giveaway create")}
@@ -475,7 +535,7 @@ export function GiveawayFlowDemo({ locale = "zh-tw", time }: DemoProps) {
           <DiscordText>
             <h2>{t.title}</h2>
           </DiscordText>
-          {step === 2 ? (
+          {step === 1 ? (
             <>
               <DiscordText>
                 <p>
@@ -489,7 +549,7 @@ export function GiveawayFlowDemo({ locale = "zh-tw", time }: DemoProps) {
                     text={t.ended}
                     values={{
                       count,
-                      time: <Timestamp>{t.shortDate}</Timestamp>,
+                      time: <Timestamp>{t.date}</Timestamp>,
                     }}
                   />
                 </small>
@@ -514,46 +574,65 @@ export function GiveawayFlowDemo({ locale = "zh-tw", time }: DemoProps) {
                 </small>
               </DiscordText>
               <DiscordRow>
-                {step === 0 ? (
-                  <HintedButton variant="primary" emoji="party_popper">
-                    {t.join}
-                  </HintedButton>
-                ) : (
-                  <DiscordButton variant="primary" emoji="party_popper">
-                    {t.join}
-                  </DiscordButton>
-                )}
-                <DiscordButton>⋯</DiscordButton>
+                <DiscordButton
+                  variant="primary"
+                  emoji="party_popper"
+                  onClick={(event) => {
+                    show(event.currentTarget, entered ? "already" : "joined");
+                    setEntered(true);
+                  }}
+                >
+                  {t.join}
+                </DiscordButton>
               </DiscordRow>
             </>
           )}
         </DiscordContainer>
       </DiscordMessage>
+      <div aria-live="polite" aria-atomic="true">
+        {step === 0 && receipt ? (
+          <div className="mt-4">
+            <DiscordMessage
+              time={chat.time}
+              ephemeral={{ ...chat.ephemeral, onDismiss: dismiss }}
+            >
+              <DiscordStatus
+                emoji={receipt === "already" ? "info" : "check"}
+                title={
+                  <Interpolate text={t[receipt]} values={{ title: t.title }} />
+                }
+                notes={
+                  entered
+                    ? [
+                        <Interpolate
+                          key="note"
+                          text={
+                            receipt === "already" ? t.alreadyNote : t.joinedNote
+                          }
+                          values={{ count, time: relative, channel }}
+                        />,
+                      ]
+                    : []
+                }
+              />
+              <DiscordRow>
+                <DiscordButton
+                  variant={entered ? "secondary" : "primary"}
+                  onClick={() => {
+                    setReceipt(entered ? "left" : "joined");
+                    setEntered(!entered);
+                  }}
+                >
+                  {entered ? t.leave : t.rejoin}
+                </DiscordButton>
+              </DiscordRow>
+            </DiscordMessage>
+          </div>
+        ) : null}
+      </div>
       {step === 1 ? (
-        <MessageEnter key="joined" className="mt-4">
-          <DiscordMessage time={chat.time} ephemeral={chat.ephemeral}>
-            <DiscordStatus
-              emoji="check"
-              title={
-                <Interpolate text={t.joined} values={{ title: t.title }} />
-              }
-              notes={[
-                <Interpolate
-                  key="note"
-                  text={t.joinedNote}
-                  values={{ count, time: relative, channel }}
-                />,
-              ]}
-            />
-            <DiscordRow>
-              <DiscordButton>{t.leave}</DiscordButton>
-            </DiscordRow>
-          </DiscordMessage>
-        </MessageEnter>
-      ) : null}
-      {step === 2 ? (
         <MessageEnter key="announced" className="mt-4">
-          <DiscordMessage time={t.shortDate}>
+          <DiscordMessage time={t.date}>
             <DiscordText>
               <p>
                 <AppEmoji name="party_popper" />{" "}
@@ -569,13 +648,10 @@ export function GiveawayFlowDemo({ locale = "zh-tw", time }: DemoProps) {
                 />
               </small>
             </DiscordText>
-            <DiscordRow>
-              <DiscordButton variant="link">{t.view}</DiscordButton>
-            </DiscordRow>
           </DiscordMessage>
         </MessageEnter>
       ) : null}
-    </FlowFrame>
+    </DiscordSurface>
   );
 }
 
