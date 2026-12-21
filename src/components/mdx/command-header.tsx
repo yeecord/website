@@ -1,7 +1,9 @@
 import Link from "fumadocs-core/link";
+import { asMarkdown } from "fumadocs-core/server";
 import { Bot, MapPin, UserRound } from "lucide-react";
 import type { ReactNode } from "react";
 import type { Locale } from "~/i18n";
+import { commandText } from "./cmd";
 import { commandName } from "./command-name";
 
 const labels = {
@@ -77,6 +79,32 @@ export function createCommandHeader(locale: Locale, slug?: string) {
     bot?: string[];
     anywhere?: boolean;
   }) {
+    const people = you.length ? you : [t.everyone];
+    const permissions = bot.length ? bot : [t.basic];
+    const locations = anywhere ? [t.server, t.dm, t.groupDm] : [t.server];
+
+    if (asMarkdown()) {
+      return (
+        <>
+          {name && commandText(name, locale)}
+          <ul>
+            <li>
+              {t.you}　{people.join("、")}
+            </li>
+            <li>
+              {t.bot}　{permissions.join("、")}
+            </li>
+            <li>
+              {t.where}　{locations.join("、")}
+            </li>
+          </ul>
+          <p>
+            {t.hint} <a href={t.basicsUrl}>{t.hintLink}</a>
+          </p>
+        </>
+      );
+    }
+
     const display = name ? commandName(name, locale) : undefined;
 
     return (
@@ -89,21 +117,9 @@ export function createCommandHeader(locale: Locale, slug?: string) {
             <span className="text-fd-muted-foreground">{display}</span>
           </div>
         ) : null}
-        <Row
-          icon={<UserRound />}
-          label={t.you}
-          items={you.length ? you : [t.everyone]}
-        />
-        <Row
-          icon={<Bot />}
-          label={t.bot}
-          items={bot.length ? bot : [t.basic]}
-        />
-        <Row
-          icon={<MapPin />}
-          label={t.where}
-          items={anywhere ? [t.server, t.dm, t.groupDm] : [t.server]}
-        />
+        <Row icon={<UserRound />} label={t.you} items={people} />
+        <Row icon={<Bot />} label={t.bot} items={permissions} />
+        <Row icon={<MapPin />} label={t.where} items={locations} />
         <p className="px-4 py-2 text-xs text-fd-muted-foreground">
           {t.hint}{" "}
           <Link
