@@ -10,7 +10,6 @@ import {
   DiscordMessage,
   DiscordRow,
   DiscordStatus,
-  DiscordSurface,
   DiscordText,
   Interpolate,
   Mention,
@@ -22,6 +21,7 @@ import {
   type DemoProps,
   FlowFrame,
   HintedButton,
+  InteractiveDemo,
   MessageEnter,
   Scene,
   StepDots,
@@ -396,7 +396,7 @@ export function RoleMenuDemo({ locale = "zh-tw", time }: DemoProps) {
   }
 
   return (
-    <DiscordSurface label={t.label} className="text-sm">
+    <InteractiveDemo label={t.label}>
       <DiscordMessage time={chat.time}>
         <DiscordContainer accent>
           <DiscordText>
@@ -458,7 +458,7 @@ export function RoleMenuDemo({ locale = "zh-tw", time }: DemoProps) {
           </div>
         ) : null}
       </div>
-    </DiscordSurface>
+    </InteractiveDemo>
   );
 }
 
@@ -479,7 +479,7 @@ export function GiveawayFlowDemo({ locale = "zh-tw", time }: DemoProps) {
   ]);
 
   return (
-    <DiscordSurface label={t.label} className="text-sm">
+    <InteractiveDemo label={t.label}>
       <StepDots
         labels={t.steps}
         step={step}
@@ -614,7 +614,7 @@ export function GiveawayFlowDemo({ locale = "zh-tw", time }: DemoProps) {
           </DiscordMessage>
         </MessageEnter>
       ) : null}
-    </DiscordSurface>
+    </InteractiveDemo>
   );
 }
 
@@ -666,7 +666,7 @@ export function PollFlowDemo({ locale = "zh-tw", time }: DemoProps) {
   }
 
   return (
-    <DiscordSurface label={t.label} className="text-sm">
+    <InteractiveDemo label={t.label}>
       <DiscordMessage
         time={chat.time}
         command={chat.command(t.creator, "poll create")}
@@ -705,6 +705,6 @@ export function PollFlowDemo({ locale = "zh-tw", time }: DemoProps) {
           </span>
         ) : null}
       </div>
-    </DiscordSurface>
+    </InteractiveDemo>
   );
 }

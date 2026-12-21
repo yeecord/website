@@ -8,15 +8,15 @@ interface Example {
   text: string[];
 }
 
+const loading = readFileSync("tests/fixtures/demo-loading.txt", "utf8").trim();
+
 const examples: Record<string, Record<string, Example>> = JSON.parse(
   readFileSync("tests/fixtures/member-demos.json", "utf8"),
 );
 
 function checkDemo(path: string, expected: Example) {
   const source = readFileSync(path, "utf8").replaceAll("<!-- -->", "");
-  const start = source.indexOf(
-    'role="group" aria-label="' + expected.label + '"',
-  );
+  const start = source.indexOf(loading.replace("{label}", expected.label));
   const end = source.indexOf('aria-live="polite" aria-atomic="true"', start);
 
   ok(start >= 0 && end > start, expected.label);
@@ -26,6 +26,7 @@ function checkDemo(path: string, expected: Example) {
     demo.matchAll(/<button\b[^>]*>(.*?)<\/button>/gs),
     ([, content]) =>
       content
+        .replaceAll(/<img\b[^>]*\balt="([^"]*)"[^>]*>/g, "$1")
         .replaceAll(/<[^>]+>/g, "")
         .replaceAll(/\s+/g, " ")
         .trim(),

@@ -28,24 +28,18 @@ export {
 // Discord's panels carry no hairline border; they separate by sitting darker than what
 // is behind them. Every demo shares this shell so none of them drifts back to a card.
 export function DiscordSurface({
-  label,
   channel,
   topic,
   className,
   children,
 }: {
-  label?: string;
   channel?: string;
   topic?: string;
   className?: string;
   children: ReactNode;
 }) {
   return (
-    <div
-      role={label ? "group" : undefined}
-      aria-label={label}
-      className="not-prose my-4 overflow-hidden rounded-xl border border-black/40 bg-discord-bg font-discord text-discord-text shadow-lg"
-    >
+    <div className="not-prose my-4 overflow-hidden rounded-xl border border-black/40 bg-discord-bg font-discord text-discord-text shadow-lg">
       {channel ? (
         <div className="flex items-center gap-2 border-b border-black/30 px-4 py-2.5 text-sm">
           <Hash className="size-4 shrink-0 text-discord-muted" />
@@ -585,6 +579,7 @@ export function DiscordButton({
       {emoji ? (
         <AppEmoji
           name={emoji}
+          decorative={Boolean(children)}
           className={cn("size-[1.375em] shrink-0", children ? "mr-1" : null)}
         />
       ) : null}
@@ -648,15 +643,17 @@ export function DiscordInteractionStatus({
 /// An application emoji: one of the Fluent Emoji Flat images the bot uploads to Discord.
 export function AppEmoji({
   name,
+  decorative = false,
   className,
 }: {
   name: string;
+  decorative?: boolean;
   className?: string;
 }) {
   return (
     <img
       src={`/img/emoji/${name}.png`}
-      alt={`:${name}:`}
+      alt={decorative ? "" : `:${name}:`}
       className={cn(
         "inline-block size-[1.375em] object-contain align-[-0.3em]",
         className,
@@ -712,7 +709,7 @@ export function DiscordStatus({
   return (
     <DiscordText>
       <p>
-        <AppEmoji name={emoji} /> {title}
+        <AppEmoji name={emoji} decorative /> {title}
       </p>
       {notes.map((note, index) => (
         <small key={index}>{note}</small>
