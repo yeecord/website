@@ -3,6 +3,7 @@
 import {
   type ReactNode,
   useEffect,
+  useId,
   useLayoutEffect,
   useRef,
   useState,
@@ -67,6 +68,8 @@ export function DiscordSelect({
     options.filter((option) => option.default).map((option) => option.value),
   );
   const [toggled, setToggled] = useState(false);
+  const listId = useId();
+  const [cursor, setCursor] = useState(0);
   const root = useRef<HTMLDivElement>(null);
   const menu = useRef<HTMLDivElement>(null);
   const [anchor, setAnchor] = useState<DOMRect>();
@@ -123,6 +126,26 @@ export function DiscordSelect({
     };
   }, [expanded]);
 
+  useLayoutEffect(() => {
+    if (expanded && interactive && anchor) {
+      document
+        .getElementById(listId + "-" + cursor)
+        ?.scrollIntoView({ block: "nearest" });
+    }
+  }, [anchor, cursor, expanded, interactive, listId]);
+
+  function toggle() {
+    if (!expanded) {
+      setCursor(
+        Math.max(
+          0,
+          options.findIndex((option) => picked.includes(option.value)),
+        ),
+      );
+    }
+    setToggled(!expanded);
+  }
+
   function pick(option: SelectOption) {
     const has = picked.includes(option.value);
     let next: string[];
@@ -150,6 +173,10 @@ export function DiscordSelect({
       .reduce((sum, option) => sum + optionHeight(option), 0) + 2;
   const anyEmoji = options.some((option) => option.emoji);
   const checkboxes = multiple && kind !== "string";
+  const below = anchor ? window.innerHeight - anchor.bottom - 12 : 0;
+  const above = anchor ? anchor.top - 12 : 0;
+  const upwards = below < menuHeight && above > below;
+  const maxHeight = Math.min(menuHeight, Math.max(0, upwards ? above : below));
 
   return (
     <div
@@ -161,18 +188,65 @@ export function DiscordSelect({
     >
       <div
         role="combobox"
+        aria-label={placeholder}
+        aria-controls={expanded ? listId : undefined}
+        aria-activedescendant={
+          expanded && interactive && options[cursor]
+            ? listId + "-" + cursor
+            : undefined
+        }
         aria-expanded={expanded}
         aria-disabled={disabled || undefined}
         tabIndex={interactive ? 0 : undefined}
-        onClick={
-          interactive ? () => setToggled((current) => !current) : undefined
-        }
+        onClick={interactive ? toggle : undefined}
         onKeyDown={
           interactive
             ? (event) => {
+                if (event.key === "Tab" || event.key === "Escape") {
+                  setToggled(false);
+                  return;
+                }
+                if (event.key === "Backspace" && multiple && chosen.length) {
+                  event.preventDefault();
+                  const last = chosen.at(-1);
+                  if (last) {
+                    pick(last);
+                  }
+                  return;
+                }
                 if (event.key === "Enter" || event.key === " ") {
                   event.preventDefault();
-                  setToggled((current) => !current);
+                  const option = options[cursor];
+                  if (expanded && option) {
+                    pick(option);
+                  } else {
+                    toggle();
+                  }
+                  return;
+                }
+                if (
+                  !["ArrowDown", "ArrowUp", "Home", "End"].includes(
+                    event.key,
+                  ) ||
+                  !options.length
+                ) {
+                  return;
+                }
+                event.preventDefault();
+                if (!expanded) {
+                  toggle();
+                }
+                if (event.key === "Home") {
+                  setCursor(0);
+                } else if (event.key === "End") {
+                  setCursor(options.length - 1);
+                } else if (expanded) {
+                  setCursor(
+                    (cursor +
+                      (event.key === "ArrowDown" ? 1 : -1) +
+                      options.length) %
+                      options.length,
+                  );
                 }
               }
             : undefined
@@ -182,7 +256,8 @@ export function DiscordSelect({
           expanded
             ? "border-discord-blurple shadow-[inset_0_0_0_1px_var(--color-discord-blurple)]"
             : "border-discord-border",
-          interactive && "cursor-pointer",
+          interactive &&
+            "cursor-pointer focus-visible:outline-2 focus-visible:outline-discord-blurple",
           disabled && "cursor-not-allowed opacity-50",
         )}
       >
@@ -193,7 +268,12 @@ export function DiscordSelect({
             </span>
           ) : multiple ? (
             chosen.map((option) => (
-              <Chip key={option.value} kind={kind} option={option} />
+              <Chip
+                key={option.value}
+                kind={kind}
+                option={option}
+                remove={interactive ? () => pick(option) : undefined}
+              />
             ))
           ) : (
             chosen.map((option) => (
@@ -220,16 +300,21 @@ export function DiscordSelect({
             <div
               ref={menu}
               role="listbox"
+              id={listId}
+              aria-label={placeholder}
               aria-multiselectable={multiple || undefined}
               className="fixed z-50 overflow-y-auto rounded-lg border border-discord-hairline bg-discord-popover font-discord text-discord-text [scrollbar-width:thin]"
               style={{
-                top: anchor.bottom + 8,
+                top: upwards ? undefined : anchor.bottom + 8,
+                bottom: upwards
+                  ? window.innerHeight - anchor.top + 8
+                  : undefined,
                 left: anchor.left,
                 width: anchor.width,
-                maxHeight: menuHeight,
+                maxHeight,
               }}
             >
-              {options.map((option) => {
+              {options.map((option, index) => {
                 const selected = picked.includes(option.value);
                 const blocked = full && !selected;
 
@@ -237,11 +322,15 @@ export function DiscordSelect({
                   <div
                     key={option.value}
                     role="option"
+                    id={listId + "-" + index}
                     aria-selected={selected}
                     aria-disabled={blocked || undefined}
                     onClick={interactive ? () => pick(option) : undefined}
                     className={cn(
                       "group flex items-center gap-2",
+                      interactive &&
+                        cursor === index &&
+                        "outline-2 -outline-offset-2 outline-discord-blurple",
                       kind === "string" ? "p-2" : "h-11 px-3",
                       selected && !checkboxes
                         ? "bg-discord-selected"
@@ -320,7 +409,15 @@ function Emoji({ size, children }: { size: number; children: ReactNode }) {
 
 /// A multi-select pick in the field: an emoji and label for string selects, an icon,
 /// name and remove cross for the others.
-function Chip({ kind, option }: { kind: SelectKind; option: SelectOption }) {
+function Chip({
+  kind,
+  option,
+  remove,
+}: {
+  kind: SelectKind;
+  option: SelectOption;
+  remove?: () => void;
+}) {
   if (kind === "string") {
     return (
       <span className="inline-flex max-w-[230px] items-center rounded-[3px] bg-discord-chip px-2 py-1.5 text-sm leading-5 font-medium text-discord-strong">
@@ -342,7 +439,19 @@ function Chip({ kind, option }: { kind: SelectKind; option: SelectOption }) {
         </span>
       ) : null}
       <span className="truncate">{option.label}</span>
-      <CrossIcon className="size-4 shrink-0 text-discord-subtle" />
+      <span
+        aria-hidden="true"
+        onClick={
+          remove
+            ? (event) => {
+                event.stopPropagation();
+                remove();
+              }
+            : undefined
+        }
+      >
+        <CrossIcon className="size-4 shrink-0 text-discord-subtle" />
+      </span>
     </span>
   );
 }

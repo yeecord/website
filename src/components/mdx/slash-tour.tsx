@@ -81,7 +81,6 @@ const T = {
     poll: {
       title: "晚餐吃什麼",
       options: ["滷肉飯", "牛肉麵"],
-      startedAgo: "幾秒前",
       endsIn: "2 小時後",
     },
     captions: [
@@ -139,7 +138,6 @@ const T = {
     poll: {
       title: "晚餐吃什么",
       options: ["卤肉饭", "牛肉面"],
-      startedAgo: "几秒前",
       endsIn: "2 小时后",
     },
     captions: [
@@ -253,7 +251,6 @@ export function SlashCommandTour({ locale = "zh-tw" }: { locale?: Locale }) {
                   locale={locale}
                   title={t.poll.title}
                   creator={t.asker}
-                  startedAgo={t.poll.startedAgo}
                   endsIn={t.poll.endsIn}
                   options={t.poll.options.map((name) => ({ name, votes: 0 }))}
                 />

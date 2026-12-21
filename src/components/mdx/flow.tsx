@@ -13,6 +13,7 @@ import {
   type ReactNode,
   useContext,
   useEffect,
+  useLayoutEffect,
   useRef,
   useState,
   useSyncExternalStore,
@@ -325,6 +326,8 @@ export function InteractiveDemo({
 }
 
 export function FlowFrame({
+  view,
+  label,
   labels,
   step,
   onPick,
@@ -334,17 +337,45 @@ export function FlowFrame({
   children,
   minHeightClass = "min-h-44",
 }: {
+  view?: string;
+  label?: string;
   labels: string[];
   step: number;
   onPick: (index: number) => void;
   playback?: Playback;
   pressing?: boolean;
-  caption: string;
+  caption?: string;
   children: ReactNode;
   minHeightClass?: string;
 }) {
+  const region = useRef<HTMLDivElement>(null);
+  const previous = useRef(view);
+
+  useLayoutEffect(() => {
+    const current = region.current;
+
+    if (!current || view === undefined || view === previous.current) {
+      return;
+    }
+
+    previous.current = view;
+    if (document.activeElement === document.body) {
+      current.focus({ preventScroll: true });
+    }
+    const section = current.closest("fieldset");
+    if (!section) {
+      return;
+    }
+
+    const bounds = section.getBoundingClientRect();
+    const inset = parseFloat(getComputedStyle(current).scrollMarginTop);
+    if (bounds.top < inset || bounds.bottom > window.innerHeight) {
+      window.scrollBy({ top: bounds.top - inset, behavior: "instant" });
+    }
+  }, [view]);
+
   return (
-    <InteractiveDemo>
+    <InteractiveDemo label={label}>
       <StepDots
         labels={labels}
         step={step}
@@ -352,11 +383,21 @@ export function FlowFrame({
         playback={playback}
       />
       <PressingContext.Provider value={pressing}>
-        <div ref={playback?.ref} className={minHeightClass}>
+        <div
+          ref={playback?.ref ?? region}
+          tabIndex={view !== undefined ? -1 : undefined}
+          className={cn(
+            minHeightClass,
+            view !== undefined &&
+              "scroll-mt-[calc(var(--fd-docs-row-3,0px)+0.75rem)] outline-none",
+          )}
+        >
           {children}
         </div>
       </PressingContext.Provider>
-      <p className="mt-3 text-xs text-discord-muted">{caption}</p>
+      {caption ? (
+        <p className="mt-3 text-xs text-discord-muted">{caption}</p>
+      ) : null}
     </InteractiveDemo>
   );
 }

@@ -16,6 +16,9 @@ export function DiscordModal({
   warning,
   cancel,
   submit,
+  onCancel,
+  onSubmit,
+  submitDisabled,
   submitPressed,
   submitHint,
   className,
@@ -26,6 +29,9 @@ export function DiscordModal({
   warning: ReactNode;
   cancel: string;
   submit: string;
+  onCancel?: () => void;
+  onSubmit?: () => void;
+  submitDisabled?: boolean;
   submitPressed?: boolean;
   /** Drawn over the submit button, such as the cursor of a demo. */
   submitHint?: ReactNode;
@@ -45,9 +51,23 @@ export function DiscordModal({
           {title}
         </h2>
       </div>
-      <span className="absolute top-2 right-2 flex size-10 cursor-pointer items-center justify-center rounded-lg text-discord-subtle hover:bg-[rgb(151_151_159/0.161)] hover:text-discord-strong active:bg-discord-selected">
-        <CrossIcon span={16} className="size-5" />
-      </span>
+      {onCancel ? (
+        <button
+          type="button"
+          aria-label={cancel}
+          onClick={onCancel}
+          className="absolute top-2 right-2 flex size-10 cursor-pointer items-center justify-center rounded-lg text-discord-subtle hover:bg-discord-selected hover:text-discord-strong focus-visible:outline-2"
+        >
+          <CrossIcon span={16} className="size-5" />
+        </button>
+      ) : (
+        <span
+          aria-hidden="true"
+          className="absolute top-2 right-2 flex size-10 cursor-pointer items-center justify-center rounded-lg text-discord-subtle hover:bg-[rgb(151_151_159/0.161)] hover:text-discord-strong active:bg-discord-selected"
+        >
+          <CrossIcon span={16} className="size-5" />
+        </span>
+      )}
       <div className="px-6 pt-4 pb-2">
         <div className="mb-4 flex gap-2 rounded-lg border border-discord-warning bg-[rgb(248_163_0/0.078)] p-2">
           <AlertTriangleIcon className="size-5 shrink-0 text-discord-warning" />
@@ -58,7 +78,7 @@ export function DiscordModal({
         <div className="flex flex-col gap-6">{children}</div>
       </div>
       <div className="flex gap-2 px-6 pt-4 pb-2">
-        <DiscordButton size="md" className="flex-1">
+        <DiscordButton size="md" className="flex-1" onClick={onCancel}>
           {cancel}
         </DiscordButton>
         <span className="relative flex flex-1">
@@ -66,6 +86,8 @@ export function DiscordModal({
             size="md"
             variant="primary"
             pressed={submitPressed}
+            onClick={onSubmit}
+            disabled={submitDisabled}
             className="flex-1"
           >
             {submit}
@@ -128,25 +150,52 @@ export function DiscordTextInput({
   paragraph,
   focused,
   error,
+  edit,
 }: {
+  edit?: {
+    label: string;
+    required?: boolean;
+    maxLength: number;
+    onChange: (text: string) => void;
+  };
   value?: string;
   placeholder?: string;
   paragraph?: boolean;
   focused?: boolean;
   error?: boolean;
 }) {
+  const className = cn(
+    "rounded-lg border text-base leading-5 whitespace-pre-line",
+    paragraph ? "min-h-[86px] px-2.5 py-3" : "flex h-10 items-center px-3",
+    error
+      ? "border-discord-danger-text bg-[rgb(210_45_57/0.039)]"
+      : focused
+        ? "border-discord-blurple bg-discord-field shadow-[inset_0_0_0_1px_var(--color-discord-blurple)]"
+        : "border-discord-border bg-discord-field",
+  );
+
+  if (edit) {
+    const props = {
+      className: cn(
+        className,
+        "w-full min-w-0 focus-visible:outline-2 focus-visible:outline-discord-blurple",
+      ),
+      "aria-label": edit.label,
+      required: edit.required,
+      maxLength: edit.maxLength,
+      value,
+      placeholder,
+    };
+
+    return paragraph ? (
+      <textarea {...props} onChange={(e) => edit.onChange(e.target.value)} />
+    ) : (
+      <input {...props} onChange={(e) => edit.onChange(e.target.value)} />
+    );
+  }
+
   return (
-    <div
-      className={cn(
-        "rounded-lg border text-base leading-5 whitespace-pre-line",
-        paragraph ? "min-h-[86px] px-2.5 py-3" : "flex h-10 items-center px-3",
-        error
-          ? "border-discord-danger-text bg-[rgb(210_45_57/0.039)]"
-          : focused
-            ? "border-discord-blurple bg-discord-field shadow-[inset_0_0_0_1px_var(--color-discord-blurple)]"
-            : "border-discord-border bg-discord-field",
-      )}
-    >
+    <div className={className}>
       <span
         className={value ? "text-discord-text" : "text-discord-placeholder"}
       >
@@ -163,11 +212,13 @@ export interface ChoiceOption {
 }
 
 function Choice({
+  checked,
   mark,
   option,
   strong,
   onPick,
 }: {
+  checked: boolean;
   mark: ReactNode;
   option: ChoiceOption;
   /** Checkbox labels use the strong text colour, radio labels the normal one. */
@@ -177,6 +228,7 @@ function Choice({
   return (
     <div
       role={onPick ? "button" : undefined}
+      aria-pressed={onPick ? checked : undefined}
       tabIndex={onPick ? 0 : undefined}
       onClick={onPick}
       onKeyDown={
@@ -253,6 +305,7 @@ export function DiscordRadioGroup({
           <Choice
             key={option.value}
             option={option}
+            checked={option.value === value}
             mark={<RadioMark checked={option.value === value} />}
             onPick={onChange ? () => onChange(option.value) : undefined}
           />
@@ -296,6 +349,7 @@ export function DiscordCheckboxGroup({
             <Choice
               strong
               option={option}
+              checked={checked}
               mark={<CheckboxMark checked={checked} />}
               onPick={
                 onChange && !blocked
@@ -328,6 +382,7 @@ export function DiscordCheckbox({
     <Choice
       strong
       option={option}
+      checked={checked}
       mark={<CheckboxMark checked={checked} />}
       onPick={onChange ? () => onChange(!checked) : undefined}
     />
@@ -388,15 +443,36 @@ export interface TextField {
 }
 
 /// A modal's labelled text inputs, for the forms the bot opens.
-export function DiscordTextFields({ fields }: { fields: TextField[] }) {
-  return fields.map(({ label, description, required, ...input }) => (
+export function DiscordTextFields({
+  fields,
+  edit,
+}: {
+  fields: TextField[];
+  edit?: {
+    maxLength: number;
+    onChange: (index: number, value: string) => void;
+  };
+}) {
+  return fields.map(({ label, description, required, ...input }, index) => (
     <DiscordLabel
       key={label}
       label={label}
       description={description}
       required={required}
     >
-      <DiscordTextInput {...input} />
+      <DiscordTextInput
+        {...input}
+        edit={
+          edit
+            ? {
+                label,
+                required,
+                maxLength: edit.maxLength,
+                onChange: (value) => edit.onChange(index, value),
+              }
+            : undefined
+        }
+      />
     </DiscordLabel>
   ));
 }

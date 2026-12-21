@@ -45,7 +45,8 @@ import {
   PollFlowDemo,
   RoleMenuDemo,
 } from "~/components/mdx/feature-flows";
-import { FormBuilderDemo, FormFlowDemo } from "~/components/mdx/form-flow";
+import { FormFlowDemo } from "~/components/mdx/form-flow";
+import { FormBuilderDemo } from "~/components/mdx/form-builder";
 import { LinkButton } from "~/components/mdx/LinkButton";
 import type { Locale } from "~/i18n";
 import { commandText } from "./cmd";
