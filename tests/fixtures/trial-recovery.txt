@@ -1,0 +1,2 @@
+<span class="inline-flex flex-wrap justify-center gap-x-3"><span class="whitespace-nowrap">攻擊 → 防禦</span><span class="whitespace-nowrap">回合 6 → 5</span><span class="whitespace-nowrap">血量 17 → 50</span></span>
+<span class="inline-flex flex-wrap justify-center gap-x-3"><span class="whitespace-nowrap">防禦 → 攻擊</span><span class="whitespace-nowrap">回合 5 → 6</span><span class="whitespace-nowrap">血量 50 → 17</span></span>

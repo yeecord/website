@@ -1,2 +1,3 @@
 src/home/mascot/rig.ts
 content/**/*.mdx
+src/components/mdx/trials/rpg_trial_*.json
