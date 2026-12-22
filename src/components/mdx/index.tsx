@@ -31,8 +31,8 @@ import {
 import {
   AdventureBoardingDemo,
   AdventureBreakDemo,
-  PracticeTurn,
 } from "~/components/mdx/adventure-flows";
+import { PracticeTurn } from "~/components/mdx/practice-turn";
 import { CommandPermissionsDemo } from "~/components/mdx/command-permissions-flow";
 import {
   ChannelPermissionDemo,
