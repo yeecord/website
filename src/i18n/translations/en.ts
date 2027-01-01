@@ -113,7 +113,8 @@ export const en = {
   "帶有「{tag}」標籤的文章": "Posts tagged “{tag}”",
   上一篇: "Newer post",
   下一篇: "Older post",
-  伺服器設定: "Server settings",
+  功能狀態: "Feature status",
+  "複製 {command}": "Copy {command}",
   "登入後可以看每個伺服器開了哪些功能、哪些出了問題。":
     "Log in to see which features each server has on and which ones ran into trouble.",
   "用 Discord 登入": "Log in with Discord",

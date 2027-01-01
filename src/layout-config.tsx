@@ -48,7 +48,7 @@ export function baseOptions(locale: Locale) {
       {
         url: staticPath(locale, "/dashboard"),
         icon: <SlidersHorizontalIcon />,
-        text: t("伺服器設定"),
+        text: t("功能狀態"),
         active: "url",
       },
       {

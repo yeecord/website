@@ -86,8 +86,8 @@ import {
   type List,
   logout as endSession,
 } from "./api";
+import { CopyCommand } from "./copy-command";
 import {
-  Command,
   describer,
   type FeaturePage,
   featurePages,
@@ -905,7 +905,7 @@ function FeaturePanel({
         <p>{t(page.blurb)}</p>
         <p className="text-muted-foreground">
           {fill(t("在 Discord 用 {command} 開始設定"), {
-            command: <Command name={command} />,
+            command: <CopyCommand t={t} locale={locale} name={command} />,
           })}
         </p>
       </div>
@@ -935,7 +935,7 @@ function FeaturePanel({
       )}
       <p className="text-muted-foreground leading-relaxed">
         {fill(t("在 Discord 用 {command} 修改設定"), {
-          command: <Command name={command} />,
+          command: <CopyCommand t={t} locale={locale} name={command} />,
         })}
       </p>
     </div>

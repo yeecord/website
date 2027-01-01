@@ -12,7 +12,7 @@ export function LoginPage({ locale }: { locale: Locale }) {
     "rounded-md text-fd-muted-foreground transition-colors duration-150 hover:text-fd-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fd-ring";
 
   return (
-    <main className="grid min-h-svh lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
+    <main className="grid min-h-[calc(100svh-var(--fd-banner-height,0px))] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
       <div className="flex flex-col px-6 py-8 sm:px-12">
         <div className="flex items-center justify-between gap-4">
           <a
