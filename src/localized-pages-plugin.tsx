@@ -43,14 +43,14 @@ const pages = [
   {
     path: "/dashboard",
     component: DashboardPage,
-    title: "伺服器設定",
+    title: "功能狀態",
     description: "登入後可以看每個伺服器開了哪些功能、哪些出了問題。",
     noindex: true,
   },
   {
     path: "/login",
     component: LoginPage,
-    title: "伺服器設定",
+    title: "功能狀態",
     description: "登入後可以看每個伺服器開了哪些功能、哪些出了問題。",
     noindex: true,
   },

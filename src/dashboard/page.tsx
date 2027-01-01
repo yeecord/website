@@ -7,7 +7,7 @@ export function DashboardPage({ locale }: { locale: Locale }) {
 
   return (
     <>
-      <h1 className="sr-only">{t("伺服器設定")}</h1>
+      <h1 className="sr-only">{t("功能狀態")}</h1>
       <Dashboard locale={locale} />
     </>
   );
